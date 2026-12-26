@@ -18,6 +18,9 @@ Jadwal: setiap Minggu jam 05.20.
 | 10 | File Extensions (Pset 1) | 22 Nov | 90 menit | check50 14/14 |
 | 11 | Bank (Pset 1) | 29 Nov | 20 menit | check50 7/7 |
 | 12 | Coke Machine (Pset 1) | 6 Des | 60 menit | check50 7/7 |
+| 13 | Outdated (Pset 3) | 13 Des | tidak tercatat | check50 11/11 (sempat tanya CS50 Duck) |
+| 14 | Grocery List (Pset 3) | 20 Des | 120 menit | check50 5/5 |
+| 15 | Felipe's Taqueria (Pset 3) | 27 Des | 90 menit | check50 7/7 (1 bantuan: lihat grocery.py) |
 
 ---
 
