@@ -169,5 +169,6 @@ lanjut dari           buat dan buka ~/belajar-js di alam WSL (mkdir -p, cd, code
 murojaah fase 2       26 Des 05.20: tidak ada laporan di sesi, belum tercatat. Tanyakan dulu
                       apakah sudah dikerjakan; kalau belum, Sabtu 2 Jan 05.20: backup.sh dari
                       layar kosong di ~/latihan-backup, lalu diff dengan ~/scripts/backup.sh
-murojaah CS50P        #15, Minggu 27 Des 05.20
+murojaah CS50P        #15 SELESAI 27 Des: Felipe's Taqueria, 1,5 jam, check50 7/7 (catatan di
+                      cs50p/murojaah.md). Berikutnya #16, Minggu 3 Jan 05.20, usul camelCase (Pset 2)
 ```

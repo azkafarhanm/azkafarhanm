@@ -1014,3 +1014,79 @@ Dan `print` tidak mengambil dari listnya. Listnya sudah bubar. Yang dibaca `prin
 Keluarannya **sama persis karakter demi karakter** dengan versi lama saya. Jadi kesimpulan murojaah kali ini: strukturnya dulu memang sudah benar. Yang bertambah hari ini nama variabel yang lebih baik, plus alasan kenapa strukturnya harus begitu. Dulu saya menulisnya benar tanpa tahu sebabnya.
 
 Satu baris kosong di depan dari `print()` di dalam `except` saya **biarkan dengan sengaja** - supaya tampilan di terminal lebih lega. Soalnya sendiri tidak memintanya dan check50 memaafkannya, jadi ini pilihan, bukan kelalaian.
+
+---
+
+# Murojaah 15 - Felipe's Taqueria (Pset 3), 27 Desember
+
+Sekitar 1,5 jam, check50 hijau semua 7/7. Tanpa AI dan tanpa catatan, dengan **satu bantuan**: saya membuka `grocery.py` lama untuk melihat sintaks `.get` di dictionary. Itu termasuk membuka kode lama. Lain kali untuk sintaks seperti ini cukup buka dokumentasi Python, karena dokumentasi memang boleh.
+
+Di awal sempat muncul saran hijau dari Copilot di editor Codespaces. Saya tolak, lalu saya matikan Next Edit Suggestions dan `editor.inlineSuggest.enabled` supaya tidak muncul lagi.
+
+## Yang bikin bingung: `total = 0` di dalam loop
+
+Awalnya `total = 0` saya taruh di dalam `while`. Saya kira `total += ...` akan terus menambah. Ternyata setiap putaran baris itu jalan lagi dan mengosongkan `total` jadi nol, jadi yang tercetak selalu harga barang yang barusan saya ketik saja.
+
+```
+total = 0 di dalam while    tiap putaran dikosongkan lagi, total = harga barang terakhir
+total = 0 di atas while     dibuat sekali, isinya bertambah terus
+```
+
+Ibaratnya buku tabungan santri yang diganti baru setiap kali dia menabung. Sesudah saya pindahkan ke atas `while`, totalnya bertambah dengan benar. Pelajarannya sama dengan `grocery = {}` di Murojaah 14: wadah yang isinya harus bertahan dibuat sekali, sebelum loop.
+
+## Beda versi lama dan murojaah
+
+Versi lama (Oktober):
+
+```python
+celengan = 0
+while True:
+    try:
+        item = input("Item: ").title()
+        celengan = celengan + menu[item]
+        print(f"Total: ${celengan:.2f}")
+    except EOFError:
+        print()
+        break
+    except KeyError:
+        pass
+```
+
+Semuanya ditaruh di dalam `try`. Kalau barangnya tidak ada di menu, `menu[item]` melempar `KeyError`, lalu `except KeyError: pass` menelannya dan program bertanya lagi.
+
+Versi murojaah yang pertama hijau memakai **dua cara sekaligus**: `try` cuma berisi `input()`, di `else` ada `if item in items:` dengan `items.get(item)`, tapi `except KeyError: pass` masih saya tulis. Waktu dibahas ketahuan ada dua sisa:
+
+```
+except KeyError: pass     tidak pernah jalan, karena di dalam try sudah tidak ada yang bisa
+                          melempar KeyError (dicoba tanpa baris itu, burger tetap ditanya ulang)
+items.get(item)           tidak perlu, karena sudah dicek dengan if item in items.
+                          Cukup items[item]. Kelebihan .get baru terasa kalau barangnya tidak ada:
+                          dia mengembalikan None, bukan error
+```
+
+Dua gaya yang sama-sama benar, cukup pilih salah satu:
+
+```
+cek dulu         if item in items: ...                (versi murojaah)
+tangkap error    menu[item] di try, except KeyError   (versi lama)
+```
+
+## Versi akhir
+
+Sesudah dirapikan, check50 tetap hijau semua:
+
+```python
+total = 0
+while True:
+    try:
+        item = input("Item: ").title()
+    except EOFError:
+        print()
+        break
+    else:
+        if item in items:
+            total += items[item]
+            print(f"Total: ${total:.2f}")
+```
+
+`try` sekarang hanya menjaga baris yang memang bisa gagal, yaitu `input()` waktu Ctrl+D. Pengecekan menu pindah ke `else`, dan barang yang tidak ada di menu dilewati sebelum sempat error. Nama `celengan` juga saya ganti jadi `total`, lebih jelas dibaca.
