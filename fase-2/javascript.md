@@ -396,7 +396,5 @@ D:\azkacoding                            empty now, delete it yourself in File E
 Amanah Cash folder                       still at D:\amanah-cash, no workspace yet
 quotes, $, flags until they stick        in every quiz and pemanasan
 MDN "How the web works"                  suggestion: after part 2, before part 4
-regex vs wildcard                        small, along the way when using grep
 check Neon Compute numbers               once a month
-download CS50P certificate PDF           before 30 June 2027
 ```
