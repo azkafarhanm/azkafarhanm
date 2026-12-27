@@ -34,6 +34,7 @@ I document my learning journey here to stay motivated and keep growing:
 * [March 21, 2026] Python Interaction: Learned how to use the input() function to capture user data and practiced Type Casting to handle numerical inputs.
 * [March 21, 2026] JS Architecture: Explored YDKJS Chapter 4 - Understanding the Three Pillars of JS: Scope/Closures, Prototypes, and Types/Coercion.
 * [March 21, 2026] Python Day 4: Mastered String manipulation, including Escape Sequences, Indexing (starting at 0), Slicing, and common String Methods.
+* [March 22, 2026] Python Fundamentals Recap: Successfully completed the core modules (1.1.0 to 1.2.0). Mastered Data Types, User Input/Output, Arithmetic Operators, and Conditional Logic.
 * [March 24, 2026] Python Formatting: Finished the Formatted Output module. Mastered f-strings for cleaner, more readable code.
 * [March 24, 2026] Environment Setup: Successfully configured Git and PowerShell on a new device. Resolved credential conflicts and synced local workspace with GitHub.
 * [March 25, 2026] Control Flow: Mastered While Loops. Learned how to repeat blocks of code based on conditions and how to use incrementing variables.
