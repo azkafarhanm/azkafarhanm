@@ -63,4 +63,55 @@ Satu yang tidak boleh dimurojaah sembarangan: restore **selalu** ke database per
 
 ## Daftar murojaah
 
-Belum ada. Sabtu 19 Desember terlewat (kuis dikerjakan duluan, lalu langsung pemanasan). Yang pertama jadi Sabtu 26 Desember 05.20.
+Notes from 27 Dec 2026 are in English.
+
+### Murojaah 1 - backup.sh from a blank screen, 27 December (moved from Sat 26 Dec)
+
+Second time for this procedure (the first was practice step 4 on 24 Dec). File: `~/latihan-backup/murojaah-27des.sh`, with LOG and FOLDER inside `~/latihan-backup`, so the real backup was not touched.
+
+```
+time        15.59 to 17.23 WIB, about 84 minutes
+help        1: the rotation line (rm needs xargs -r, ls needs "$FOLDER"/pattern,
+            tail -n +8, no rm -r)
+result      PASSED: exit 0, dump dated 27 Dec, 570K, log has mulai and selesai
+```
+
+Errors on the way, in order:
+
+```
+#! bin/bash                     shebang missing the / in front. Fixed: #!/bin/bash
+*pooler-*                       pooler pattern written the wrong way. Fixed: *-pooler*
+"tahfidzflow-*.dump" in FILE    star inside quotes is literal (beku), so a file really named
+                                tahfidzflow-*.dump.dump appeared. Cleaned up
+.dump twice                     FILE already ended in .dump, then mv "$FILE.dump" added
+                                another one, and ls "$FILE" did not match
+tahifdzflow (typo)              in the rotation line. ls failed, but the pipeline still
+                                gave 0: the exit code comes from the LAST command (estafet:
+                                only the last runner's result is reported)
+backup.env location             forgot where it is, found it with find (not counted as help)
+.conifg                         typo in the source path
+```
+
+The diff with `~/scripts/backup.sh` showed one real miss: **how wide the .tmp sweep is**.
+
+```
+what I wrote       rm -f "$FILE.tmp"                           only today's file, and useless
+                                                               after mv already moved it
+the real script    rm -f "$FOLDER"/tahfidzflow-*.dump.tmp      sweeps leftovers from any failed
+                                                               day, like the empty 23 Dec .tmp
+```
+
+I changed it to the star pattern. A `touch` test proved it: with a fake leftover `.tmp` from 23 Dec and one from today, `rm -f "$FILE.tmp"` removed only today's, and the star pattern removed the 23 Dec one too. `"$FILE"*.tmp` also only matches today, because FILE already has today's date inside it. The final run after the fixes gave exit 0.
+
+New things learned while reading the diff:
+
+```
+<  >            line only in the first file / only in the second file
+3c3, 5a6        c = changed, a = added, numbers are line numbers in each file
+code --diff     the same diff, side by side in VS Code
+diff -B -w      ignore blank lines and spaces, so only real differences show
+```
+
+Weak points go into the next pemanasan: the .tmp sweep pattern, pipeline exit, and the shebang.
+
+Next murojaah fase 2: Saturday 2 January 05.20.

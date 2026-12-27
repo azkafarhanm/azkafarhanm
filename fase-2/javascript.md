@@ -383,22 +383,20 @@ Sudah masuk `kosakata.md`, muncul di kuis kosakata besok bersama off by one.
 
 ## Yang mau dicoba
 
+Updated 27 Dec. Done and removed: VS Code tidy on Windows, `~/belajar-js` setup in WSL, the first murojaah fase 2.
+
 ```
-buka ~/belajar-js di alam WSL            mkdir -p ~/belajar-js, cd ke situ, code . (pojok kiri bawah
-                                         harus WSL: Ubuntu). File JS di D:\dev\latihan\js-parkir boleh
-                                         dipindah ke sana
-bab 2.1 sampai 2.4 javascript.info       Hello world, Code structure, "use strict", Variables,
-                                         plus latihannya. Belum dibaca sama sekali
-variabel.js                              tebak dulu sebelum node variabel.js: apa yang tercetak,
-                                         dan apakah "sampai sini?" ikut muncul sesudah juz = 29
-const di TahfidzFlow                     web/src/lib/database-url.ts baris 2, cukup dibaca
-sisa rapikan Windows                     hapus D:\amanah-cash dan D:\azkacoding sendiri, buka workspace
-                                         baru, arahkan GitHub Desktop ke lokasi baru
-murojaah fase 2 pertama                  belum ada laporan 26 Des; backup.sh dari layar kosong di
-                                         ~/latihan-backup, lalu diff dengan ~/scripts/backup.sh
-kutip, $, flag sampai nempel             tiap kuis dan pemanasan
-MDN "How the web works"                  usulan: sesudah bagian 2 selesai, sebelum bagian 4
-regex lawan wildcard                     kecil, sambil lalu waktu pakai grep
-cek angka Compute Neon                   sebulan sekali
-unduh PDF sertifikat CS50P               sebelum 30 Juni 2027
+javascript.info chapters 2.1 to 2.4      Hello world, Code structure, "use strict", Variables,
+                                         with the tasks. Not read yet. In node use console.log,
+                                         alert only exists in the browser
+variabel.js in ~/belajar-js              guess first, then node variabel.js: what is printed,
+                                         and does "sampai sini?" still show after juz = 29
+const in TahfidzFlow                     web/src/lib/database-url.ts line 2, just read it
+D:\azkacoding                            empty now, delete it yourself in File Explorer
+Amanah Cash folder                       still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick        in every quiz and pemanasan
+MDN "How the web works"                  suggestion: after part 2, before part 4
+regex vs wildcard                        small, along the way when using grep
+check Neon Compute numbers               once a month
+download CS50P certificate PDF           before 30 June 2027
 ```

@@ -144,31 +144,32 @@ wajib diulang         dari #45, di #46 dan #47, bentuk berbeda:
                       arti flag: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
                       2>&1 bukan 2&>1 (exec: 2: not found, exit 127)
-pemanasan berikutnya  materi Hari 13:
-                      repo publik membuka SELURUH riwayat: git show HEAD~1:.env (HEAD, ~1),
-                      kenapa password harus diganti, bukan cuma filenya dihapus
-                      VS Code "dua alam": jendela di Windows (D:\...) lawan di WSL (~/...),
-                      cara masuk WSL (code . dari Ubuntu, atau tombol >< Connect to WSL),
-                      kenapa JavaScript di WSL (node cuma ada di WSL), extension dipasang terpisah
-                      workspace dan file .code-workspace
-                      kenapa D:\backup-tahfidzflow tidak boleh dipindah (backup.sh 06.30)
-                      ulangan yang masih keliru 26 Des:
-                      xargs tanpa -r: missing operand -> 123 -> set -e -> dump JADI tapi tanpa
-                      "selesai"; -r membuat rm TIDAK jalan saat kosong, skripnya yang lanjut
-                      environment-specific = khusus satu tempat jalan (bukan "sesedikit mungkin")
-                      belum sempat ditanya: ls -lh "$FOLDER"/tahfidzflow-*.dump, guna rm -f di
-                      .tmp sisa
+pemanasan berikutnya  (updated 27 Dec, from today's pemanasan and murojaah fase 2)
+                      git: HEAD = newest commit, ~1 = one step back (HEAD~1 = the one before)
+                      why D:\backup-tahfidzflow must not move: backup.sh writes to a fixed path
+                      /mnt/d/backup-tahfidzflow (LOG line 5, FOLDER line 18). WSL CAN read
+                      Windows folders through /mnt/d. If the folder moves, exec >> "$LOG" fails,
+                      set -eu stops the script, and nothing reaches the log
+                      xargs without -r (3rd time half right): empty list -> rm: missing operand
+                      -> 123 -> set -e stops. The dump is FINE, only "selesai" is missing
+                      from the log. With -r, rm does not run at all, so the script goes on
+                      VS Code: one app, two worlds (window in Windows D:\ or in WSL ~/),
+                      extensions are installed separately in WSL
+                      .tmp sweep: rm -f "$FOLDER"/tahfidzflow-*.dump.tmp cleans leftovers from
+                      failed days. rm -f "$FILE.tmp" only removes today's (useless after mv)
+                      pipeline exit = exit code of the LAST command (a typo in ls is hidden by
+                      xargs; estafet: only the last runner's result is reported)
+                      shebang: #!/bin/bash (slash in front; "#! bin/bash" is wrong)
+                      * inside quotes is literal: "tahfidzflow-*.dump" made a file named with a star
 posisi roadmap        langkah 1 JavaScript dan cara kerja web SEDANG JALAN (mulai 25 Des):
                       javascript.info Part 1, aturan di bagian Cara belajar JavaScript
-lanjut dari           buat dan buka ~/belajar-js di alam WSL (mkdir -p, cd, code .; pojok kiri
-                      bawah WSL: Ubuntu), file JS lama ada di D:\dev\latihan\js-parkir.
-                      Lalu bab 2.1 sampai 2.4 (Hello world, Code structure, "use strict",
-                      Variables) beserta latihannya, BELUM dibaca. Percobaan variabel.js belum
-                      dijalankan (tebak dulu; isinya di javascript.md Hari 12 dan 13).
-                      Lalu cari const di web/src/lib/database-url.ts baris 2
-murojaah fase 2       26 Des 05.20: tidak ada laporan di sesi, belum tercatat. Tanyakan dulu
-                      apakah sudah dikerjakan; kalau belum, Sabtu 2 Jan 05.20: backup.sh dari
-                      layar kosong di ~/latihan-backup, lalu diff dengan ~/scripts/backup.sh
+lanjut dari           ~/belajar-js is ready in WSL (27 Dec). Next: javascript.info chapters 2.1
+                      to 2.4 (Hello world, Code structure, "use strict", Variables) with the
+                      tasks, then variabel.js (guess first). Then read const in
+                      web/src/lib/database-url.ts line 2
+murojaah fase 2       #1 DONE 27 Dec (moved from Sat 26 Dec): backup.sh from a blank screen,
+                      84 min, 1 help, passed (exit 0, dump 570K, log mulai/selesai). Notes in
+                      fase-2/murojaah.md. Next: Sat 2 Jan 05.20
 murojaah CS50P        #15 SELESAI 27 Des: Felipe's Taqueria, 1,5 jam, check50 7/7 (catatan di
                       cs50p/murojaah.md). Berikutnya #16, Minggu 3 Jan 05.20, usul camelCase (Pset 2)
 ```
