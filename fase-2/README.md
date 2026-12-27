@@ -1,150 +1,157 @@
 # Fase 2
 
-CS50P tamat 12 Desember 2026 (arsipnya di folder [`cs50p`](../cs50p)). Folder ini berisi catatan fase 2 roadmap saya.
+I finished CS50P on 12 December 2026 (the archive is in the [`cs50p`](../cs50p) folder). This folder holds my notes for phase 2 of my roadmap.
 
-Jembatan dari CS50P ke sini ada di [`cs50p/setelah-sertifikat.md`](../cs50p/setelah-sertifikat.md), Hari 1 sampai 4. Catatan di folder ini meneruskan hitungannya mulai Hari 5.
+Notes before 27 Dec 2026 are in Indonesian.
+
+The bridge from CS50P to here is in [`cs50p/setelah-sertifikat.md`](../cs50p/setelah-sertifikat.md), Hari (day) 1 to 4. The notes in this folder continue that count from Hari 5.
 
 ## Roadmap fase 2
 
-Target bulan 5 sampai 7. Praktiknya di `aplikasi-apotik` dan TahfidzFlow.
+Target: months 5 to 7. I practice on `aplikasi-apotik` and TahfidzFlow.
 
 ```
-0. pengamanan TahfidzFlow    backup, log error, rollback, sslmode     SELESAI 24 Des 2026
-   catatan bukti dampak      jumlah guru, santri, sejak kapan dipakai SELESAI 23 Des 2026
-1. JavaScript dan cara kerja web                                     SEDANG JALAN mulai 25 Des 2026
-2. Git lewat terminal
-3. TypeScript dan SQL
-4. React dan Next.js
+0. secure TahfidzFlow        backup, error log, rollback, sslmode     DONE 24 Dec 2026
+   impact note               number of teachers, students, used since DONE 23 Dec 2026
+1. JavaScript and how the web works                                  IN PROGRESS since 25 Dec 2026
+2. Git in the terminal
+3. TypeScript and SQL
+4. React and Next.js
 ```
 
-Tanda lulusnya satu kalimat: *bisa menelusuri satu alur TahfidzFlow dari halaman sampai database.*
+The sign that I pass is one sentence: *I can trace one TahfidzFlow flow from the page to the database.*
 
-Pegangannya: satu jalur utama per fase, tidak menambah kursus baru sebelum yang sekarang selesai.
+My rule: one main path per phase, no new course before the current one is finished.
 
-## Cara belajar JavaScript
+## How I learn JavaScript
 
-Disepakati 25 Des 2026, berlaku untuk langkah 1 roadmap.
+Agreed on 25 Dec 2026, for step 1 of the roadmap.
 
 ```
-jalur utama          javascript.info Part 1: bagian 2 Fundamentals (termasuk ?? dan arrow function),
+main path            javascript.info Part 1: part 2 Fundamentals (including ?? and arrow functions),
                      4 Objects, 5 Data types, 10 Error handling, 11 Promises async/await, 13 Modules
-cara kerja web       satu artikel MDN "How the web works" (usulan: dibaca sesudah bagian 2, sebelum bagian 4)
-tempat praktik       node di Ubuntu, folder ~/belajar-js
-freeCodeCamp         ditunda, diambil nanti kalau butuh sertifikat
+how the web works    one MDN article "How the web works" (suggestion: after part 2, before part 4)
+where I practice     node in Ubuntu, folder ~/belajar-js
+freeCodeCamp         later, only if I need a certificate
 ```
 
-Aturannya:
+The rules:
 
-1. **Saat buntu:** Claude seperti Duck, cuma memberi petunjuk bertahap (pertanyaan pancingan, lalu nama konsep atau bagian bab, lalu contoh kecil yang berbeda dari soalnya), tanpa kode jawaban.
-2. **Lama mencoba sendiri:** istilah yang tidak dipahami, cari 5 menit di MDN lalu boleh tanya. Maksud soal boleh langsung didiskusikan. Sintaks atau error, 30 menit sendiri dulu. Alur yang buntu, tulis langkahnya sebagai komentar, lalu bawa sesudah 30 menit.
-3. **Tombol "solution":** baru dibuka sesudah kode saya sendiri jalan di node, untuk membandingkan. Kalau terpaksa dibuka karena buntu, soal itu dikerjakan ulang dari layar kosong besoknya.
-4. **Komentar sebelum kode:** tidak wajib. Tulis komentar dulu kalau ragu lebih dari semenit dua menit, atau soalnya lebih dari 3 langkah. Wajib cuma kalau buntu dan dibawa ke Claude. Patokannya: sesudah kodenya jalan, saya harus bisa menjelaskan setiap barisnya.
-5. **Copilot di ~/belajar-js:** dimatikan, seperti saat murojaah. Autocomplete bawaan VS Code tetap boleh.
-6. **Sesudah latihan:** kode yang sudah jalan dikirim ke Claude untuk dibahas, dan bagian yang keliru masuk ke kuis berikutnya.
-7. **Urutan satu sesi:** kuis, kuis kosakata, pemanasan, baca satu subbab, ketik ulang contohnya di node tanpa copy paste, kerjakan latihannya, cari konsep yang sama di kode TahfidzFlow (cukup dibaca), lalu tutup sesi. Untuk langkah TahfidzFlow, Claude yang memilihkan satu file kecil dengan baris persisnya (5 sampai 15 baris), tugas saya menjawab baris mana yang memakai konsep hari ini dan apa yang dikerjakannya. Kalau tidak ada contohnya (misalnya alert), langkah ini dilewati.
-8. **Target per sesi:** hari biasa 2 subbab beserta semua latihannya, hari padat minimal 1 subbab. Kalau target terlampaui, saya yang lapor.
-9. **Latihan yang dikerjakan:** semuanya.
-10. **Mencatat bantuan:** satu baris per latihan yang memakai petunjuk atau tombol solution, misalnya "2.3 no.2: petunjuk tingkat 2". Latihan itu diulang besok dan masuk kuis.
-11. **Kata Inggris baru:** dicatat di [`kosakata.md`](kosakata.md) beserta arti dan contoh kalimat dari tempat ditemukan, lalu diulang lewat kuis kosakata dengan pengulangan berjarak (aturan di bawah).
-12. **Tempat aturan ini:** bagian ini, dibaca buka-sesi tiap pagi.
+1. **When I'm stuck:** Claude acts like the Duck. It only gives step-by-step hints (a guiding question, then the name of the concept or the chapter part, then a small example that is different from the task), with no answer code.
+2. **How long I try alone:** a word I don't understand, search MDN for 5 minutes, then I may ask. The meaning of a task can be discussed right away. Syntax or errors, 30 minutes alone first. A stuck flow, write the steps as comments, then bring them after 30 minutes.
+3. **The "solution" button:** I open it only after my own code runs in node, to compare. If I have to open it because I'm stuck, I redo that task from a blank screen the next day.
+4. **Comments before code:** not required. I write comments first if I hesitate for more than a minute or two, or if the task has more than 3 steps. Required only when I'm stuck and bring it to Claude. The test: after the code runs, I must be able to explain every line.
+5. **Copilot in ~/belajar-js:** turned off, like during murojaah. VS Code's built-in autocomplete (IntelliSense) is still allowed.
+6. **After practice:** I send the working code to Claude to discuss, and the wrong parts go into the next quiz.
+7. **Order of one session:** quiz, vocabulary quiz, pemanasan, read one sub-chapter, retype its examples in node without copy paste, do the tasks, find the same concept in the TahfidzFlow code (just reading), then tutup sesi. For the TahfidzFlow step, Claude picks one small file with the exact lines (5 to 15 lines). My job is to say which line uses today's concept and what it does. If there is no example (for example alert), this step is skipped.
+8. **Target per session:** a normal day 2 sub-chapters with all their tasks, a busy day at least 1 sub-chapter. If I go past the target, I report it.
+9. **Which tasks:** all of them.
+10. **Recording help:** one line per task where I used a hint or the solution button, for example "2.3 no.2: hint level 2". That task is redone the next day and goes into the quiz.
+11. **New English words:** written in [`kosakata.md`](kosakata.md) with the meaning and an example sentence from where I found it, then reviewed through the vocabulary quiz with spaced repetition (rules below).
+12. **Where these rules live:** this section, read by buka-sesi every morning.
 
-### Kuis kosakata (pengulangan berjarak)
+### Vocabulary quiz (spaced repetition)
 
-Disepakati 25 Des 2026, mulai 26 Des. Kuis utama tidak berisi soal kosakata lagi.
-
-```
-jadwal ulang     besok, lalu 3 hari, 7 hari, 14 hari
-salah            kembali ke "besok"
-benar di 14 hari dianggap hafal, jarang muncul (sekitar sebulan sekali)
-kuisnya          pilihan ganda, sekitar 10 soal (kira-kira 5 menit), sesudah kuis utama
-arah soal        campur: arti dari kata Inggris, dan memilih kata yang pas di kalimat
-yang diambil     kata yang jatuh tempo hari ini atau sudah lewat, paling lama duluan;
-                 lebih dari 10 pindah ke besok, kurang dari 10 kuisnya lebih pendek
-```
-
-Daftar kata dan jadwalnya ada di [`kosakata.md`](kosakata.md), diperbarui saat tutup sesi.
-
-## Isi folder
+Agreed on 25 Dec 2026, started 26 Dec. The main quiz has no vocabulary questions anymore.
 
 ```
-pengamanan-tahfidzflow.md    backup, restore, log error, rollback, sslmode
-javascript.md                langkah 1: JavaScript dan cara kerja web (mulai Hari 12)
-murojaah.md                  murojaah fase 2, tiap Sabtu 05.20
-kosakata.md                  kata Inggris baru dan jadwal ulangnya
+review schedule  tomorrow, then 3 days, 7 days, 14 days
+wrong            back to "tomorrow" (besok)
+right at 14 days counted as memorized, shows up rarely (about once a month)
+the quiz         multiple choice, about 10 questions (about 5 minutes), after the main quiz
+question types   mixed: the meaning of an English word, and picking the right word in a sentence
+which words      words due today or overdue, the most overdue first;
+                 more than 10 move to tomorrow, fewer than 10 makes a shorter quiz
 ```
 
-Satu file per topik, isinya dibagi per Hari. File baru menyusul sesuai urutan roadmap.
+The word list and its schedule are in [`kosakata.md`](kosakata.md), updated at tutup sesi.
 
-## Murojaah mingguan
-
-```
-Sabtu 05.20    murojaah fase 2, satu prosedur dari layar kosong    fase-2/murojaah.md
-Minggu 05.20   murojaah CS50P, satu soal lama dari layar kosong    cs50p/murojaah.md
-```
-
-Keduanya tanpa catatan, tanpa AI, Copilot dimatikan, dokumentasi boleh dibuka. Yang harian (sesudah kuis) namanya pemanasan, bukan murojaah.
-
-## Kuis harian
-
-Sekitar 14 soal, pilihan ganda:
+## What is in this folder
 
 ```
-~10 soal   materi fase 2 yang baru dipelajari
-~4 soal    CS50P lama, dua minggu yang sedang gilirannya
+pengamanan-tahfidzflow.md    backup, restore, error log, rollback, sslmode
+javascript.md                step 1: JavaScript and how the web works (since Hari 12)
+murojaah.md                  murojaah fase 2, every Saturday 05.20
+kosakata.md                  new English words and their review schedule
 ```
 
-Kosakata tidak lagi masuk kuis ini. Mulai 26 Des ada kuis kosakata terpisah sesudahnya (lihat Cara belajar JavaScript).
+One file per topic, split by Hari. New files come in roadmap order.
 
-Giliran minggu CS50P lama, berputar terus mulai Kuis #38:
-
-```
-#38   Week 3 dan Week 8
-#39   Week 4 dan Week 9
-#40   Week 0 dan Week 5
-#41   Week 1 dan Week 6
-#42   Week 2 dan Week 7
-#43   kembali ke Week 3 dan Week 8, dan seterusnya
-```
-
-Soal yang salah muncul lagi di dua kuis berikutnya dengan bentuk berbeda.
-
-## Posisi terakhir
-
-Diperbarui setiap tutup sesi. Terakhir: 26 Desember 2026, sesudah Hari 13.
+## Weekly murojaah
 
 ```
-kuis terakhir         #45, 12/16, salah nomor:
-                      2  type hints: def dobel(n: str), dobel(4) -> 8 (n: str cuma catatan,
-                         tidak dicek; ini salah kedua kali sesudah #44 no.15)
-                      6  echo $"TANGGAL" -> keluar tulisan TANGGAL ($ menempel ke kutip,
-                         bukan ke nama). Yang benar "$TANGGAL"
-                      11 >> membuat file log SENDIRI kalau belum ada; yang tidak dibuat
-                         otomatis cuma foldernya (makanya mkdir -p)
-                      14 Week 0: print("a", "b", sep="-", end="!"); print("c") -> a-b!c
-                      ulangan BENAR: break (ulangan pertama dari #44), isnumeric "-5" (SELESAI)
-                      benar juga: kutip satu date, bintang di dalam kutip, --, pooler Vercel,
-                      deployment menyalin variabel, run after missed, verify-full, README
-                      profil, pytest.raises
-kuis berikutnya       #46, giliran Week 1 dan Week 6
-                      komposisi: ~10 fase 2 + ~4 CS50P, tanpa kosakata
-kuis kosakata         Minggu 27 Des, sesudah kuis utama. Jatuh tempo 27 Des ada 12 kata
-                      (off by one dan workspace dulu), jadi 2 yang paling akhir pindah ke 28 Des.
-                      Hasil 26 Des: 9/10, off by one salah (kembali ke besok)
-wajib diulang         dari #45, di #46 dan #47, bentuk berbeda:
-                      type hints cuma catatan (salah dua kali, beri bentuk baru)
-                      $"VAR" lawan "$VAR"
-                      >> membuat file sendiri, folder tidak
-                      sep dan end di print (Week 0)
-                      dari #44, terakhir kali di #46:
-                      break sejajar if lawan break di dalam if
-                      permintaan Azka, di SETIAP kuis/pemanasan/latihan sampai nempel:
-                      kutip dua (hidup: $VAR, $(cmd)) lawan kutip satu (beku: date '+%Y ...')
-                      lawan tanpa kutip (pola *-pooler*, tahfidzflow-*.dump)
-                      "$FILE" bukan $"FILE"; $(date +%Y-%m-%d) bukan $("date ...")
-                      arti flag: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
+Saturday 05.20   murojaah fase 2, one procedure from a blank screen   fase-2/murojaah.md
+Sunday 05.20     murojaah CS50P, one old problem from a blank screen  cs50p/murojaah.md
+```
+
+Both with no notes, no AI, Copilot off, documentation allowed. The daily one (after the quiz) is called pemanasan (warm-up), not murojaah.
+
+## Daily quiz
+
+About 14 multiple-choice questions:
+
+```
+~10 questions   phase 2 material I just learned
+~4 questions    old CS50P, the two weeks whose turn it is
+```
+
+Vocabulary is no longer in this quiz. Since 26 Dec there is a separate vocabulary quiz after it (see How I learn JavaScript).
+
+Turns of old CS50P weeks, rotating since Quiz #38:
+
+```
+#38   Week 3 and Week 8
+#39   Week 4 and Week 9
+#40   Week 0 and Week 5
+#41   Week 1 and Week 6
+#42   Week 2 and Week 7
+#43   back to Week 3 and Week 8, and so on
+```
+
+A wrong question comes back in the next two quizzes in a different form.
+
+## Posisi terakhir (last position)
+
+Updated at every tutup sesi. Last: 27 December 2026, after Hari 14.
+
+```
+last quiz             #46, 13/16, wrong numbers:
+                      1  type hints: the TypeError came from + (str plus int), NOT from the hint.
+                         The hint is only a label and is never checked. 3rd time wrong
+                         (#44 no.15, #45 no.2, #46 no.1)
+                      3  >> into a folder that does not exist -> error. >> creates the FILE,
+                         never the FOLDER (mkdir -p first). 2nd time wrong (opposite of #45 no.11)
+                      10 tail -n +8 = start FROM line 8 (with ls -1r newest first, that is the
+                         oldest ones, the ones to delete). tail -n 8 = the last 8 lines
+                      repeats RIGHT: break (DONE, last time), sep/end (DONE), $"FOLDER"
+                      also right: single vs double quotes, "*-pooler*", $("date ..."), 2>&1,
+                      set -u, -Fc, Week 1 if/elif, match case _, Week 6 mode "w", replace
+next quiz             #47, turn of Week 2 and Week 7
+                      mix: ~10 phase 2 + ~4 CS50P, no vocabulary
+vocabulary quiz       Mon 28 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
+                      Result 27 Dec: 9/10, dump wrong (back to tomorrow)
+must repeat           from #46, in #47 and #48, a NEW form each time:
+                      type hints are only labels (3rd time wrong, try a new shape, for example
+                      a function that works with a wrong type, or a str * int)
+                      >> into a missing folder fails, the file is created only if the folder exists
+                      tail -n +8 (from line 8) vs tail -n 8 (last 8)
+                      from #45, last time in #47:
+                      $"VAR" vs "$VAR"
+                      Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
+                      double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen: date '+%Y ...')
+                      vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
+                      "$FILE" not $"FILE"; $(date +%Y-%m-%d) not $("date ...")
+                      flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
-                      2>&1 bukan 2&>1 (exec: 2: not found, exit 127)
-pemanasan berikutnya  (updated 27 Dec, from today's pemanasan and murojaah fase 2)
+                      2>&1 not 2&>1 (exec: 2: not found, exit 127)
+pemanasan next        new from Hari 14 (JavaScript 2.1):
+                      <script src="alert.js"></script>: src goes INSIDE the opening tag. Written
+                      after the > it becomes JavaScript code (a variable named src), blank page
+                      alert only exists in the browser; in node use console.log
+                      type="text/javascript" and language are obsolete (usang), not needed
+                      cache: the browser keeps a downloaded script.js and reuses it
+                      why Part 1 works in node: it is about the language only
+                      still from today's pemanasan and murojaah fase 2:
                       git: HEAD = newest commit, ~1 = one step back (HEAD~1 = the one before)
                       why D:\backup-tahfidzflow must not move: backup.sh writes to a fixed path
                       /mnt/d/backup-tahfidzflow (LOG line 5, FOLDER line 18). WSL CAN read
@@ -161,15 +168,15 @@ pemanasan berikutnya  (updated 27 Dec, from today's pemanasan and murojaah fase 
                       xargs; estafet: only the last runner's result is reported)
                       shebang: #!/bin/bash (slash in front; "#! bin/bash" is wrong)
                       * inside quotes is literal: "tahfidzflow-*.dump" made a file named with a star
-posisi roadmap        langkah 1 JavaScript dan cara kerja web SEDANG JALAN (mulai 25 Des):
-                      javascript.info Part 1, aturan di bagian Cara belajar JavaScript
-lanjut dari           ~/belajar-js is ready in WSL (27 Dec). Next: javascript.info chapters 2.1
-                      to 2.4 (Hello world, Code structure, "use strict", Variables) with the
-                      tasks, then variabel.js (guess first). Then read const in
-                      web/src/lib/database-url.ts line 2
+roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
+                      javascript.info Part 1, rules in How I learn JavaScript.
+                      Chapter 2.1 DONE 27 Dec (both tasks)
+continue from         javascript.info chapters 2.2 to 2.4 (Code structure, "use strict",
+                      Variables) with the tasks, then variabel.js (guess first). Then read const
+                      in web/src/lib/database-url.ts line 2
 murojaah fase 2       #1 DONE 27 Dec (moved from Sat 26 Dec): backup.sh from a blank screen,
                       84 min, 1 help, passed (exit 0, dump 570K, log mulai/selesai). Notes in
-                      fase-2/murojaah.md. Next: Sat 2 Jan 05.20
-murojaah CS50P        #15 SELESAI 27 Des: Felipe's Taqueria, 1,5 jam, check50 7/7 (catatan di
-                      cs50p/murojaah.md). Berikutnya #16, Minggu 3 Jan 05.20, usul camelCase (Pset 2)
+                      fase-2/murojaah.md. Next: #2, Sat 2 Jan 05.20
+murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria, 1.5 hours, check50 7/7 (notes in
+                      cs50p/murojaah.md). Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
 ```

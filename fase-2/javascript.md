@@ -1,25 +1,27 @@
-# JavaScript dan cara kerja web
+# JavaScript and how the web works
 
-Langkah 1 roadmap fase 2. Jalur utamanya [javascript.info](https://javascript.info/) Part 1 (bab terpilih) ditambah satu artikel MDN soal cara kerja web. Praktiknya pakai node di Ubuntu (folder `~/belajar-js`), lalu konsep yang sama saya cari di kode TahfidzFlow, cukup dibaca.
+Step 1 of the phase 2 roadmap. The main path is [javascript.info](https://javascript.info/) Part 1 (selected chapters) plus one MDN article about how the web works. I practice with node in Ubuntu (folder `~/belajar-js`), then I look for the same concept in the TahfidzFlow code, just reading.
 
-Aturan belajarnya ada di [`README.md`](README.md), bagian **Cara belajar JavaScript**.
+The learning rules are in [`README.md`](README.md), section **How I learn JavaScript**.
 
-# Hari 12 - 25 Desember (Jumat)
+This file was translated into English on 27 Dec 2026. Hari 12 and 13 were first written in Indonesian.
 
-Sekitar 3 jam. Pagi kuis #44 dan pemanasan, yang isinya masih materi backup Hari 11. Sesudah itu memilih sumber belajar langkah 1, lalu menyepakati 12 aturan belajar JavaScript, dan mulai membaca pengantar javascript.info. Siang sampai sore dipakai merapikan GitHub. Malam menyepakati kuis kosakata yang dipisah dari kuis utama.
+# Hari 12 - 25 December (Friday)
 
-## Kuis #44
+About 3 hours. In the morning, quiz #44 and pemanasan, still about the backup material from Hari 11. After that I chose a learning source for step 1, agreed on 12 rules for learning JavaScript, and started reading the javascript.info introduction. From noon to the afternoon I tidied up GitHub. In the evening we agreed on a vocabulary quiz separate from the main quiz.
 
-18 soal: ulangan dari #42 dan #43, materi Hari 11, CS50P Week 4 dan Week 9, 3 kosakata. Hasilnya **16/18**.
+## Quiz #44
 
-Ulangan yang **benar**: isnumeric dengan `" 15 "`, print tanpa return (jadwalnya selesai), titik di regex (selesai). Semua soal kutip, `$`, `$( )`, `2>&1`, `tail -n +8`, `set -u`, dan diff juga benar. Kosakata 3 soal benar semua.
+18 questions: repeats from #42 and #43, Hari 11 material, CS50P Week 4 and Week 9, 3 vocabulary. Result **16/18**.
+
+Repeats that were **right**: isnumeric with `" 15 "`, print without return (its schedule is done), the dot in regex (done). All the questions about quotes, `$`, `$( )`, `2>&1`, `tail -n +8`, `set -u`, and diff were also right. The 3 vocabulary questions were all right.
 
 ```
-nomor 3     break sejajar dengan if di dalam for     SALAH (padahal ini kesempatan terakhir)
-nomor 15    type hints                               SALAH
+number 3     break at the same level as if inside for     WRONG (and this was the last chance)
+number 15    type hints                                   WRONG
 ```
 
-**Nomor 3.** Kodenya:
+**Number 3.** The code:
 
 ```
 for nama in ["Ali", "Budi", "Caca"]:
@@ -28,80 +30,80 @@ for nama in ["Ali", "Budi", "Caca"]:
     break
 ```
 
-`break` yang sejajar dengan `if` itu bukan bagian dari if, jadi dibaca di **setiap** putaran. Putaran pertama Ali, if-nya salah, lalu break langsung menghentikan loop. Hasilnya tidak ada yang tercetak sama sekali. Saya buktikan dengan versi yang ada `print("cek", nama)` di atasnya:
+The `break` at the same level as `if` is not part of the if, so it runs in **every** loop round. First round is Ali, the if is false, then break stops the loop right away. Nothing is printed at all. I proved it with a version that has `print("cek", nama)` above it:
 
 ```
-cek Ali        (cuma satu baris, loop berhenti di putaran pertama)
+cek Ali        (only one line, the loop stops in the first round)
 ```
 
-Kalau break dimasukkan ke dalam if (sejajar dengan `print("ketemu")`), baru loop jalan sampai Budi lalu berhenti. Ibaratnya santri yang setoran: break di dalam if itu "berhenti kalau sudah sampai ayat yang dicari", break sejajar if itu "berhenti sesudah ayat pertama, apa pun ayatnya".
+If break goes inside the if (at the same level as `print("ketemu")`), the loop runs until Budi and then stops. Like a santri doing setoran: break inside the if is "stop when you reach the ayah you are looking for", break at the same level as if is "stop after the first ayah, whatever it is".
 
-**Nomor 15.** `def dobel(n: int)` lalu `dobel("3")`. Saya kira Python menolak karena bukan int. Ternyata `n: int` cuma catatan, Python **tidak mengeceknya** waktu program jalan. String dikali 2 artinya diulang:
+**Number 15.** `def dobel(n: int)` then `dobel("3")`. I thought Python would reject it because it is not an int. In fact `n: int` is only a note, Python **does not check it** while the program runs. A string times 2 means it is repeated:
 
 ```
 python3 -c 'print("3" * 2, 3 * 2)'
 33 6
 ```
 
-Yang bisa menangkap kesalahan seperti ini mypy, bukan Python-nya sendiri.
+The tool that can catch mistakes like this is mypy, not Python itself.
 
-## Pemanasan (materi Hari 11)
-
-```
-1. pipeline dan set -e           setengah
-2. pooler lawan direct           setengah (sisi pg_dump BENAR, ulangan Hari 11 selesai)
-3. preview 17 Des                hampir benar
-4. xargs tanpa -r dan rm -f      belum
-5. ls semua dump di $FOLDER      salah
-```
-
-**Nomor 1.** Saya bilang "yang dilihat yang sebelumnya". Yang benar kebalikannya: angka sebuah pipeline itu angka perintah **terakhir** (xargs), jadi error ls yang di depan justru tersembunyi. Akibatnya yang belum saya sebut: angka 0 belum tentu aman, jadi log tetap harus dibaca.
-
-**Nomor 2.** Sisi pg_dump sudah benar: lewat pooler sambungannya bisa berganti di tengah jalan, padahal pg_dump butuh satu sambungan utuh. Sisi DATABASE_URL belum saya sebut: di Vercel, setiap guru membuka halaman, banyak server kecil menyala dan masing-masing membuka sambungan sendiri. Tanpa pooler, jumlahnya cepat melewati batas Neon.
-
-**Nomor 3.** "Menyimpan alamat lama" sudah benar. Kata kuncinya yang kurang: variabel disalin **saat deployment dibuat**. Mengganti variabel tidak mengubah deployment yang sudah ada, makanya perlu redeploy. Dan link preview itu tetap tersambung ke database asli.
-
-**Nomor 4.** Rantainya saya lupa:
+## Pemanasan (Hari 11 material)
 
 ```
-tanpa -r, dump belum lebih dari 7
-xargs tetap menjalankan rm tanpa nama file
+1. pipeline and set -e           half
+2. pooler vs direct              half (the pg_dump side RIGHT, Hari 11 repeat done)
+3. the 17 Dec preview            almost right
+4. xargs without -r and rm -f    not yet
+5. ls all dumps in $FOLDER       wrong
+```
+
+**Number 1.** I said "it looks at the one before". The right answer is the opposite: the exit code of a pipeline is the code of the **last** command (xargs), so an ls error in front is hidden. The result I had not said yet: 0 does not always mean safe, so the log must still be read.
+
+**Number 2.** The pg_dump side was already right: through the pooler the connection can switch in the middle, but pg_dump needs one whole connection. The DATABASE_URL side I had not said yet: on Vercel, every time a teacher opens a page, many small servers start, and each one opens its own connection. Without the pooler, the number quickly goes over Neon's limit.
+
+**Number 3.** "It keeps the old address" was right. The missing key word: variables are copied **when the deployment is made**. Changing a variable does not change a deployment that already exists, so a redeploy is needed. And that preview link is still connected to the real database.
+
+**Number 4.** I forgot the chain:
+
+```
+without -r, there are not more than 7 dumps yet
+xargs still runs rm with no file name
 -> rm: missing operand
--> xargs keluar 123
--> set -e menghentikan skrip
--> "selesai" tidak tercatat, padahal dump-nya jadi
+-> xargs exits 123
+-> set -e stops the script
+-> "selesai" is not logged, even though the dump was made
 ```
 
-`-r` itu `--no-run-if-empty`. `-f` di `rm` membuat rm tidak protes kalau tidak ada .tmp sisa, jadi tidak ada alarm palsu.
+`-r` is `--no-run-if-empty`. `-f` on `rm` makes rm not complain if there is no leftover .tmp, so there is no false alarm.
 
-**Nomor 5.** Saya tulis `ls -lh "$FILE"`, itu cuma dump hari ini. Yang benar: variabel di dalam kutip, bintang di luar.
+**Number 5.** I wrote `ls -lh "$FILE"`, which is only today's dump. The right way: the variable inside quotes, the star outside.
 
 ```
 ls -lh "$FOLDER"/tahfidzflow-*.dump
 ```
 
-Percobaannya saya jalankan sendiri, semua hasilnya sesuai pembahasan:
+I ran the experiments myself, and all results matched the discussion:
 
 ```
 printf '' | xargs rm -v --; echo $?                    123
 printf '' | xargs -r rm -v --; echo $?                 0
 rm /tmp/tidak-ada.tmp; echo $?                         1
 rm -f /tmp/tidak-ada.tmp; echo $?                      0
-ls -lh "$FOLDER/tahfidzflow-*.dump"; echo $?           2   (bintang di dalam kutip jadi huruf biasa)
+ls -lh "$FOLDER/tahfidzflow-*.dump"; echo $?           2   (a star inside quotes becomes a normal letter)
 ls -lh "$FOLDER"/tahfidzflow-*.dump; echo $?           0
 ```
 
-Bonus: dump 25 Des jam 06:30 ada, 570K. Backup otomatis jalan sendiri lagi. Baru ada 6 dump (18, 19, 21, 23, 24, 25), jadi belum ada yang dihapus.
+Bonus: the 25 Dec 06:30 dump is there, 570K. The automatic backup ran by itself again. There were only 6 dumps (18, 19, 21, 23, 24, 25), so nothing was deleted yet.
 
-## Memilih sumber belajar langkah 1
+## Choosing a learning source for step 1
 
-Sebelum memilih, yang paling sering muncul di kode TahfidzFlow dihitung dulu (396 file di `web/src`), supaya yang saya pelajari memang yang nanti saya baca:
+Before choosing, I counted what appears most in the TahfidzFlow code (396 files in `web/src`), so what I learn is what I will read later:
 
 ```
 =>  (arrow function)        1956
 import / export             1861 / 941
 await / async               1106 / 530
-??  dan  ?.                 630 / 429
+??  and  ?.                 630 / 429
 .map  .filter               435 / 146
 ... (spread)                348
 new Date                    237
@@ -109,98 +111,97 @@ const { } (destructuring)   130
 try { } catch               68
 ```
 
-Pilihannya dua:
+There were two choices:
 
 ```
-javascript.info Part 1      teks dan tugas kecil, gratis, tanpa video, tanpa sertifikat
-freeCodeCamp JavaScript     interaktif, ada kuis dan proyek, tanpa video
+javascript.info Part 1      text and small tasks, free, no video, no certificate
+freeCodeCamp JavaScript     interactive, has quizzes and projects, no video
 ```
 
-Saya sempat tanya sertifikatnya. Ternyata halaman freeCodeCamp javascript-v9 sekarang menulis kursus itu **tidak punya ujian dan sertifikat lagi**. Menurut pengumuman freeCodeCamp 22 Des 2026, materi JavaScript digabung ke kursus "Web Design with HTML, CSS, and JavaScript", dan ujiannya satu untuk ketiganya, paling banyak sekali tiap 30 hari. Jadi kalau cuma belajar JavaScript, ujian itu susah lulus.
+I asked about the certificate. The freeCodeCamp javascript-v9 page now says that course **has no exam and certificate anymore**. According to freeCodeCamp's announcement on 22 Dec 2026, the JavaScript material was merged into the course "Web Design with HTML, CSS, and JavaScript", and there is one exam for all three, at most once every 30 days. So if I only learn JavaScript, that exam is hard to pass.
 
-Keputusan saya: **sertifikat tidak wajib, yang penting sejalan dengan roadmap.** Jalur utamanya javascript.info Part 1, karena bab-babnya pas dengan daftar di atas:
-
-```
-bagian 2    Fundamentals (18 bab, sudah termasuk ?? dan arrow function)
-bagian 4    Objects
-bagian 5    Data types (array methods, Date, JSON)
-bagian 10   Error handling
-bagian 11   Promises, async/await
-bagian 13   Modules (import/export)
-```
-
-Ditambah satu artikel MDN "How the web works" untuk sisi web. freeCodeCamp ditunda sampai nanti kalau butuh sertifikat. Node di Ubuntu saya sudah ada: `node --version` keluar `v24.18.0`.
-
-## JavaScript jalan di dua tempat
-
-Hal penting sebelum mulai: JavaScript jalan di **browser** (halaman yang dilihat guru) dan di **server** lewat node (bagian yang mengambil data dari Neon). TahfidzFlow memakai dua-duanya.
+My decision: **a certificate is not required, what matters is staying on the roadmap.** The main path is javascript.info Part 1, because its chapters match the list above:
 
 ```
-browser     punya alert, prompt (F12 lalu tab Console)
-node        tidak punya alert dan prompt, dipakai di ~/belajar-js
+part 2    Fundamentals (18 chapters, already includes ?? and arrow functions)
+part 4    Objects
+part 5    Data types (array methods, Date, JSON)
+part 10   Error handling
+part 11   Promises, async/await
+part 13   Modules (import/export)
 ```
 
-Waktu membaca pengantar javascript.info saya ketemu kalimat "a minimum of environment-specific notes". *Environment* di situ maksudnya tempat JavaScript dijalankan tadi, browser atau node. Jadi tutorialnya fokus ke JavaScript yang jalan di mana saja, dan hal yang khusus satu tempat dibuat sesedikit mungkin.
+Plus one MDN article "How the web works" for the web side. freeCodeCamp waits until I need a certificate. Node is already on my Ubuntu: `node --version` prints `v24.18.0`.
 
-## Aturan belajar JavaScript
+## JavaScript runs in two places
 
-Di CS50P ada Duck yang tidak langsung memberi jawaban, cuma memancing dengan pertanyaan. Di javascript.info tidak ada Duck, dan jawaban tiap latihan bisa dibuka sekali klik "solution". Jadi aturannya disepakati dulu. Lengkapnya 12 nomor di README, intinya:
+An important point before starting: JavaScript runs in the **browser** (the page teachers see) and on the **server** through node (the part that gets data from Neon). TahfidzFlow uses both.
 
 ```
-saat buntu          Claude jadi Duck: petunjuk bertahap, tanpa kode jawaban
-lama mencoba        istilah 5 menit cari di MDN, sintaks/error 30 menit sendiri dulu
-tombol solution     baru dibuka sesudah kode saya jalan; kalau terpaksa, besok diulang dari layar kosong
-komentar dulu       tidak wajib; wajib cuma kalau buntu dan dibawa ke Claude
-Copilot             mati di ~/belajar-js
-target              hari biasa 2 subbab, hari padat minimal 1 subbab
-mencatat bantuan    satu baris per latihan yang pakai petunjuk, latihan itu diulang besok
+browser     has alert, prompt (F12 then the Console tab)
+node        has no alert and prompt, used in ~/belajar-js
 ```
 
-Ibaratnya setoran hafalan: ustadz tidak membacakan ayatnya, cuma memberi kata pertamanya kalau santrinya macet. Petunjuk bertahap itu sama: pertanyaan pancingan dulu, lalu nama konsepnya, lalu contoh kecil yang beda dari soalnya.
+While reading the javascript.info introduction I found the sentence "a minimum of environment-specific notes". *Environment* there means the place where JavaScript runs, the browser or node. So the tutorial focuses on JavaScript that runs anywhere, and things that belong to only one place are kept as few as possible.
 
-Untuk komentar sebelum kode, saya tanya apakah wajib, karena di CS50P kalau alurnya sudah kebayang saya langsung menulis kode. Jawabannya tidak wajib. Patokannya: sesudah kodenya jalan, saya harus bisa menjelaskan **setiap barisnya**. Kalau ada satu baris yang tidak bisa saya jelaskan, berarti soal itu seharusnya dikomentari dulu.
+## Rules for learning JavaScript
 
-Untuk mencari konsep di kode TahfidzFlow, saya tidak perlu mencari sendiri di 400 file. Claude yang memilihkan satu file kecil dengan barisnya, saya tinggal menjawab baris mana yang memakai konsep hari ini dan apa kerjanya. Contoh untuk 2.4 (variabel): `web/src/lib/database-url.ts`, 9 baris, baris 2-nya
+In CS50P there is the Duck, which does not give the answer directly, it only guides with questions. javascript.info has no Duck, and the answer to every task opens with one click on "solution". So we agreed on rules first. The full 12 rules are in the README, the core:
+
+```
+when stuck          Claude is the Duck: step-by-step hints, no answer code
+how long to try     a word: 5 minutes on MDN, syntax/error: 30 minutes alone first
+solution button     opened only after my code runs; if I have to, redo it tomorrow from a blank screen
+comments first      not required; required only when stuck and brought to Claude
+Copilot             off in ~/belajar-js
+target              a normal day 2 sub-chapters, a busy day at least 1 sub-chapter
+recording help      one line per task that used a hint, that task is redone tomorrow
+```
+
+Like setoran hafalan: the ustadz does not read the ayah for you, he only gives the first word when the santri gets stuck. Step-by-step hints are the same: a guiding question first, then the name of the concept, then a small example that is different from the task.
+
+About comments before code, I asked if they are required, because in CS50P when I can already picture the flow I write the code right away. The answer: not required. The test: after the code runs, I must be able to explain **every line**. If there is one line I cannot explain, that task should have been commented first.
+
+To find a concept in the TahfidzFlow code, I don't have to search 400 files myself. Claude picks one small file with its lines, and I just say which line uses today's concept and what it does. Example for 2.4 (variables): `web/src/lib/database-url.ts`, 9 lines, line 2 is
 
 ```
 const connectionString = process.env.DATABASE_URL;
 ```
 
-yaitu `const` yang menyimpan DATABASE_URL yang kemarin saya ganti di Vercel.
+a `const` that holds the DATABASE_URL I changed in Vercel yesterday.
 
-Soal fase 0: waktu jurnal diperbarui jadi peta perjalanan fase 0 sampai 4, fase 0 (pengamanan TahfidzFlow) tercatat lewat target, karena perkiraan awalnya sekitar 1 jam tapi jadinya 10 hari (15 sampai 24 Des), isinya jauh lebih dalam. Fase 1 CS50P lebih cepat 35 hari dari target.
+About phase 0: when the journal was updated into a map of phases 0 to 4, phase 0 (securing TahfidzFlow) went past its target. The first guess was about 1 hour, but it took 10 days (15 to 24 Dec), and the content went much deeper. Phase 1 CS50P was 35 days faster than the target.
 
-## Merapikan GitHub
+## Tidying up GitHub
 
-Sampingan hari ini, tapi banyak istilah yang baru saya tahu:
+A side job today, but with many terms that were new to me:
 
 ```
-README profil        GitHub cuma menampilkan README dari repo yang namanya PERSIS username.
-                     Repo catatan ini dulu azkaparhanm (P), username saya azkafarhanm (F),
-                     jadi README-nya tidak pernah tampil. Sekarang repo ini diganti nama
-                     jadi azkafarhanm, alamat lama dialihkan otomatis.
-                     Jangan pernah membuat repo baru bernama azkaparhanm, supaya pengalihannya
-                     tidak putus.
-repo publik          membuka SELURUH riwayat commit, bukan cuma isi file sekarang.
-                     File yang sudah dihapus pun tetap bisa dibaca. Makanya TahfidzFlow
-                     (data santri asli) dan ALEDOTCOM (nomor HP panitia) tetap private,
-                     cukup ditampilkan lewat link dan penjelasan di README profil
-pin                  etalase profil, maksimal 6 repo yang saya pilih sendiri
-deskripsi repo       kalimat di kotak About (ikon gerigi), muncul juga di kartu pin
-cookie sesi          "tanda sudah login" yang dititipkan aplikasi di browser saya, makanya
-                     di laptop saya link TahfidzFlow langsung masuk admin. Orang lain tidak
-                     punya cookie itu, jadi berhenti di halaman login (cek: Ctrl+Shift+N)
-lisensi MIT          orang boleh memakai dan mengubah kode asal mencantumkan nama saya.
-                     Tanpa lisensi, secara hukum orang tidak boleh memakainya
-.venv                virtual environment, salinan Python dan pip yang dibuat otomatis.
-                     Tidak perlu di GitHub (bisa dibuat ulang), cukup masuk .gitignore
+profile README       GitHub only shows the README from the repo whose name is EXACTLY the username.
+                     This notes repo used to be azkaparhanm (P), my username is azkafarhanm (F),
+                     so its README never showed. Now this repo is renamed to azkafarhanm,
+                     and the old address redirects automatically.
+                     Never make a new repo named azkaparhanm, so the redirect does not break.
+public repo          opens the WHOLE commit history, not only the current files.
+                     Even deleted files can still be read. That is why TahfidzFlow
+                     (real student data) and ALEDOTCOM (committee phone numbers) stay private,
+                     shown only through links and a description in the profile README
+pin                  the profile showcase, at most 6 repos I choose myself
+repo description     the sentence in the About box (gear icon), also shown on the pin card
+session cookie       a "logged in" mark the app leaves in my browser, so on my laptop the
+                     TahfidzFlow link goes straight into admin. Other people don't have that
+                     cookie, so they stop at the login page (check: Ctrl+Shift+N)
+MIT license          people may use and change the code as long as they credit my name.
+                     Without a license, legally people may not use it
+.venv                virtual environment, a copy of Python and pip made automatically.
+                     Not needed on GitHub (it can be made again), just put it in .gitignore
 ```
 
-Karena link TahfidzFlow sekarang ada di README profil yang publik, password admin TahfidzFlow sudah saya ganti.
+Because the TahfidzFlow link is now in the public profile README, I changed the TahfidzFlow admin password.
 
-## Kuis kosakata dipisah
+## A separate vocabulary quiz
 
-Kalau kosakata cuma 3 soal per kuis, kata baru menumpuk lebih cepat daripada yang sempat diulang. Jadi mulai 26 Des kosakata punya kuis sendiri dengan **pengulangan berjarak**: kata diulang besok, lalu 3 hari, 7 hari, 14 hari. Salah kembali ke awal, benar di 14 hari dianggap hafal. Daftarnya di [`kosakata.md`](kosakata.md), awalnya 34 kata dari kuis #36 sampai #44 ditambah tiga kata hari ini. Kuis utama sekarang sekitar 14 soal tanpa kosakata.
+With only 3 vocabulary questions per quiz, new words pile up faster than they get reviewed. So from 26 Dec vocabulary has its own quiz with **spaced repetition**: a word comes back tomorrow, then after 3 days, 7 days, 14 days. Wrong goes back to the start, right at 14 days counts as memorized. The list is in [`kosakata.md`](kosakata.md), first 34 words from quizzes #36 to #44 plus three words from today. The main quiz is now about 14 questions with no vocabulary.
 
 ## Kosakata
 
@@ -211,43 +212,43 @@ environment-specific     khusus satu tempat jalan (browser      a minimum of env
                          atau node)
 ```
 
-Ketiganya sudah masuk `kosakata.md`, muncul di kuis kosakata besok.
+All three are in `kosakata.md`, in tomorrow's vocabulary quiz.
 
-## Yang mau dicoba
-
-```
-bab 2.1 sampai 2.4 javascript.info       Hello world, Code structure, "use strict", Variables,
-                                         plus latihannya. Yang sudah dibaca baru pengantar tutorialnya
-variabel.js di ~/belajar-js              tebak dulu sebelum node variabel.js: apa yang tercetak,
-                                         dan apakah "sampai sini?" ikut muncul sesudah juz = 29
-const di TahfidzFlow                     web/src/lib/database-url.ts baris 2, cukup dibaca
-murojaah fase 2 pertama                  Sabtu 26 Des 05.20, backup.sh dari layar kosong di
-                                         ~/latihan-backup, lalu diff dengan ~/scripts/backup.sh
-kutip, $, flag sampai nempel             tiap kuis dan pemanasan
-MDN "How the web works"                  usulan: sesudah bagian 2 selesai, sebelum bagian 4
-regex lawan wildcard                     kecil, sambil lalu waktu pakai grep
-cek angka Compute Neon                   sebulan sekali
-unduh PDF sertifikat CS50P               sebelum 30 Juni 2027
-```
-
-# Hari 13 - 26 Desember (Sabtu)
-
-Sekitar 2 jam. Pagi kuis #45, kuis kosakata pertama, pemanasan, dan percobaan riwayat git. Bab 2.1 sampai 2.4 belum sempat, karena siangnya dipakai merapikan VS Code di laptop (sisi Windows) lewat Claude di extension VS Code.
-
-## Kuis #45
-
-16 soal: 3 ulangan, 10 fase 2, 3 CS50P Week 0 dan Week 5. Hasilnya **12/16**.
-
-Ulangan yang **benar**: letak break (ulangan pertama dari #44), isnumeric dengan `"-5"` (jadwalnya **selesai**). Soal kutip satu di date, bintang di dalam kutip, arti `--`, pooler di Vercel, deployment menyalin variabel, run after missed, verify-full, README profil, dan pytest juga benar.
+## Yang mau dicoba (things to try)
 
 ```
-nomor 2     type hints, dobel(4) dengan n: str      SALAH (kedua kalinya, sesudah #44)
-nomor 6     echo $"TANGGAL"                         SALAH
-nomor 11    >> kalau file log belum ada             SALAH
-nomor 14    Week 0, print dengan sep dan end        SALAH
+javascript.info chapters 2.1 to 2.4      Hello world, Code structure, "use strict", Variables,
+                                         with the tasks. Only the tutorial introduction is read so far
+variabel.js in ~/belajar-js              guess first before node variabel.js: what is printed,
+                                         and does "sampai sini?" still show after juz = 29
+const in TahfidzFlow                     web/src/lib/database-url.ts line 2, just read it
+first murojaah fase 2                    Sat 26 Dec 05.20, backup.sh from a blank screen in
+                                         ~/latihan-backup, then diff with ~/scripts/backup.sh
+quotes, $, flags until they stick        every quiz and pemanasan
+MDN "How the web works"                  suggestion: after part 2 is done, before part 4
+regex vs wildcard                        small, along the way when using grep
+check Neon Compute numbers               once a month
+download the CS50P certificate PDF       before 30 June 2027
 ```
 
-Koreksinya saya buktikan sendiri, tebak dulu baru jalankan:
+# Hari 13 - 26 December (Saturday)
+
+About 2 hours. In the morning quiz #45, the first vocabulary quiz, pemanasan, and a git history experiment. No time for chapters 2.1 to 2.4, because in the afternoon I tidied up VS Code on my laptop (the Windows side) through Claude in the VS Code extension.
+
+## Quiz #45
+
+16 questions: 3 repeats, 10 phase 2, 3 CS50P Week 0 and Week 5. Result **12/16**.
+
+Repeats that were **right**: where break goes (first repeat from #44), isnumeric with `"-5"` (its schedule is **done**). The questions on single quotes in date, a star inside quotes, the meaning of `--`, the pooler on Vercel, deployments copying variables, run after missed, verify-full, the profile README, and pytest were also right.
+
+```
+number 2     type hints, dobel(4) with n: str      WRONG (second time, after #44)
+number 6     echo $"TANGGAL"                       WRONG
+number 11    >> when the log file does not exist   WRONG
+number 14    Week 0, print with sep and end        WRONG
+```
+
+I proved the corrections myself, guessing first, then running:
 
 ```
 python3 -c 'def dobel(n: str): return n * 2
@@ -259,46 +260,46 @@ rm -f /tmp/coba.log; echo hai >> /tmp/coba.log; cat /tmp/coba.log
 python3 -c 'print("a", "b", sep="-", end="!"); print("c")'  a-b!c
 ```
 
-| Nomor | Yang saya kira | Yang benar |
+| Number | What I thought | What is right |
 |---|---|---|
-| 2 | ditolak karena bukan str | `n: str` cuma catatan, tidak dicek. 4 * 2 = 8 |
-| 6 | keluar 2026 | `$` menempel ke kutip, bukan ke nama, jadi keluar tulisan T. Yang benar `"$T"` |
-| 11 | error karena file belum ada | `>>` membuat file log sendiri. Yang tidak dibuat otomatis cuma foldernya, makanya ada `mkdir -p` |
-| 14 | a-b lalu c di baris baru | end mengganti enter jadi `!`, jadi print berikutnya menempel: `a-b!c` |
+| 2 | rejected because it is not a str | `n: str` is only a note, not checked. 4 * 2 = 8 |
+| 6 | prints 2026 | `$` sticks to the quote, not to the name, so it prints the letter T. The right way is `"$T"` |
+| 11 | error because the file does not exist | `>>` creates the log file by itself. Only the folder is not made automatically, that is why there is `mkdir -p` |
+| 14 | a-b then c on a new line | end replaces the newline with `!`, so the next print sticks to it: `a-b!c` |
 
-Ibaratnya nomor 2: tulisan "juz 30" di sampul buku mutaba'ah tidak membuat santri otomatis hafal juz 30. Itu cuma label, isinya tetap apa yang disetor.
+Like number 2: the label "juz 30" on the cover of a mutaba'ah book does not make the santri memorize juz 30. It is only a label, what counts is what is recited.
 
-## Kuis kosakata pertama
+## The first vocabulary quiz
 
-Kuis kosakata yang dipisah dari kuis utama, 10 kata yang jatuh tempo hari ini. Hasilnya **9/10**. Yang salah cuma **off by one** (meleset satu angka), jadi kembali ke "besok". Sembilan lainnya naik satu langkah di [`kosakata.md`](kosakata.md).
+The vocabulary quiz separate from the main quiz, 10 words due today. Result **9/10**. The only wrong one was **off by one** (meleset satu angka), so it went back to "tomorrow". The other nine moved up one step in [`kosakata.md`](kosakata.md).
 
-## Pemanasan (materi Hari 12)
-
-```
-1. JavaScript dua tempat, alert, environment-specific    setengah
-2. kenapa TahfidzFlow tetap private                      setengah, lalu paham lewat percobaan
-3. cookie sesi, cek pakai mode samar                     BENAR
-4. ls /tidak-ada | wc -l; echo $?                        BENAR (ulangan pipeline selesai)
-5. xargs tanpa -r                                        setengah, diulang lagi
-```
-
-**Nomor 1.** Browser dan server benar, alasan alert juga benar. Yang keliru arti *environment-specific*. Saya baca "lingkungan yang sesedikit mungkin". Yang benar: hal yang **cuma berlaku di satu tempat jalan**, misalnya alert yang cuma ada di browser. "Sesedikit mungkin" itu dari kata *a minimum*: tutorialnya membuat hal seperti itu sesedikit mungkin.
-
-**Nomor 4.** Hasilnya 0, karena angka pipeline diambil dari perintah terakhir (wc). Kegagalan ls tersembunyi. Akibatnya angka 0 belum tentu aman, log backup tetap harus dibaca.
-
-**Nomor 5.** Missing operand lalu 123 sudah benar. Dua hal yang saya keliru:
+## Pemanasan (Hari 12 material)
 
 ```
-yang saya bilang                        yang benar
-backup-nya nggak jalan                  dump-nya JADI, yang hilang cuma baris "selesai" di log
-                                        (set -e yang menghentikan skrip sesudah 123)
--r supaya walaupun kosong tetap jalan   kebalikannya: -r membuat rm TIDAK dijalankan kalau
-                                        daftarnya kosong, jadi SKRIPNYA yang tetap jalan sampai "selesai"
+1. JavaScript in two places, alert, environment-specific    half
+2. why TahfidzFlow stays private                            half, then understood through an experiment
+3. session cookie, check with incognito mode                RIGHT
+4. ls /tidak-ada | wc -l; echo $?                           RIGHT (pipeline repeat done)
+5. xargs without -r                                         half, repeated again
 ```
 
-## Riwayat git: file yang dihapus tetap terbaca
+**Number 1.** Browser and server were right, the reason for alert was also right. The wrong part was the meaning of *environment-specific*. I read it as "as few environments as possible". The right meaning: things that **only work in one place where JavaScript runs**, for example alert, which only exists in the browser. "As few as possible" comes from the words *a minimum*: the tutorial keeps such things as few as possible.
 
-Pemanasan nomor 2 saya jawab "karena isinya data asli sekolah". Itu benar, tapi kurang satu hal: repo publik membuka **seluruh riwayat commit**. Saya buktikan di folder percobaan (password-nya palsu):
+**Number 4.** The result was 0, because the exit code of a pipeline comes from the last command (wc). The ls failure is hidden. So 0 does not always mean safe, the backup log must still be read.
+
+**Number 5.** Missing operand then 123 was right. Two things I got wrong:
+
+```
+what I said                             what is right
+the backup did not run                  the dump WAS MADE, only the "selesai" line is missing in the log
+                                        (set -e stops the script after 123)
+-r so it still runs even if empty       the opposite: -r makes rm NOT run if the list is empty,
+                                        so the SCRIPT keeps going until "selesai"
+```
+
+## Git history: a deleted file can still be read
+
+I answered pemanasan number 2 with "because it has real school data". That is right, but one thing was missing: a public repo opens the **whole commit history**. I proved it in a test folder (the password is fake):
 
 ```
 rm -rf /tmp/coba-git && mkdir /tmp/coba-git && cd /tmp/coba-git && git init -q
@@ -309,69 +310,69 @@ ls -a
 git show HEAD~1:.env
 ```
 
-Hasilnya:
+The result:
 
 ```
-.  ..  .git                 .env sudah tidak ada di folder
-password=rahasia123         tapi isinya keluar lagi dari riwayat
+.  ..  .git                 .env is no longer in the folder
+password=rahasia123         but its content comes back from the history
 ```
 
-Ibaratnya buku mutaba'ah yang ditulis pakai pulpen. Setiap commit itu satu halaman baru, dan halaman lama tidak pernah dirobek.
+Like a mutaba'ah book written with a pen. Every commit is a new page, and old pages are never torn out.
 
-| Baris | Artinya |
+| Line | Meaning |
 |---|---|
-| `git init -q` | membuat buku riwayat baru (folder .git). `-q` artinya diam, tanpa pesan |
-| `echo ... > .env` | membuat file .env berisi password palsu |
-| `git add` lalu `commit` | halaman 1: ada .env dengan password itu. `-c user.name=...` cuma nama penulis sementara supaya git tidak menolak |
-| `git rm` lalu `commit` | halaman 2: .env dihapus. Halaman 1 tetap ada |
-| `ls -a` | isi folder sekarang: .env tidak ada, tinggal .git |
-| `git show HEAD~1:.env` | HEAD = halaman terbaru, `~1` = mundur satu halaman. Tampilkan .env seperti di halaman 1 |
+| `git init -q` | makes a new history book (the .git folder). `-q` means quiet, no messages |
+| `echo ... > .env` | makes a .env file with a fake password |
+| `git add` then `commit` | page 1: .env with that password. `-c user.name=...` is just a temporary author name so git does not refuse |
+| `git rm` then `commit` | page 2: .env is deleted. Page 1 is still there |
+| `ls -a` | what is in the folder now: no .env, only .git |
+| `git show HEAD~1:.env` | HEAD = the newest page, `~1` = one page back. Show .env as it was on page 1 |
 
-Pelajarannya untuk TahfidzFlow: kalau rahasia pernah ter-commit di repo publik, menghapus filenya saja **tidak cukup**, password-nya harus diganti. Itu sebabnya kemarin password admin TahfidzFlow saya ganti.
+The lesson for TahfidzFlow: if a secret was ever committed to a public repo, deleting the file is **not enough**, the password must be changed. That is why I changed the TahfidzFlow admin password yesterday.
 
-## Merapikan VS Code (sisi Windows)
+## Tidying up VS Code (the Windows side)
 
-Workspace VS Code saya kelihatan berantakan, jadi dirapikan lewat Claude di extension VS Code. Claude Duet bisa mengirim pesan ke sesi itu sesudah saya ketik `/remote-control` di sesi extension-nya (laptop dan VS Code harus tetap menyala).
+My VS Code workspace looked messy, so I tidied it through Claude in the VS Code extension. Claude Duet can send messages to that session after I type `/remote-control` in the extension session (the laptop and VS Code must stay on).
 
-Penyebab berantakannya:
-
-```
-Untitled (Workspace)    workspace belum disimpan jadi file .code-workspace
-folder azkaparhanm      salinan repo profil dengan nama lama (P), username saya azkafarhanm (F)
-file lepas              data.js, halo.js, main.js, student.py, students.csv dan lain-lain
-                        bercampur di akar D:\azkacoding, sejajar dengan folder proyek
-Antigravity 1,22 GB     salinan installer lama (April 2026) ikut di D:\azkacoding,
-                        padahal yang terpasang ada di C: (Juli 2026)
-```
-
-Susunan barunya:
+What made it messy:
 
 ```
-D:\dev                  kode: tahfidz-tracker, aurum-motors, aledotcom, kuliah, latihan
-D:\dev\workspaces       satu file .code-workspace per kelompok (tahfidz-tracker, kuliah,
+Untitled (Workspace)    the workspace was never saved as a .code-workspace file
+folder azkaparhanm      a copy of the profile repo with the old name (P), my username is azkafarhanm (F)
+loose files             data.js, halo.js, main.js, student.py, students.csv and others
+                        mixed in the root of D:\azkacoding, next to the project folders
+Antigravity 1.22 GB     an old installer copy (April 2026) also in D:\azkacoding,
+                        while the installed one is on C: (July 2026)
+```
+
+The new layout:
+
+```
+D:\dev                  code: tahfidz-tracker, aurum-motors, aledotcom, kuliah, latihan
+D:\dev\workspaces       one .code-workspace file per group (tahfidz-tracker, kuliah,
                         aledotcom, latihan)
-D:\dev\latihan\js-parkir  file JS lepas diparkir dulu sampai ~/belajar-js di WSL dibuat
-D:\arsip                dokumen kuliah, installer lama, file workspace lama
-D:\backup-tahfidzflow   TIDAK dipindah, karena backup.sh jam 06.30 menulis ke situ
-Amanah Cash             semuanya di WSL ~/projects/amanah-cash, bukan di Windows
+D:\dev\latihan\js-parkir  loose JS files parked until ~/belajar-js in WSL is made
+D:\arsip                course documents, old installers, old workspace files
+D:\backup-tahfidzflow   NOT moved, because backup.sh at 06.30 writes there
+Amanah Cash             all in WSL ~/projects/amanah-cash, not in Windows
 ```
 
-Hampir terlewat: rencana awalnya ikut memindahkan `D:\backup-tahfidzflow`. Kalau jadi, backup otomatis besok pagi bisa gagal karena skripnya menulis ke `/mnt/d/backup-tahfidzflow`. Langkah itu dicoret.
+Almost missed: the first plan also moved `D:\backup-tahfidzflow`. If it had, tomorrow morning's automatic backup could fail, because the script writes to `/mnt/d/backup-tahfidzflow`. That step was crossed out.
 
-Istilah baru:
+New terms:
 
-| Istilah | Artinya |
+| Term | Meaning |
 |---|---|
-| workspace | kumpulan folder yang sedang dibuka di panel Explorer kiri |
-| `.code-workspace` | file yang menyimpan susunan workspace, dibuka lewat File > Open Workspace from File |
-| dua alam | VS Code tetap satu aplikasi, bedanya jendela itu "berdiri" di Windows (D:\...) atau di dalam Linux WSL (~/...) |
-| `code .` | dari terminal Ubuntu, membuka VS Code di alam WSL. Pojok kiri bawah tertulis **WSL: Ubuntu**, terminalnya otomatis Linux |
-| tombol `><` biru | cara lain tanpa terminal: Connect to WSL, lalu File > Open Folder |
-| extension di WSL | dipasang terpisah. Extension yang ada di Windows kadang perlu "Install in WSL" |
+| workspace | the set of folders open in the Explorer panel |
+| `.code-workspace` | a file that saves the workspace layout, opened through File > Open Workspace from File |
+| two worlds | VS Code is still one app, the difference is whether the window "stands" in Windows (D:\...) or inside Linux WSL (~/...) |
+| `code .` | from the Ubuntu terminal, opens VS Code in the WSL world. The bottom left corner says **WSL: Ubuntu**, and the terminal is Linux automatically |
+| the blue `><` button | another way without a terminal: Connect to WSL, then File > Open Folder |
+| extensions in WSL | installed separately. An extension in Windows sometimes needs "Install in WSL" |
 
-Untuk belajar JavaScript, workspace-nya di WSL (`~/belajar-js`), karena node v24 cuma terpasang di WSL, bukan di Windows. Alam WSL sendiri sudah rapi: projects, scripts, latihan-backup, amanah-cash-backups, shotbox.
+For learning JavaScript, the workspace is in WSL (`~/belajar-js`), because node v24 is only installed in WSL, not in Windows. The WSL world itself is already tidy: projects, scripts, latihan-backup, amanah-cash-backups, shotbox.
 
-Sisa yang harus saya kerjakan sendiri: hapus `D:\amanah-cash` (isinya sudah disalin ke WSL) dan `D:\azkacoding` (sudah kosong) lewat File Explorer, buka workspace baru di VS Code, arahkan keempat repo di GitHub Desktop ke lokasi barunya. Folder Antigravity di arsip boleh dihapus kalau beberapa minggu jalan normal.
+What is left for me to do myself: delete `D:\amanah-cash` (its content was copied to WSL) and `D:\azkacoding` (already empty) in File Explorer, open the new workspaces in VS Code, point the four repos in GitHub Desktop to their new places. The Antigravity folder in the archive can be deleted if things run normally for a few weeks.
 
 ## Kosakata
 
@@ -379,9 +380,9 @@ Sisa yang harus saya kerjakan sendiri: hapus `D:\amanah-cash` (isinya sudah disa
 workspace                kumpulan folder yang dibuka di VS Code  Untitled (Workspace)
 ```
 
-Sudah masuk `kosakata.md`, muncul di kuis kosakata besok bersama off by one.
+Already in `kosakata.md`, in tomorrow's vocabulary quiz together with off by one.
 
-## Yang mau dicoba
+## Yang mau dicoba (things to try)
 
 Updated 27 Dec. Done and removed: VS Code tidy on Windows, `~/belajar-js` setup in WSL, the first murojaah fase 2.
 
@@ -393,6 +394,236 @@ variabel.js in ~/belajar-js              guess first, then node variabel.js: wha
                                          and does "sampai sini?" still show after juz = 29
 const in TahfidzFlow                     web/src/lib/database-url.ts line 2, just read it
 D:\azkacoding                            empty now, delete it yourself in File Explorer
+Amanah Cash folder                       still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick        in every quiz and pemanasan
+MDN "How the web works"                  suggestion: after part 2, before part 4
+check Neon Compute numbers               once a month
+```
+
+# Hari 14 - 27 December (Sunday)
+
+About 5 hours of coding and 10 minutes of English. A long day. In the morning: murojaah CS50P #15, quiz #46, the vocabulary quiz, and pemanasan. Then I fixed my contribution graph, finished tidying VS Code on Windows, and made `~/belajar-js` in WSL. In the afternoon: murojaah fase 2 #1 (backup.sh from a blank screen). In the evening: my first javascript.info chapter, 2.1.
+
+From today my new notes are in simple English. Hard words get the Indonesian meaning in brackets and also go into `kosakata.md`.
+
+Other notes from today:
+
+- Murojaah CS50P #15 (Felipe's Taqueria, 1.5 hours, check50 7/7) is in [`../cs50p/murojaah.md`](../cs50p/murojaah.md).
+- Murojaah fase 2 #1 (backup.sh from a blank screen, 84 minutes, passed) is in [`murojaah.md`](murojaah.md).
+
+## Quiz #46
+
+16 questions: repeats from #44 and #45, phase 2, CS50P Week 1 and Week 6. Result **13/16**.
+
+Repeats that were **right**: break at the same level as if (its schedule is **done**, it was the last time), sep and end in print (done), `ls $"FOLDER"`. Also right: single vs double quotes, `"*-pooler*"` inside quotes, `$("date ...")`, `2>&1`, `set -u`, `-Fc`, Week 1 if/elif and match, Week 6 mode `"w"` and replace.
+
+```
+number 1     type hints, sapa(5) with nama: str       WRONG (third time: #44, #45, #46)
+number 3     >> into a folder that does not exist     WRONG (second time, opposite of #45)
+number 10    tail -n +8                               WRONG
+```
+
+| Number | What I thought | What is right |
+|---|---|---|
+| 1 | the hint `nama: str` made the TypeError | the hint is never checked. The error came from `"halo " + nama`: you cannot join text and a number with `+` |
+| 3 | `>>` makes the folder and the file | `>>` can make the FILE, but never the FOLDER. No folder means `No such file or directory`, so `mkdir -p` comes first |
+| 10 | the last 8 lines | `+8` means start FROM line 8. With `ls -1r` (newest first) those are the oldest dumps, the ones to delete |
+
+I proved them in the terminal:
+
+```
+def sapa(nama: str): return nama * 2   then sapa(5)      10   (the hint says str, 5 still works)
+echo hai >> /tmp/baru/coba.log                          No such file or directory
+mkdir -p /tmp/baru; echo hai >> /tmp/baru/coba.log; cat /tmp/baru/coba.log
+                                                        hai
+a list d10 down to d1 (newest first, like ls -1r):
+tail -n +8                                              d3 d2 d1
+tail -n 8                                               d8 d7 d6 d5 d4 d3 d2 d1
+```
+
+Like a mutaba'ah book again: the label on the cover does not stop a santri from reciting the wrong surah. The mistake shows up when he recites (the `+`), not on the label.
+
+## Vocabulary quiz
+
+10 words. Result **9/10**. The only wrong one was **dump**, so it goes back to "tomorrow".
+
+```
+dump        empty the whole database into one file, like taking everything out of a cupboard
+            into one box. Example: tahfidzflow-<date>.dump, made by pg_dump
+snapshot    a frozen photo of the database at one second. pg_dump uses a snapshot so the box
+            is consistent, but the file it makes is still called a dump
+```
+
+## Pemanasan (Hari 13 material)
+
+```
+1. why change the password + HEAD~1         history RIGHT, HEAD half
+2. VS Code two worlds                        almost right
+3. why D:\backup-tahfidzflow must not move   WRONG
+4. xargs without -r                          half (third time)
+5. ls -lh "$FOLDER"/tahfidzflow-*.dump        RIGHT
+```
+
+**Number 1.** I thought HEAD is "the page before". HEAD is the **newest** commit. `~1` is the part that goes one step back. So `HEAD~1` is the commit before the newest one.
+
+**Number 2.** The ways in were right (the blue `><` button, and `code .` from the Ubuntu terminal), and so was why node is in WSL. I said "Windows server and WSL server". It is not two servers, it is one app with a window in one of two worlds. I forgot that extensions are installed separately in WSL.
+
+**Number 3.** I thought WSL cannot read Windows folders. It can, through `/mnt/d`. The real reason: `backup.sh` writes to a fixed path. I checked:
+
+```
+ls /mnt/d/backup-tahfidzflow                     7 dumps (19, 21, 23 to 27 Dec) and backup.log
+grep -n backup-tahfidzflow ~/scripts/backup.sh   line 5 (LOG) and line 18 (FOLDER)
+```
+
+So the 27 Dec backup ran this morning. If the folder moves, the first thing that breaks is `exec >> "$LOG"`. With `set -eu` the script stops there with exit 1, and the error does not reach the log, because the log file cannot be opened. The backup fails and leaves nothing in the log.
+
+**Number 4.** 123, `set -e`, and "the dump is made" were right. I still said "the backup failed". It did not: the dump is fine, only "selesai" is missing from the log. And I did not explain `-r`: with `-r`, if the list is empty, rm does not run at all, so the script goes on to "selesai".
+
+**Number 5.** Right: the variable is in quotes so spaces are safe, the star is outside quotes so it stays alive.
+
+## My commits did not count on GitHub
+
+Commits made for me since 24 Dec used the author `Claude <noreply@anthropic.com>`, so they did not show as green squares on my contribution graph. GitHub counts a commit only if its email belongs to my account.
+
+What we did:
+
+```
+author for new commits   azkafarhanm <azkafarhanm@users.noreply.github.com>
+                         plus a Co-Authored-By Claude line at the end of the message
+old commits              64 commits with the Anthropic email were rewritten to my email,
+                         then force pushed (the files stayed exactly the same)
+side effect              every commit after the first rewritten one gets a new hash.
+                         10 commits made on the GitHub website lost their Verified mark
+```
+
+After a force push, my laptop clone must be updated before I push from it again.
+
+## VS Code on Windows, finished
+
+```
+workspaces          all .code-workspace files in D:\dev\workspaces
+Project Manager     extension (by Alessandro Fragnani) that lists my projects, with tags
+one window          openFoldersInNewWindow off, so projects open in the same window
+inline suggestions  off (no AI writing code for me while I learn)
+belajar-js          made in WSL, opened with code -r . (reuse this window),
+                    saved in Project Manager with the tag Latihan
+```
+
+In my VS Code the Explorer panel is on the **right** side.
+
+Folder rule: course projects in `D:\dev\kuliah`, personal projects in `D:\dev`, practice in `D:\dev\latihan`.
+
+## javascript.info 2.1 "Hello, world!"
+
+The first real chapter. Most of it is about the `<script>` tag in an HTML page. Words and ideas I asked about while reading:
+
+| Phrase | What it means |
+|---|---|
+| attach a script | put a JavaScript file into an HTML page, so the browser runs it when the page opens |
+| modern markup | HTML written the way it is written now. **Markup** = the tags in HTML |
+| `type` and `language` | old attributes of `<script>`. Now obsolete (usang), not needed |
+| ancient books | very old JavaScript books (a joke). Code wrapped in HTML comments is a sign of old code |
+| "more complex ones reside in separate files" | longer scripts live in their own `.js` file. **ones** = scripts, **reside** = live, stay |
+| "download it and store it in its cache" | the browser keeps the file. Another page that needs the same `script.js` takes it from the cache, so it opens faster |
+| "devoted to the JavaScript language" | Part 1 is only about the language itself. Browser things come in Part 2. That is why Part 1 works in node |
+| convenient | easy, practical. The browser is convenient because everyone has one. For me node is just as convenient |
+
+Like a halaqah that is only for tahsin, not for hafalan: Part 1 is "devoted" to the language only.
+
+### Task 1: Show an alert
+
+`alert` only exists in the browser, so in node I used `console.log`. File `2-1-alert.js`:
+
+```
+console.log("I'm JavaScript!");
+```
+
+```
+node 2-1-alert.js
+I'm JavaScript!
+```
+
+### Task 2: Show an alert with an external script
+
+This one needs HTML and a browser. I made two files in `~/belajar-js`: `alert.js` with `alert("I'm JavaScript!");` (here alert is fine, it runs in the browser) and `index.html`. I opened the page in the Windows browser from the WSL terminal:
+
+```
+explorer.exe index.html
+```
+
+My first `index.html`:
+
+```
+<script>src="alert.js"</script>
+```
+
+The page was **blank**. I closed the opening tag with `>` first, then wrote `src="alert.js"` after it. So the browser read `src="alert.js"` as **JavaScript code** inside the tag, not as the file address. That code only puts a text into a variable named src, so nothing showed.
+
+The fix: `src` goes **inside** the opening tag, between the word `script` and `>`, and nothing goes between the opening and closing tags:
+
+```
+<script src="alert.js"></script>
+```
+
+I saved, reloaded the page, and the alert "I'm JavaScript!" showed.
+
+Like the address label on the cover of a folder: if you put the label inside the folder, the staff do not know where to get the file from.
+
+Help used (rule 10): `2.1 task 2: Claude showed why the page was blank and where src goes`. So I redo this task from a blank screen tomorrow.
+
+### Small things I learned
+
+```
+explorer.exe index.html   opens the WSL file in the Windows browser
+                          (address: wsl.localhost/Ubuntu-24.04/home/.../belajar-js/index.html).
+                          The red dot (exit 1) in the terminal is normal for explorer.exe,
+                          it opened the browser anyway
+code 2-1-alert.js         makes and opens a new file from the terminal (saved after Ctrl+S).
+                          Or the New File icon next to the folder name in Explorer
+a dot on the file tab     the file is not saved yet
+IntelliSense              the small word box in VS Code. Not AI: it only offers names that
+                          really exist in JavaScript, like a dictionary opening to your letters.
+                          While learning I still type the whole word, then press Esc
+```
+
+TahfidzFlow step: skipped today, the `<script>` tag and alert have no small example in the code.
+
+### Regex vs wildcard
+
+Asked today because it was on my list:
+
+```
+wildcard (bash)   pattern for FILE NAMES. * = any characters. tahfidzflow-*.dump
+regex (grep)      pattern for TEXT. . = any one character, * = repeat the thing before it,
+                  so .* = anything
+```
+
+## Kosakata
+
+```
+attach                   melampirkan, memasang                   attach a script to a page
+markup                   kode penanda di HTML (tag-tag)          modern markup
+obsolete                 usang, sudah tidak dipakai              the type attribute is obsolete
+ancient                  kuno, sangat tua                        you may find it in ancient books
+reside                   tinggal, berada                         more complex ones reside in separate files
+cache                    simpanan sementara di laptop            store it in its cache
+devoted to               dikhususkan untuk                       devoted to the JavaScript language
+convenient               praktis, tidak merepotkan               a browser is convenient
+```
+
+All eight are in `kosakata.md`.
+
+## Yang mau dicoba (things to try)
+
+```
+javascript.info 2.2 to 2.4               Code structure, "use strict", Variables, with all tasks
+                                         (target: 2 sub-chapters on a normal day)
+redo 2.1 task 2 from a blank screen      alert.js + index.html, src inside the opening tag
+                                         (I used help today, rule 10)
+variabel.js in ~/belajar-js              after 2.4. Guess first, then node variabel.js: what is
+                                         printed, and does "sampai sini?" still show after juz = 29
+const in TahfidzFlow                     web/src/lib/database-url.ts line 2, just read it
+D:\azkacoding                            empty, delete it yourself in File Explorer
 Amanah Cash folder                       still at D:\amanah-cash, no workspace yet
 quotes, $, flags until they stick        in every quiz and pemanasan
 MDN "How the web works"                  suggestion: after part 2, before part 4

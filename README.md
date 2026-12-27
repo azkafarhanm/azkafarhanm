@@ -32,7 +32,7 @@ A certificate here means I finished the course, not that I've mastered the topic
 
 ## My notes
 
-This repo also holds my study notes, mostly in Indonesian:
+This repo also holds my study notes. Notes before 27 Dec 2026 are in Indonesian, newer notes are in English:
 
 - [`cs50p/`](cs50p): weekly notes and problem sets from CS50P
 - [`fase-2/`](fase-2): my current roadmap after CS50P

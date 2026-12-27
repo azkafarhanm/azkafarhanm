@@ -61,24 +61,27 @@ concentrate              memusatkan perhatian, fokus            we concentrate o
 environment-specific     khusus satu tempat jalan (browser      a minimum of environment-specific notes
                          atau node)                             (javascript.info, pengantar)
 workspace                kumpulan folder yang dibuka di VS Code  Untitled (Workspace) (VS Code, Hari 13)
+attach                   melampirkan, memasang                  attach a script to a page (javascript.info 2.1)
+markup                   kode penanda di HTML (tag-tag)         modern markup (javascript.info 2.1)
+obsolete                 usang, sudah tidak dipakai             the type attribute is obsolete (2.1)
+ancient                  kuno, sangat tua                       you may find it in ancient books (2.1)
+reside                   tinggal, berada                        more complex ones reside in separate files (2.1)
+cache                    simpanan sementara di laptop           download it and store it in its cache (2.1)
+devoted to               dikhususkan untuk                      devoted to the JavaScript language (2.1)
+convenient               praktis, tidak merepotkan              the browser is convenient (2.1)
 ```
+
+New words from Hari 14 (27 Dec): attach, markup, obsolete, ancient, reside, cache, devoted to, convenient.
 
 ## Jadwal
 
+Updated 27 Dec after the vocabulary quiz. 28 Dec already had 20 words due, so the list is spread out to at most 10 per day (most overdue first). The 8 new words start on 30 Dec instead of 28 Dec.
+
 ```
 kata                     terakhir    berikutnya   langkah
-off by one               26 Des      27 Des       besok
-workspace                26 Des      27 Des       besok
-sensitive                17 Des      27 Des       3 hari
-absolute path            17 Des      27 Des       3 hari
-wildcard (*)             17 Des      27 Des       3 hari
-dump                     17 Des      27 Des       3 hari
-copy-on-write            18 Des      27 Des       3 hari
-socket                   18 Des      27 Des       3 hari
-operand                  24 Des      27 Des       3 hari
-raise                    24 Des      27 Des       3 hari
-immutable                24 Des      27 Des       3 hari
-regression               24 Des      27 Des       3 hari
+dump                     27 Des      28 Des       besok
+immutable                24 Des      28 Des       3 hari
+regression               24 Des      28 Des       3 hari
 working directory        18 Des      28 Des       3 hari
 somewhat                 19 Des      28 Des       3 hari
 at hand                  19 Des      28 Des       3 hari
@@ -86,9 +89,9 @@ source (bash)            21 Des      28 Des       3 hari
 defer to                 20 Des      28 Des       3 hari
 lulled into a false...   22 Des      28 Des       3 hari
 usage                    20 Des      28 Des       3 hari
-from the get-go          25 Des      28 Des       3 hari
-rule of thumb            25 Des      28 Des       3 hari
-abort                    25 Des      28 Des       3 hari
+from the get-go          25 Des      29 Des       3 hari
+rule of thumb            25 Des      29 Des       3 hari
+abort                    25 Des      29 Des       3 hari
 thematic                 26 Des      29 Des       3 hari
 concentrate              26 Des      29 Des       3 hari
 environment-specific     26 Des      29 Des       3 hari
@@ -96,13 +99,32 @@ stipulate                21 Des      29 Des       3 hari
 traceback                21 Des      29 Des       3 hari
 in spirit                22 Des      29 Des       3 hari
 eventually               22 Des      29 Des       3 hari
+off by one               27 Des      30 Des       3 hari
+workspace                27 Des      30 Des       3 hari
+attach                   27 Des      30 Des       besok (new)
+markup                   27 Des      30 Des       besok (new)
+obsolete                 27 Des      30 Des       besok (new)
+ancient                  27 Des      30 Des       besok (new)
+reside                   27 Des      30 Des       besok (new)
+cache                    27 Des      30 Des       besok (new)
+devoted to               27 Des      30 Des       besok (new)
+convenient               27 Des      30 Des       besok (new)
 too restrictive          26 Des      2 Jan        7 hari
 append                   26 Des      2 Jan        7 hari
 verbose (-v)             26 Des      2 Jan        7 hari
 snapshot                 26 Des      2 Jan        7 hari
 rollback                 26 Des      2 Jan        7 hari
 promote                  26 Des      2 Jan        7 hari
+sensitive                27 Des      3 Jan        7 hari
+absolute path            27 Des      3 Jan        7 hari
+wildcard (*)             27 Des      3 Jan        7 hari
+copy-on-write            27 Des      3 Jan        7 hari
+socket                   27 Des      3 Jan        7 hari
+operand                  27 Des      3 Jan        7 hari
+raise                    27 Des      3 Jan        7 hari
 ```
+
+Vocabulary quiz 27 Dec: 9/10. dump wrong, back to "besok". off by one and workspace moved up to "3 hari", the other 7 moved up to "7 hari". immutable and regression were not in the quiz (moved to 28 Dec on 26 Dec).
 
 Kuis kosakata 26 Des: 9/10, off by one salah lalu kembali ke "besok".
 
