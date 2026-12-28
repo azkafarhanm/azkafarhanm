@@ -629,3 +629,280 @@ quotes, $, flags until they stick        in every quiz and pemanasan
 MDN "How the web works"                  suggestion: after part 2, before part 4
 check Neon Compute numbers               once a month
 ```
+
+# Hari 15 - 28 December (Monday)
+
+About 4 hours of coding and 10 minutes of English. In the morning: quiz #47, the vocabulary quiz, pemanasan, and redoing 2.1 task 2. Then three javascript.info chapters: 2.2 Code structure, 2.3 "use strict", 2.4 Variables, with all the tasks. I stopped at 13.53 to go to the gym.
+
+I went past the target: 3 sub-chapters, the target is 2.
+
+## Quiz #47
+
+16 questions: repeats from #45 and #46, Hari 14 material (2.1), CS50P Week 2 and Week 7. Result **16/16**.
+
+All repeats were **right**:
+
+```
+type hints          ulang(3, 2) with teks: str  ->  6      right for the FIRST time after 3 wrongs
+                    tambah("5", "3") with a: int  ->  53   (the hint changes nothing)
+>> missing folder   No such file or directory, exit 1, "mulai" never printed
+tail -n +8          seq 10 | tail -n +8  ->  8 9 10
+$"NAMA"             prints the word NAMA, not Azka       (its schedule is done, last time)
+```
+
+Also right: the star inside quotes, single vs double quotes, `rm -f`, `src` with code inside the tag (the inner code is ignored), `alert` in node (ReferenceError), `type` is obsolete, cache, IndexError at `students[3]`, a for loop on a dict gives the keys, the dot in regex, `re.search` gives `None`.
+
+## Vocabulary quiz
+
+10 words. Result **10/10**. dump is finally right. It moves to "3 hari", the other 9 move to "7 hari".
+
+## Pemanasan (Hari 14 material)
+
+```
+1. <script> src written after >            RIGHT
+2. alert in node + why Part 1 works there  half
+3. cache                                   RIGHT
+4. xargs without -r                        half (4th time), fixed with an experiment
+5. HEAD and HEAD~1                         HEAD wrong again
+```
+
+**Number 2.** "alert is browser-only" was right. But I said Part 1 works in node because "the language is environment-specific". It is the opposite: Part 1 is about the language **itself**, which is the same everywhere. Only things like `alert` are environment-specific.
+
+**Number 4.** I said without `-r` rm does not run and the backup did not run. Both backwards. I tried it in the terminal with an empty list:
+
+```
+echo -n "" | xargs rm -v --        rm: missing operand   (rm DOES run, with nothing to delete)
+echo $?                            123
+echo -n "" | xargs -r rm -v --     (nothing, rm does not run)
+echo $?                            0
+```
+
+So without `-r`: rm runs with an empty list, protests, xargs gives 123, `set -e` stops the script. The dump was already made before that line, so it is safe. Only "selesai" is missing from the log.
+
+**Number 5.** I still thought HEAD is "the previous page". HEAD is the **newest** commit, where I stand now. `HEAD~1` is one step back. Like the last page a santri recited (HEAD) and the page before it (HEAD~1).
+
+I checked it in `/mnt/d/dev/aurum-motors` with `git log --oneline`. The explanation about merge commits having two parents was too advanced for me today, so that is for later.
+
+## Redo 2.1 task 2 from a blank screen
+
+Because I used help yesterday (rule 10). Folder `~/belajar-js/2-1-ulang`. This time I put `src` inside the opening tag by myself:
+
+```
+<script src="alert.js"></script>
+```
+
+and `alert.js` with `alert("I'm JavaScript")`. The alert showed. **Passed**, no help.
+
+## javascript.info 2.2 Code structure
+
+No tasks in this chapter. The main ideas:
+
+| Idea | What it means |
+|---|---|
+| statement | one command, like `alert('Hello')` |
+| semicolon `;` | closes a statement. JavaScript often adds it for me, but not always |
+| comment `//` | one line for humans, never run |
+| comment `/* ... */` | many lines |
+| nested comments | `/* /* */ */` is not allowed, it breaks |
+
+### The semicolon trap
+
+I typed this in `2-2-struktur.js` with no semicolon at the end of line 1:
+
+```
+console.log("Hello")
+[1, 2].forEach(console.log)
+```
+
+```
+node 2-2-struktur.js
+Hello
+TypeError: Cannot read properties of undefined (reading '2')
+```
+
+Without `;` JavaScript reads the two lines as one line, like `console.log("Hello")[1, 2]`. The result of console.log is undefined, so it tries to take item 2 from undefined and fails. After I added `;` at the end of line 1:
+
+```
+Hello
+1 0 [ 1, 2 ]
+2 1 [ 1, 2 ]
+```
+
+`forEach` gives console.log three things: the item, its number (from 0), and the whole list.
+
+Like waqf (berhenti) in reciting: if you do not stop at the right place, two ayat run into each other and the meaning breaks.
+
+### Reading a node error vs a Python traceback
+
+```
+Python    read from the BOTTOM, the error message is the last line (most recent call last)
+node      read from the TOP: file and line first (2-2-struktur.js:3), then the code with ^,
+          then the error message. Lines starting with node:internal are node itself, skip them
+```
+
+### TahfidzFlow step: web/src/auth.ts lines 70 to 72
+
+```
+// Determine if identifier is email or username
+const isEmail = identifier.includes("@");
+const rateLimitKey = `login:${identifier}:${clientAddress}`;
+```
+
+The comment I got right. The semicolon I got right too, but there are **two**: at the end of line 71 and line 72, one for each statement.
+
+`rateLimitKey` is a label to count login tries: what was typed in the login box plus the device address. Lines 74 to 76 use it to allow at most 5 tries in 10 minutes. Like an absence book per santri: after 5 wrong tries, wait first. The backticks and `${...}` put a variable inside a text, like an f-string in Python. That has its own chapter later.
+
+### Small things
+
+```
+developer console    in the browser F12, then the Console tab. In node, type node alone
+                     (the REPL, like python alone)
+```
+
+## javascript.info 2.3 "use strict"
+
+No tasks. JavaScript added features for years without breaking old code, so old mistakes stayed. In 2009 the rules were fixed, but the fixes are **off by default** so old code does not break. `"use strict"` at the very top of a file turns the stricter rules ON.
+
+I tested it in `2-3-strict.js`:
+
+```
+x = 5;                  node 2-3-strict.js    5
+console.log(x);
+
+"use strict";           node 2-3-strict.js    ReferenceError: x is not defined
+x = 5;
+console.log(x);
+```
+
+At first I said "use strict" adds features without breaking, and the error is weird. Both backwards. It is a **switch** for stricter rules, and the error is the point: without strict, `x = 5` with no `let` quietly makes a new variable, even if it was a typo. Like `set -u` in backup.sh, which refuses `$FOLDR` that was never set.
+
+| Question | Answer |
+|---|---|
+| Why does modern code usually not write it? | classes and modules (import, export) are strict automatically |
+| TahfidzFlow | has no `"use strict"` at all, because its files are modules. **Right** |
+| `"use client"` | 105 TahfidzFlow files start with it. Same shape (a text on the first line, a directive), but it is for Next.js, not JavaScript itself |
+
+## javascript.info 2.4 Variables
+
+```
+let           a box whose content can change
+const         a box whose content cannot be replaced after it is filled
+var           the old way, do not use
+names         letters, digits, $ and _, not starting with a digit. camelCase (myName).
+              Case matters: apple and APPLE are different
+UPPERCASE     const BIRTHDAY = "19.03.2002": known BEFORE the program runs (hard-coded)
+const         const age = someCode(BIRTHDAY): calculated while the program runs, so lowercase
+```
+
+### Tasks
+
+```
+task 1  working with variables   name = "John", admin = name, console.log(admin)  ->  John   RIGHT
+task 2  giving the right name    planetName, currentUser                          names RIGHT
+task 3  uppercase const?         BIRTHDAY uppercase, age lowercase                RIGHT
+```
+
+**Task 2.** The names were good, but I wrote them without `let`. It still ran because the file is not strict. With `"use strict"` at the top it would be an error, like `2-3-strict.js`. So it must be `let planetName = "Earth";`.
+
+**Task 3.** One small addition: `age` is also const, so after it is calculated it does not change. The only difference is *when* the value is known, before the program runs or after it is calculated.
+
+**The error in my task file:** `ReferenceError: someCode is not defined`. `someCode` in the chapter is not a real function, it only stands for "code that calculates the age". Fix: make it a comment, or use a plain number like `const age = 24;`.
+
+**`name` with a line through it in VS Code:** the browser already has an old built-in variable called `name`, marked deprecated (usang). My code is still fine.
+
+No help used on any task.
+
+### variabel.js
+
+```
+"use strict";
+const juz = 30;
+let santri = 6;
+console.log(juz, santri);
+juz = 29;
+console.log("sampai sini?");
+```
+
+My guess: "sampai sini?" does not show because juz is const. **Right**. I forgot that line 4 runs first, and I guessed the error is called "constantly unchanged". Also the file was not saved yet (the dot on the tab), so Ctrl+S first.
+
+```
+node variabel.js
+30 6
+TypeError: Assignment to constant variable.
+```
+
+Like a santri's juz target written in the school report: it is set once, nobody is allowed to cross it out and write another number in the middle of the semester.
+
+JavaScript vs Python error names:
+
+```
+TypeError        exists in both
+ReferenceError   JavaScript    =  NameError in Python (a name that does not exist)
+const            Python has none. UPPERCASE in Python is only an agreement, it can still change
+```
+
+### TahfidzFlow step: web/src/lib/database-url.ts line 2
+
+```
+const connectionString = process.env.DATABASE_URL;
+```
+
+I said: it is const, and it holds the database address from `DATABASE_URL`. **Right**. Two corrections:
+
+- **Not "forever":** const only locks the name during one run of the function. When I change DATABASE_URL in Vercel and redeploy, the function runs again and gets the new address. const stops the code below from replacing the address by mistake.
+- **The secret is not from const:** the address is safe because it is not written in the code. It lives in Vercel as a sensitive variable, and the code only reads it through `process.env`.
+
+## Kosakata
+
+New words I asked about today, all in `kosakata.md`:
+
+```
+concrete        nyata, konkret                     a concrete example
+occupy          menempati, memakai (tempat)        comments occupy the rest of the line
+hesitate        ragu-ragu                          don't hesitate to comment your code
+footprint       jejak, ukuran yang ditinggalkan    comments don't increase the script footprint
+evolve          berkembang pelan-pelan             JavaScript evolved without compatibility issues
+existing        yang sudah ada                     never breaking existing code
+benefit         manfaat, keuntungan                that had the benefit of never breaking
+imperfect       tidak sempurna                     imperfect decisions stuck in the language
+by default      bawaan, kalau tidak diubah         such modifications are off by default
+modification    perubahan                          most such modifications are off by default
+directive       perintah khusus di awal file       the directive "use strict"
+quite           cukup, lumayan                     quite soon we'll learn functions
+namely          yaitu                              namely, the developer console
+reliable        bisa diandalkan                    an ugly but reliable way
+ensure          memastikan                         to ensure use strict
+goods           barang (dagangan)                  goods being sold in a shop
+concise         ringkas, padat                     concise variable names
+grasp           memahami, menangkap                you can easily grasp the concept
+odd             aneh                               a little odd at first sight
+confer          memberikan (manfaat, hak)          this limitation confers benefits
+ahead           di depan, yang akan datang         it may have a long life ahead
+mere            cuma, sekadar                      a mere assignment without let
+widespread      tersebar luas, umum                a widespread practice
+mistype         salah ketik                        if we mistype the color
+from scratch    dari nol                           rather than writing from scratch
+rather than     daripada, bukannya                 rather than writing from scratch
+extend          memperluas, menambah               modifying and extending an existing code base
+repay           membalas, membayar kembali         doing so will repay you handsomely
+reference       menunjuk ke, merujuk               the value the variable is referencing
+obvious         jelas, gampang terlihat            it should be obvious
+evil            jahat, buruk                       an extra variable is good, not evil
+debugging       mencari dan membetulkan bug        it costs more time in debugging
+minifier        alat pemadat kode                  modern minifiers make code smaller
+```
+
+## Yang mau dicoba (things to try)
+
+```
+javascript.info 2.5 Data types           the next chapter, with all tasks (target: 2 sub-chapters)
+                                         idea: 2.5 + 2.6 Interaction (alert, prompt, confirm)
+2.4 task 2 with let                      let planetName = "Earth"; let currentUser = "Azka";
+                                         then add "use strict" at the top and run it again
+HEAD vs HEAD~1                           HEAD = newest commit (where I am), ~1 = one step back
+D:\azkacoding                            empty, delete it yourself in File Explorer
+Amanah Cash folder                       still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick        in every quiz and pemanasan
+MDN "How the web works"                  suggestion: after part 2, before part 4
+check Neon Compute numbers               once a month
+```

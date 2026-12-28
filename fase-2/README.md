@@ -112,31 +112,27 @@ A wrong question comes back in the next two quizzes in a different form.
 
 ## Posisi terakhir (last position)
 
-Updated at every tutup sesi. Last: 27 December 2026, after Hari 14.
+Updated at every tutup sesi. Last: 28 December 2026, after Hari 15.
 
 ```
-last quiz             #46, 13/16, wrong numbers:
-                      1  type hints: the TypeError came from + (str plus int), NOT from the hint.
-                         The hint is only a label and is never checked. 3rd time wrong
-                         (#44 no.15, #45 no.2, #46 no.1)
-                      3  >> into a folder that does not exist -> error. >> creates the FILE,
-                         never the FOLDER (mkdir -p first). 2nd time wrong (opposite of #45 no.11)
-                      10 tail -n +8 = start FROM line 8 (with ls -1r newest first, that is the
-                         oldest ones, the ones to delete). tail -n 8 = the last 8 lines
-                      repeats RIGHT: break (DONE, last time), sep/end (DONE), $"FOLDER"
-                      also right: single vs double quotes, "*-pooler*", $("date ..."), 2>&1,
-                      set -u, -Fc, Week 1 if/elif, match case _, Week 6 mode "w", replace
-next quiz             #47, turn of Week 2 and Week 7
+last quiz             #47, 16/16, nothing wrong.
+                      repeats RIGHT: type hints (first time right after 3 wrongs: ulang(3, 2)
+                      -> 6, tambah("5", "3") -> 53), >> into a missing folder (exit 1),
+                      tail -n +8 (8 9 10), $"NAMA" (DONE, last time)
+                      also right: star inside quotes, quote types, rm -f, src + inner code
+                      ignored, alert in node, type obsolete, cache, IndexError, dict loop keys,
+                      regex dot, re.search None
+next quiz             #48, turn of Week 3 and Week 8
                       mix: ~10 phase 2 + ~4 CS50P, no vocabulary
-vocabulary quiz       Mon 28 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
-                      Result 27 Dec: 9/10, dump wrong (back to tomorrow)
-must repeat           from #46, in #47 and #48, a NEW form each time:
-                      type hints are only labels (3rd time wrong, try a new shape, for example
-                      a function that works with a wrong type, or a str * int)
+vocabulary quiz       Tue 29 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
+                      Result 28 Dec: 10/10 (dump finally right)
+must repeat           last time in #48, a NEW form:
+                      type hints are only labels (right once, confirm once more)
                       >> into a missing folder fails, the file is created only if the folder exists
                       tail -n +8 (from line 8) vs tail -n 8 (last 8)
-                      from #45, last time in #47:
-                      $"VAR" vs "$VAR"
+                      new, in #48 and #49:
+                      git HEAD = the NEWEST commit, HEAD~1 = one step back (wrong again in
+                      pemanasan, keep it simple, no merge parents)
                       Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
                       double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen: date '+%Y ...')
                       vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
@@ -144,39 +140,34 @@ must repeat           from #46, in #47 and #48, a NEW form each time:
                       flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
                       2>&1 not 2&>1 (exec: 2: not found, exit 127)
-pemanasan next        new from Hari 14 (JavaScript 2.1):
-                      <script src="alert.js"></script>: src goes INSIDE the opening tag. Written
-                      after the > it becomes JavaScript code (a variable named src), blank page
-                      alert only exists in the browser; in node use console.log
-                      type="text/javascript" and language are obsolete (usang), not needed
-                      cache: the browser keeps a downloaded script.js and reuses it
-                      why Part 1 works in node: it is about the language only
-                      still from today's pemanasan and murojaah fase 2:
-                      git: HEAD = newest commit, ~1 = one step back (HEAD~1 = the one before)
-                      why D:\backup-tahfidzflow must not move: backup.sh writes to a fixed path
-                      /mnt/d/backup-tahfidzflow (LOG line 5, FOLDER line 18). WSL CAN read
-                      Windows folders through /mnt/d. If the folder moves, exec >> "$LOG" fails,
-                      set -eu stops the script, and nothing reaches the log
-                      xargs without -r (3rd time half right): empty list -> rm: missing operand
-                      -> 123 -> set -e stops. The dump is FINE, only "selesai" is missing
-                      from the log. With -r, rm does not run at all, so the script goes on
-                      VS Code: one app, two worlds (window in Windows D:\ or in WSL ~/),
-                      extensions are installed separately in WSL
-                      .tmp sweep: rm -f "$FOLDER"/tahfidzflow-*.dump.tmp cleans leftovers from
-                      failed days. rm -f "$FILE.tmp" only removes today's (useless after mv)
-                      pipeline exit = exit code of the LAST command (a typo in ls is hidden by
-                      xargs; estafet: only the last runner's result is reported)
-                      shebang: #!/bin/bash (slash in front; "#! bin/bash" is wrong)
-                      * inside quotes is literal: "tahfidzflow-*.dump" made a file named with a star
+pemanasan next        new from Hari 15 (javascript.info 2.2 to 2.4):
+                      semicolon trap: console.log("Hello") then [1, 2].forEach(...) on the next
+                      line with no ; -> read as one line -> TypeError reading '2'
+                      node error: read from the TOP (file:line, ^, message); Python from the bottom
+                      "use strict" = a SWITCH for stricter rules (off by default). x = 5 without
+                      let -> ReferenceError. The error is protection, like set -u
+                      modules (import/export) and classes are strict automatically (TahfidzFlow)
+                      let vs const: const cannot be replaced -> TypeError: Assignment to constant
+                      variable. Lines BEFORE the error still run (30 6 was printed)
+                      UPPERCASE const = known before the program runs (BIRTHDAY), lowercase =
+                      calculated while running (age)
+                      const in database-url.ts: locks the name for one run, NOT forever, NOT secret.
+                      The secret is safe because it lives in Vercel (process.env)
+                      ReferenceError in JS = NameError in Python
+                      still from today's pemanasan:
+                      why Part 1 works in node: it is about the language ITSELF (the same
+                      everywhere). Only things like alert are environment-specific
+                      xargs without -r (4th time half, fixed by experiment): empty list -> rm DOES
+                      run -> missing operand -> 123 -> set -e stops. The dump is FINE, only
+                      "selesai" is missing. With -r, rm does not run at all (exit 0)
 roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
                       javascript.info Part 1, rules in How I learn JavaScript.
-                      Chapter 2.1 DONE 27 Dec (both tasks)
-continue from         javascript.info chapters 2.2 to 2.4 (Code structure, "use strict",
-                      Variables) with the tasks, then variabel.js (guess first). Then read const
-                      in web/src/lib/database-url.ts line 2
-murojaah fase 2       #1 DONE 27 Dec (moved from Sat 26 Dec): backup.sh from a blank screen,
-                      84 min, 1 help, passed (exit 0, dump 570K, log mulai/selesai). Notes in
-                      fase-2/murojaah.md. Next: #2, Sat 2 Jan 05.20
-murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria, 1.5 hours, check50 7/7 (notes in
-                      cs50p/murojaah.md). Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
+                      2.1 DONE 27 Dec (task 2 redone from a blank screen 28 Dec, passed).
+                      2.2, 2.3, 2.4 DONE 28 Dec (all 2.4 tasks, no help)
+continue from         javascript.info 2.5 Data types with the tasks (then 2.6 if time).
+                      Small fix first: 2.4 task 2 with let, then add "use strict" and run again
+murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen, passed (fase-2/murojaah.md).
+                      Next: #2, Sat 2 Jan 05.20
+murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria (cs50p/murojaah.md).
+                      Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
 ```

@@ -69,26 +69,51 @@ reside                   tinggal, berada                        more complex one
 cache                    simpanan sementara di laptop           download it and store it in its cache (2.1)
 devoted to               dikhususkan untuk                      devoted to the JavaScript language (2.1)
 convenient               praktis, tidak merepotkan              the browser is convenient (2.1)
+concrete                 nyata, konkret                         a concrete example (2.2)
+occupy                   menempati, memakai (tempat)            comments occupy the rest of the line (2.2)
+hesitate                 ragu-ragu                              don't hesitate to comment your code (2.2)
+footprint                jejak, ukuran yang ditinggalkan        comments don't increase the footprint (2.2)
+evolve                   berkembang pelan-pelan                 JavaScript evolved without compatibility issues (2.3)
+existing                 yang sudah ada                         never breaking existing code (2.3)
+benefit                  manfaat, keuntungan                    that had the benefit of never breaking (2.3)
+imperfect                tidak sempurna                         imperfect decisions stuck in the language (2.3)
+by default               bawaan, kalau tidak diubah             such modifications are off by default (2.3)
+modification             perubahan                              most such modifications are off by default (2.3)
+directive                perintah khusus di awal file           the directive "use strict" (2.3)
+quite                    cukup, lumayan                         quite soon we'll learn functions (2.3)
+namely                   yaitu                                  namely, the developer console (2.3)
+reliable                 bisa diandalkan                        an ugly but reliable way (2.3)
+ensure                   memastikan                             to ensure use strict (2.3)
+goods                    barang (dagangan)                      goods being sold in a shop (2.4)
+concise                  ringkas, padat                         concise variable names (2.4)
+grasp                    memahami, menangkap                    you can easily grasp the concept (2.4)
+odd                      aneh                                   a little odd at first sight (2.4)
+confer                   memberikan (manfaat, hak)              the limitation confers benefits (2.4)
+ahead                    di depan, yang akan datang             it may have a long life ahead (2.4)
+mere                     cuma, sekadar                          a mere assignment without let (2.4)
+widespread               tersebar luas, umum                    a widespread practice (2.4)
+mistype                  salah ketik                            if we mistype the color (2.4)
+from scratch             dari nol                               rather than writing from scratch (2.4)
+rather than              daripada, bukannya                     rather than writing from scratch (2.4)
+extend                   memperluas, menambah                   modifying and extending a code base (2.4)
+repay                    membalas, membayar kembali             doing so will repay you handsomely (2.4)
+reference                menunjuk ke, merujuk                   the value the variable is referencing (2.4)
+obvious                  jelas, gampang terlihat                it should be obvious (2.4)
+evil                     jahat, buruk                           an extra variable is good, not evil (2.4)
+debugging                mencari dan membetulkan bug            it costs more time in debugging (2.4)
+minifier                 alat pemadat kode                      modern minifiers make code smaller (2.4)
 ```
 
 New words from Hari 14 (27 Dec): attach, markup, obsolete, ancient, reside, cache, devoted to, convenient.
 
+New words from Hari 15 (28 Dec), 33 words from javascript.info 2.2 to 2.4: concrete to minifier (the last block above).
+
 ## Jadwal
 
-Updated 27 Dec after the vocabulary quiz. 28 Dec already had 20 words due, so the list is spread out to at most 10 per day (most overdue first). The 8 new words start on 30 Dec instead of 28 Dec.
+Updated 28 Dec after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
 
 ```
 kata                     terakhir    berikutnya   langkah
-dump                     27 Des      28 Des       besok
-immutable                24 Des      28 Des       3 hari
-regression               24 Des      28 Des       3 hari
-working directory        18 Des      28 Des       3 hari
-somewhat                 19 Des      28 Des       3 hari
-at hand                  19 Des      28 Des       3 hari
-source (bash)            21 Des      28 Des       3 hari
-defer to                 20 Des      28 Des       3 hari
-lulled into a false...   22 Des      28 Des       3 hari
-usage                    20 Des      28 Des       3 hari
 from the get-go          25 Des      29 Des       3 hari
 rule of thumb            25 Des      29 Des       3 hari
 abort                    25 Des      29 Des       3 hari
@@ -109,12 +134,36 @@ reside                   27 Des      30 Des       besok (new)
 cache                    27 Des      30 Des       besok (new)
 devoted to               27 Des      30 Des       besok (new)
 convenient               27 Des      30 Des       besok (new)
+dump                     28 Des      31 Des       3 hari
+concrete                 28 Des      31 Des       besok (new)
+occupy                   28 Des      31 Des       besok (new)
+hesitate                 28 Des      31 Des       besok (new)
+footprint                28 Des      31 Des       besok (new)
+evolve                   28 Des      31 Des       besok (new)
+existing                 28 Des      31 Des       besok (new)
+benefit                  28 Des      31 Des       besok (new)
+imperfect                28 Des      31 Des       besok (new)
+by default               28 Des      31 Des       besok (new)
+modification             28 Des      1 Jan        besok (new)
+directive                28 Des      1 Jan        besok (new)
+quite                    28 Des      1 Jan        besok (new)
+namely                   28 Des      1 Jan        besok (new)
+reliable                 28 Des      1 Jan        besok (new)
+ensure                   28 Des      1 Jan        besok (new)
+goods                    28 Des      1 Jan        besok (new)
+concise                  28 Des      1 Jan        besok (new)
+grasp                    28 Des      1 Jan        besok (new)
+odd                      28 Des      1 Jan        besok (new)
 too restrictive          26 Des      2 Jan        7 hari
 append                   26 Des      2 Jan        7 hari
 verbose (-v)             26 Des      2 Jan        7 hari
 snapshot                 26 Des      2 Jan        7 hari
 rollback                 26 Des      2 Jan        7 hari
 promote                  26 Des      2 Jan        7 hari
+confer                   28 Des      2 Jan        besok (new)
+ahead                    28 Des      2 Jan        besok (new)
+mere                     28 Des      2 Jan        besok (new)
+widespread               28 Des      2 Jan        besok (new)
 sensitive                27 Des      3 Jan        7 hari
 absolute path            27 Des      3 Jan        7 hari
 wildcard (*)             27 Des      3 Jan        7 hari
@@ -122,7 +171,28 @@ copy-on-write            27 Des      3 Jan        7 hari
 socket                   27 Des      3 Jan        7 hari
 operand                  27 Des      3 Jan        7 hari
 raise                    27 Des      3 Jan        7 hari
+mistype                  28 Des      3 Jan        besok (new)
+from scratch             28 Des      3 Jan        besok (new)
+rather than              28 Des      3 Jan        besok (new)
+immutable                28 Des      4 Jan        7 hari
+regression               28 Des      4 Jan        7 hari
+working directory        28 Des      4 Jan        7 hari
+somewhat                 28 Des      4 Jan        7 hari
+at hand                  28 Des      4 Jan        7 hari
+source (bash)            28 Des      4 Jan        7 hari
+defer to                 28 Des      4 Jan        7 hari
+lulled into a false...   28 Des      4 Jan        7 hari
+usage                    28 Des      4 Jan        7 hari
+extend                   28 Des      4 Jan        besok (new)
+repay                    28 Des      5 Jan        besok (new)
+reference                28 Des      5 Jan        besok (new)
+obvious                  28 Des      5 Jan        besok (new)
+evil                     28 Des      5 Jan        besok (new)
+debugging                28 Des      5 Jan        besok (new)
+minifier                 28 Des      5 Jan        besok (new)
 ```
+
+Vocabulary quiz 28 Dec: 10/10. dump moved up to "3 hari", the other 9 (immutable, regression, working directory, somewhat, at hand, source, defer to, lulled, usage) moved up to "7 hari".
 
 Vocabulary quiz 27 Dec: 9/10. dump wrong, back to "besok". off by one and workspace moved up to "3 hari", the other 7 moved up to "7 hari". immutable and regression were not in the quiz (moved to 28 Dec on 26 Dec).
 
