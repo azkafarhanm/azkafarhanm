@@ -112,27 +112,28 @@ A wrong question comes back in the next two quizzes in a different form.
 
 ## Posisi terakhir (last position)
 
-Updated at every tutup sesi. Last: 28 December 2026, after Hari 15.
+Updated at every tutup sesi. Last: 29 December 2026, after Hari 16.
 
 ```
-last quiz             #47, 16/16, nothing wrong.
-                      repeats RIGHT: type hints (first time right after 3 wrongs: ulang(3, 2)
-                      -> 6, tambah("5", "3") -> 53), >> into a missing folder (exit 1),
-                      tail -n +8 (8 9 10), $"NAMA" (DONE, last time)
-                      also right: star inside quotes, quote types, rm -f, src + inner code
-                      ignored, alert in node, type obsolete, cache, IndexError, dict loop keys,
-                      regex dot, re.search None
-next quiz             #48, turn of Week 3 and Week 8
+last quiz             #48, 12/14, wrong: 3 and 6.
+                      3: tail -n +8 on 9 dumps (ls -1r, newest on top) -> only lines 8 and 9 go to
+                         rm = the 2 OLDEST dumps (seq 9 | sort -r | tail -n +8 -> 2 1)
+                      6: echo "Hari $(date +%Y)" -> Hari 2026 (alive);
+                         echo 'Hari $(date +%Y)' -> Hari $(date +%Y) (frozen)
+                      repeats RIGHT and DONE: type hints (gandakan("ab") with teks: int -> abab),
+                      >> makes a new FILE when the folder exists
+                      also right: HEAD = newest, HEAD~1, 2&>1 exit 127, semicolon trap, x = 5 without
+                      "use strict" -> 5, const 30 then TypeError, UPPERCASE const, int(" 5 ") -> 5,
+                      print object without __str__, setter runs inside __init__
+next quiz             #49, turn of Week 4 and Week 9
                       mix: ~10 phase 2 + ~4 CS50P, no vocabulary
-vocabulary quiz       Tue 29 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
-                      Result 28 Dec: 10/10 (dump finally right)
-must repeat           last time in #48, a NEW form:
-                      type hints are only labels (right once, confirm once more)
-                      >> into a missing folder fails, the file is created only if the folder exists
-                      tail -n +8 (from line 8) vs tail -n 8 (last 8)
-                      new, in #48 and #49:
-                      git HEAD = the NEWEST commit, HEAD~1 = one step back (wrong again in
-                      pemanasan, keep it simple, no merge parents)
+vocabulary quiz       Wed 30 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
+                      Result 29 Dec: 10/10 (all 10 moved to "7 hari")
+must repeat           in #49 and #50, a NEW form:
+                      tail -n +8 (from line 8) vs tail -n 8 (last 8), how many dumps get deleted
+                      quotes with $( ): "..." alive vs '...' frozen
+                      last time in #49:
+                      git HEAD = the NEWEST commit, HEAD~1 = one step back (right in #48)
                       Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
                       double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen: date '+%Y ...')
                       vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
@@ -140,32 +141,39 @@ must repeat           last time in #48, a NEW form:
                       flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
                       2>&1 not 2&>1 (exec: 2: not found, exit 127)
-pemanasan next        new from Hari 15 (javascript.info 2.2 to 2.4):
-                      semicolon trap: console.log("Hello") then [1, 2].forEach(...) on the next
-                      line with no ; -> read as one line -> TypeError reading '2'
-                      node error: read from the TOP (file:line, ^, message); Python from the bottom
-                      "use strict" = a SWITCH for stricter rules (off by default). x = 5 without
-                      let -> ReferenceError. The error is protection, like set -u
-                      modules (import/export) and classes are strict automatically (TahfidzFlow)
-                      let vs const: const cannot be replaced -> TypeError: Assignment to constant
-                      variable. Lines BEFORE the error still run (30 6 was printed)
-                      UPPERCASE const = known before the program runs (BIRTHDAY), lowercase =
-                      calculated while running (age)
-                      const in database-url.ts: locks the name for one run, NOT forever, NOT secret.
-                      The secret is safe because it lives in Vercel (process.env)
-                      ReferenceError in JS = NameError in Python
+                      new quiz material from Hari 16 (javascript.info 2.5 and 2.6):
+                      NaN is a NUMBER (typeof NaN "number"), NOT Python None; "abc" * 2 -> NaN
+                      (Python "abcabc"); 1 / 0 -> Infinity (Python ZeroDivisionError);
+                      NaN + 1 -> NaN (propagates); Number.MAX_SAFE_INTEGER 9007199254740991,
+                      bigger -> BigInt with n; typeof null -> "object" (old bug);
+                      typeof alert -> "function"; typeof 1 + 2 -> "number2", typeof (1 + 2)
+                      -> "number"; `hello ${1}` -> hello 1, `hello ${"name"}` -> hello name;
+                      Map.get(missing key) -> undefined, ?? null -> null;
+                      prompt: OK untouched -> default, emptied + OK -> "", Cancel/Esc -> null
+                      (NOT 0), typed -> always a string; confirm -> true/false
+pemanasan next        new from Hari 16 (javascript.info 2.5 and 2.6):
+                      NaN vs None vs null vs undefined, in my own words
+                      why math in JS never crashes (at worst NaN), and NaN propagates
+                      null ("checked, really empty") vs undefined ("nothing put here yet")
+                      typeof 1 + 2 -> "number2": why (typeof is an operator, runs first)
+                      TahfidzFlow fill-derived-summative.ts lines 238/241: what ?? null and
+                      === null do there
+                      prompt results: what Cancel gives, what an emptied OK gives; why alert,
+                      prompt, confirm do not work in node; what "modal" means
                       still from today's pemanasan:
-                      why Part 1 works in node: it is about the language ITSELF (the same
-                      everywhere). Only things like alert are environment-specific
-                      xargs without -r (4th time half, fixed by experiment): empty list -> rm DOES
-                      run -> missing operand -> 123 -> set -e stops. The dump is FINE, only
-                      "selesai" is missing. With -r, rm does not run at all (exit 0)
+                      xargs without -r (5th time half): rm DOES run with an empty list ->
+                      missing operand -> 123 -> set -e stops. The dump is FINE, only "selesai"
+                      is missing. With -r, rm does not run (exit 0)
+                      why the "use strict" error is GOOD: a mistyped name stops at once,
+                      without it the typo silently becomes a new variable (like set -u)
+                      habit: write the guess BEFORE running every experiment
 roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
                       javascript.info Part 1, rules in How I learn JavaScript.
-                      2.1 DONE 27 Dec (task 2 redone from a blank screen 28 Dec, passed).
-                      2.2, 2.3, 2.4 DONE 28 Dec (all 2.4 tasks, no help)
-continue from         javascript.info 2.5 Data types with the tasks (then 2.6 if time).
-                      Small fix first: 2.4 task 2 with let, then add "use strict" and run again
+                      2.1 DONE 27 Dec. 2.2, 2.3, 2.4 DONE 28 Dec (2.4 task 2 with let and
+                      "use strict" fixed 29 Dec). 2.5, 2.6 DONE 29 Dec (all tasks, no help).
+                      Parked: short side lesson on bits (why 53), after part 2
+continue from         javascript.info 2.7 Type Conversions with the tasks (then 2.8 Basic
+                      operators if time)
 murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen, passed (fase-2/murojaah.md).
                       Next: #2, Sat 2 Jan 05.20
 murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria (cs50p/murojaah.md).

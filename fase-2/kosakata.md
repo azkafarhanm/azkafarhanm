@@ -102,28 +102,32 @@ obvious                  jelas, gampang terlihat                it should be obv
 evil                     jahat, buruk                           an extra variable is good, not evil (2.4)
 debugging                mencari dan membetulkan bug            it costs more time in debugging (2.4)
 minifier                 alat pemadat kode                      modern minifiers make code smaller (2.4)
+at worst                 paling buruk                           at worst, we will get NaN (2.5)
+approximate              kira-kira, tidak persis                numbers outside the range are approximate (2.5)
+propagate                menular, menyebar terus                NaN propagates in math operations (2.5)
+arbitrary                sembarang, berapa pun                  integers of arbitrary length (2.5)
+consist of               terdiri dari                           a string consists of characters (2.5)
+stand apart              berdiri sendiri, berbeda               the special value undefined stands apart (2.5)
+primitive                sederhana, satu nilai saja             all other types are called primitive (2.5)
+for the sake of completeness
+                         supaya lengkap                         mentioned for the sake of completeness (2.5)
+deal with (dealt)        menangani, mengurus                    until they have dealt with the window (2.6)
+denote                   menandakan                             the square brackets denote optional (2.6)
+rich (richer)            kaya, lebih lengkap                    richer interaction with the visitor (2.6)
 ```
 
 New words from Hari 14 (27 Dec): attach, markup, obsolete, ancient, reside, cache, devoted to, convenient.
 
-New words from Hari 15 (28 Dec), 33 words from javascript.info 2.2 to 2.4: concrete to minifier (the last block above).
+New words from Hari 15 (28 Dec), 33 words from javascript.info 2.2 to 2.4: concrete to minifier.
+
+New words from Hari 16 (29 Dec), 11 words from javascript.info 2.5 and 2.6: at worst to rich (richer) (the last block above).
 
 ## Jadwal
 
-Updated 28 Dec after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
+Updated 29 Dec after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
 
 ```
 kata                     terakhir    berikutnya   langkah
-from the get-go          25 Des      29 Des       3 hari
-rule of thumb            25 Des      29 Des       3 hari
-abort                    25 Des      29 Des       3 hari
-thematic                 26 Des      29 Des       3 hari
-concentrate              26 Des      29 Des       3 hari
-environment-specific     26 Des      29 Des       3 hari
-stipulate                21 Des      29 Des       3 hari
-traceback                21 Des      29 Des       3 hari
-in spirit                22 Des      29 Des       3 hari
-eventually               22 Des      29 Des       3 hari
 off by one               27 Des      30 Des       3 hari
 workspace                27 Des      30 Des       3 hari
 attach                   27 Des      30 Des       besok (new)
@@ -184,13 +188,36 @@ defer to                 28 Des      4 Jan        7 hari
 lulled into a false...   28 Des      4 Jan        7 hari
 usage                    28 Des      4 Jan        7 hari
 extend                   28 Des      4 Jan        besok (new)
+from the get-go          29 Des      5 Jan        7 hari
+rule of thumb            29 Des      5 Jan        7 hari
+abort                    29 Des      5 Jan        7 hari
+thematic                 29 Des      5 Jan        7 hari
+concentrate              29 Des      5 Jan        7 hari
+environment-specific     29 Des      5 Jan        7 hari
+stipulate                29 Des      5 Jan        7 hari
+traceback                29 Des      5 Jan        7 hari
+in spirit                29 Des      5 Jan        7 hari
+eventually               29 Des      5 Jan        7 hari
 repay                    28 Des      5 Jan        besok (new)
 reference                28 Des      5 Jan        besok (new)
 obvious                  28 Des      5 Jan        besok (new)
 evil                     28 Des      5 Jan        besok (new)
 debugging                28 Des      5 Jan        besok (new)
 minifier                 28 Des      5 Jan        besok (new)
+at worst                 29 Des      6 Jan        besok (new)
+approximate              29 Des      6 Jan        besok (new)
+propagate                29 Des      6 Jan        besok (new)
+arbitrary                29 Des      6 Jan        besok (new)
+consist of               29 Des      6 Jan        besok (new)
+stand apart              29 Des      6 Jan        besok (new)
+primitive                29 Des      6 Jan        besok (new)
+for the sake of...       29 Des      6 Jan        besok (new)
+deal with (dealt)        29 Des      6 Jan        besok (new)
+denote                   29 Des      6 Jan        besok (new)
+rich (richer)            29 Des      7 Jan        besok (new)
 ```
+
+Vocabulary quiz 29 Dec: 10/10. All 10 (from the get-go, rule of thumb, abort, thematic, concentrate, environment-specific, stipulate, traceback, in spirit, eventually) moved up to "7 hari" (next 5 Jan).
 
 Vocabulary quiz 28 Dec: 10/10. dump moved up to "3 hari", the other 9 (immutable, regression, working directory, somewhat, at hand, source, defer to, lulled, usage) moved up to "7 hari".
 

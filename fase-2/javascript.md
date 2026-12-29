@@ -906,3 +906,236 @@ quotes, $, flags until they stick        in every quiz and pemanasan
 MDN "How the web works"                  suggestion: after part 2, before part 4
 check Neon Compute numbers               once a month
 ```
+
+# Hari 16 - 29 December (Tuesday)
+
+About 4 hours of coding and 10 minutes of English. In the morning: quiz #48, the vocabulary quiz, pemanasan, and the small fix on 2.4 task 2. Then two javascript.info chapters: 2.5 Data types and 2.6 Interaction (alert, prompt, confirm), with all the tasks. I also found `null` in the TahfidzFlow code.
+
+Target met: 2 sub-chapters.
+
+## Quiz #48
+
+14 questions: the last repeats (type hints, `>>`, `tail -n +8`), git HEAD, quotes, `2>&1`, Hari 15 material (2.2 to 2.4), CS50P Week 3 and Week 8. Result **12/14**. Wrong: **3** and **6**.
+
+**Number 3, `tail -n +8` on 9 dumps.** `ls -1r` puts the newest on line 1. `tail -n +8` starts FROM line 8, so only lines 8 and 9 go to rm: the **2 oldest** dumps. The 7 newest stay. I checked it:
+
+```
+seq 9 | sort -r | tail -n +8        2
+                                    1
+```
+
+**Number 6, quotes.** Double quotes are alive, single quotes are frozen:
+
+```
+echo "Hari $(date +%Y)"      Hari 2026
+echo 'Hari $(date +%Y)'      Hari $(date +%Y)
+```
+
+Like a santri reading the mushaf (double quotes: the words are recited, they come alive) and a santri only copying the shape of the letters (single quotes: written exactly as it is).
+
+Both come back in quiz #49 and #50 in a new form.
+
+Right this time: type hints (`gandakan("ab")` with `teks: int` gives `abab`, the hint changes nothing), `>>` makes a new file when the folder exists, HEAD is the newest commit, HEAD~1 is one step back, `2&>1` gives exit 127, the semicolon trap, `x = 5` without "use strict" prints 5, const (30 then TypeError), UPPERCASE const, `int(" 5 ")` is 5, printing an object with no `__str__`, the setter also runs inside `__init__`.
+
+## Vocabulary quiz
+
+10 words. Result **10/10**. All 10 move from "3 hari" to "7 hari" (next 5 Jan).
+
+## Pemanasan (Hari 15 material)
+
+```
+1. semicolon trap                          RIGHT
+2. "use strict"                            half
+3. const in database-url.ts                RIGHT
+4. xargs without -r                        half (5th time), fixed with an experiment
+5. node error vs Python traceback          RIGHT
+```
+
+**Number 2.** "A switch for stricter rules, off by default" was right. I did not say why the error is good: with "use strict", a mistyped variable name stops the program at once. Without it, the typo quietly becomes a new variable and the bug shows up much later. Same idea as `set -u` in bash.
+
+**Number 3.** One small correction: in Vercel the address lives in the **Environment Variables** settings, not in a `.env` file in the repo. `process.env` reads it when the code runs.
+
+**Number 4.** I said again "without -r, rm does not run". Backwards. The message "missing operand" comes **from rm**, so rm did run, with an empty list:
+
+```
+printf '' | xargs rm -v; echo "exit $?"       rm: missing operand
+                                              exit 123
+printf '' | xargs -r rm -v; echo "exit $?"    exit 0   (rm does not run at all)
+```
+
+In backup.sh: without `-r`, `set -e` stops the script at 123. The dump of that day is already safe. Only "selesai" is missing from the log.
+
+I sent the outputs without writing my guesses first. Next time: write the guess, then run.
+
+## 2.4 task 2 with let and "use strict"
+
+File `~/belajar-js/2-4-tugas1.js`. First with `let planetName` and `let currentUser`: no error. Then I removed `let` and put `"use strict";` on line 1. My guess: ReferenceError. **Right**:
+
+```
+John
+/home/azka/belajar-js/2-4-tugas1.js:7
+planetName = "Earth"
+           ^
+ReferenceError: planetName is not defined
+```
+
+John was printed first, because the lines before the error still run (like `30 6` in variabel.js). Node shows the place at the TOP: file, line 7, and `^` under the `=`.
+
+## javascript.info 2.5 Data types
+
+JavaScript has 8 types. 7 are primitive (only one value inside), 1 is not:
+
+```
+number      1, 3.14, Infinity, NaN
+bigint      123n                     integers of any length
+string      "hello", 'hello', `hello ${name}`
+boolean     true, false
+null        "nothing", known to be empty
+undefined   "no value was given yet"
+symbol      (later)
+object      not primitive, holds many values (later, part 4)
+```
+
+### Infinity and NaN
+
+At first I thought NaN is the same as Python's `None`. **Wrong.** NaN is still a **number** (`typeof NaN` is "number"). It means "the math result is not a number". Python's `None` is closer to JavaScript's `null` or `undefined`.
+
+```
+                      JavaScript          Python
+1 / 0                 Infinity            ZeroDivisionError
+"abc" * 2             NaN                 "abcabc"
+NaN + 1               NaN                 (no NaN like this)
+```
+
+NaN propagates (menular): once one part is NaN, the whole result is NaN. Like one wrong ayah in a chain of murojaah: everything recited after it is also counted wrong. The one exception is `NaN ** 0`, which is 1.
+
+In JavaScript, math never crashes the program. At worst, we get NaN.
+
+### The safe integer limit and BigInt
+
+A normal number can only hold integers safely up to 2^53 - 1:
+
+```
+Number.MAX_SAFE_INTEGER        9007199254740991
+```
+
+Past that, numbers are only approximate. For bigger integers there is BigInt: write `n` at the end, like `1234567890123456789012345678901234567890n`. BigInt is for things like timestamps with microsecond precision or cryptography. In TahfidzFlow I will almost never need it.
+
+I was curious about bits (why 53). I parked it: a short side lesson later. The famous `0.1 + 0.2` comes in chapter 5.2 Numbers.
+
+### null vs undefined
+
+```
+null         "checked, and it is really empty"      set on purpose
+undefined    "nothing was put here yet"             the default
+```
+
+`let age;` then `console.log(age)` prints `undefined`. Normally we use `null` to say "empty" ourselves, and leave `undefined` for JavaScript.
+
+### typeof
+
+```
+typeof null            "object"       an old bug, kept so old code does not break
+typeof alert           "function"     a function is an object, but typeof shows "function"
+typeof 1 + 2           "number2"
+typeof (1 + 2)         "number"
+```
+
+`typeof` is an operator, not a function, so it runs first on `1`. That gives the string "number", and string + number joins them: "number2". I explained this myself correctly.
+
+### Task: String quotes
+
+File `~/belajar-js/2-5-tipe-data.js`:
+
+```
+let name = "Ilya";
+console.log(`hello ${1}`);        hello 1
+console.log(`hello ${"name"}`);   hello name
+console.log(`hello ${name}`);     hello Ilya
+```
+
+Lines 2 and 3 I guessed right. Line 1 I was unsure (undefined or 1). The hint that helped: `${ }` is like an f-string in Python, it puts the value of whatever is inside. `${1}` is just the number 1.
+
+### VS Code: F2 rename and window.name
+
+The word `name` on one line had a strikethrough. That is the old browser global `window.name` (deprecated). When I used F2 to rename, only my `let name` line changed, because VS Code thought the other line meant `window.name`. I fixed that line by hand. Lesson: after F2, check every line, and do not use `name` as a variable name in browser code.
+
+### TahfidzFlow step: web/prisma/fill-derived-summative.ts lines 238 and 241
+
+I searched `=== null` with Ctrl+Shift+F.
+
+```
+line 238    sudahAda: existingBy.get(...) ?? null,
+line 241    if (cand.sudahAda === null) { tulis.push(cand); continue; }
+```
+
+What I understood: if there is no value yet, write it, then go to the next one. The details:
+
+- `Map.get(...)` gives `undefined` when the key is not in the Map.
+- `?? null` changes that `undefined` into `null` (the `??` operator comes in chapter 2.12).
+- `=== null` then means "checked, really empty", so the value gets written.
+
+Like checking the mutaba'ah book: no grade written yet (null), so the teacher writes it. A grade already there is left alone.
+
+## javascript.info 2.6 Interaction: alert, prompt, confirm
+
+These three are **browser-only**, so I practiced with an HTML page in the browser, not with node. I opened the page with `explorer.exe index.html` from WSL. The red marks after it are only explorer.exe giving exit 1, harmless.
+
+All three are **modal**: the page stops until I deal with the window.
+
+```
+prompt("question", 20)
+  OK, nothing changed       "20"      the default (shown in [ ] in the docs = optional)
+  type something, OK        what I typed (always a string)
+  delete everything, OK     ""        empty string
+  Cancel or Esc             null      not 0
+
+confirm("...")
+  OK                        true
+  Cancel                    false
+```
+
+At first I said Cancel gives "0". It gives `null`.
+
+### Task: A simple page
+
+From a blank screen, no peeking. The task asks for a name; I asked for age instead, which is fine:
+
+```
+prompt("Berapa umurmu?", "")      in script.js, the answer goes into a variable
+alert(`...${...}...`)             shows the answer with a template string
+```
+
+Tried with 24 (works) and Cancel (`null`). **Passed**, no help.
+
+## Kosakata
+
+New words I asked about today, all in `kosakata.md`:
+
+```
+at worst                    paling buruk                       at worst, we will get NaN
+approximate                 kira-kira, tidak persis            numbers outside the range are approximate
+propagate                   menular, menyebar terus            NaN propagates in math operations
+arbitrary                   sembarang, berapa pun              integers of arbitrary length
+consist of                  terdiri dari                       a string consists of characters
+stand apart                 berdiri sendiri, berbeda           the special value undefined stands apart
+primitive                   sederhana, satu nilai saja         all other types are called primitive
+for the sake of completeness   supaya lengkap                  mentioned for the sake of completeness
+deal with (dealt)           menangani, mengurus                until they have dealt with the window
+denote                      menandakan                         the square brackets denote optional
+rich (richer)               kaya, lebih lengkap                richer interaction with the visitor
+```
+
+## Yang mau dicoba (things to try)
+
+```
+javascript.info 2.7 Type Conversions     the next chapter, with all tasks (target: 2 sub-chapters)
+                                         idea: 2.7 + 2.8 Basic operators
+side lesson: bits                        why 53 bits, short, after part 2 (0.1 + 0.2 is in 5.2)
+write the guess before running           every experiment
+D:\azkacoding                            empty, delete it yourself in File Explorer
+Amanah Cash folder                       still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick        in every quiz and pemanasan
+MDN "How the web works"                  suggestion: after part 2, before part 4
+check Neon Compute numbers               once a month
+```
