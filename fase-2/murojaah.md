@@ -61,6 +61,32 @@ sslmode=verify-full di Vercel        berhasil Hari 11, 24 Desember (alamat poole
 
 Satu yang tidak boleh dimurojaah sembarangan: restore **selalu** ke database percobaan di branch latihan, tidak pernah ke database production.
 
+## JavaScript material to murojaah
+
+Added 30 Dec 2026. Azka asked for a murojaah for the JavaScript material too, so it sticks. The system is not decided yet (next session). For now: Saturday 05.20 stays the fase 2 slot, Sunday 05.20 stays CS50P. Same rules: blank screen, no notes, no AI, Copilot off, docs allowed. Only small programs in `~/belajar-js`, nothing in TahfidzFlow.
+
+Material that already passed once (from a blank screen or with the guess first):
+
+```
+2.4 variables, let/const, "use strict"   2-4-tugas1.js: let fixed, "use strict" ->
+                                         ReferenceError without let (29 Dec)
+2.5 template strings                     hello 1 / hello name / hello Ilya (29 Dec)
+2.6 A simple page                        prompt + alert in an HTML page, no help (29 Dec)
+2.8 postfix/prefix, assignment result    c 2, d 1 and a 4, x 5, from memory (30 Dec)
+2.8 fix the addition                     +a + +b on prompt strings (30 Dec)
+```
+
+Weak points to put in (from 30 Dec):
+
+```
+2.8 type conversions     true + false -> 1; "  -9  " + 5 -> "  -9  5" (spaces stay);
+                         first try 12/14
+2.9 comparisons          "2" > "12" -> true (string vs string); null === +"\n0\n" -> false
+                         (=== never converts); first try 5/7
+2.5                      NaN is a number; undefined vs never declared (ReferenceError)
+2.7                      the ternary roles: cond ? if-true : if-false
+```
+
 ## Daftar murojaah
 
 Notes from 27 Dec 2026 are in English.

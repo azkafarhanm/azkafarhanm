@@ -112,70 +112,87 @@ A wrong question comes back in the next two quizzes in a different form.
 
 ## Posisi terakhir (last position)
 
-Updated at every tutup sesi. Last: 29 December 2026, after Hari 16.
+Updated at every tutup sesi. Last: 30 December 2026, after Hari 17.
 
 ```
-last quiz             #48, 12/14, wrong: 3 and 6.
-                      3: tail -n +8 on 9 dumps (ls -1r, newest on top) -> only lines 8 and 9 go to
-                         rm = the 2 OLDEST dumps (seq 9 | sort -r | tail -n +8 -> 2 1)
-                      6: echo "Hari $(date +%Y)" -> Hari 2026 (alive);
-                         echo 'Hari $(date +%Y)' -> Hari $(date +%Y) (frozen)
-                      repeats RIGHT and DONE: type hints (gandakan("ab") with teks: int -> abab),
-                      >> makes a new FILE when the folder exists
-                      also right: HEAD = newest, HEAD~1, 2&>1 exit 127, semicolon trap, x = 5 without
-                      "use strict" -> 5, const 30 then TypeError, UPPERCASE const, int(" 5 ") -> 5,
-                      print object without __str__, setter runs inside __init__
-next quiz             #49, turn of Week 4 and Week 9
+last quiz             #49, 14/16, wrong: 10 and 13.
+                      10: typeof 1 + 2 -> "number2" (typeof runs first on 1, then
+                          "number" + 2 joins); typeof (1 + 2) -> "number"
+                      13: statistics.mean([100, 90, 80]) -> 90 (sum / count; never above the
+                          biggest, never below the smallest). Old Week 4 miss came back
+                      right: tail -n 8 (8 deleted), single quotes for literal $(date), * inside
+                      quotes, mkdir -p, HEAD~2 (HEAD repeats DONE), typeof NaN, "abc" * 2,
+                      1 / 0 and NaN + 1, typeof null, prompt emptied OK -> "", backticks
+                      for ${ }, __name__ when imported, set {"Ali","ali","Ali"} -> 2, {} = dict
+next quiz             #50, turn of Week 0 and Week 5
                       mix: ~10 phase 2 + ~4 CS50P, no vocabulary
-vocabulary quiz       Wed 30 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
-                      Result 29 Dec: 10/10 (all 10 moved to "7 hari")
-must repeat           in #49 and #50, a NEW form:
-                      tail -n +8 (from line 8) vs tail -n 8 (last 8), how many dumps get deleted
+vocabulary quiz       Thu 31 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
+                      Result 30 Dec: 10/10. Note: 2 Jan has 18 due (most overdue first)
+must repeat           in #50 and #51, a NEW form:
+                      typeof 1 + 2 vs typeof (1 + 2)
+                      mean = sum / count (statistics.mean, a list of 3 or 4 numbers)
+                      last time in #50:
+                      tail -n +8 (from line 8) vs tail -n 8 (last 8)
                       quotes with $( ): "..." alive vs '...' frozen
-                      last time in #49:
-                      git HEAD = the NEWEST commit, HEAD~1 = one step back (right in #48)
+                      xargs without -r (finally right in pemanasan 30 Dec, confirm once)
                       Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
-                      double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen: date '+%Y ...')
+                      double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen)
                       vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
-                      "$FILE" not $"FILE"; $(date +%Y-%m-%d) not $("date ...")
                       flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
-                      2>&1 not 2&>1 (exec: 2: not found, exit 127)
-                      new quiz material from Hari 16 (javascript.info 2.5 and 2.6):
-                      NaN is a NUMBER (typeof NaN "number"), NOT Python None; "abc" * 2 -> NaN
-                      (Python "abcabc"); 1 / 0 -> Infinity (Python ZeroDivisionError);
-                      NaN + 1 -> NaN (propagates); Number.MAX_SAFE_INTEGER 9007199254740991,
-                      bigger -> BigInt with n; typeof null -> "object" (old bug);
-                      typeof alert -> "function"; typeof 1 + 2 -> "number2", typeof (1 + 2)
-                      -> "number"; `hello ${1}` -> hello 1, `hello ${"name"}` -> hello name;
-                      Map.get(missing key) -> undefined, ?? null -> null;
-                      prompt: OK untouched -> default, emptied + OK -> "", Cancel/Esc -> null
-                      (NOT 0), typed -> always a string; confirm -> true/false
-pemanasan next        new from Hari 16 (javascript.info 2.5 and 2.6):
-                      NaN vs None vs null vs undefined, in my own words
-                      why math in JS never crashes (at worst NaN), and NaN propagates
-                      null ("checked, really empty") vs undefined ("nothing put here yet")
-                      typeof 1 + 2 -> "number2": why (typeof is an operator, runs first)
-                      TahfidzFlow fill-derived-summative.ts lines 238/241: what ?? null and
-                      === null do there
-                      prompt results: what Cancel gives, what an emptied OK gives; why alert,
-                      prompt, confirm do not work in node; what "modal" means
-                      still from today's pemanasan:
-                      xargs without -r (5th time half): rm DOES run with an empty list ->
-                      missing operand -> 123 -> set -e stops. The dump is FINE, only "selesai"
-                      is missing. With -r, rm does not run (exit 0)
-                      why the "use strict" error is GOOD: a mistyped name stops at once,
-                      without it the typo silently becomes a new variable (like set -u)
-                      habit: write the guess BEFORE running every experiment
+                      2>&1 not 2&>1 (exit 127)
+                      Azka's request 30 Dec: today's wrong and forgotten points go into the
+                      next quiz AND pemanasan so they stick:
+                      2.8 type conversions: true + false -> 1 (booleans become 1 and 0);
+                      "  -9  " + 5 -> "  -9  5" (+ with a string JOINS, spaces stay);
+                      "  -9  " - 5 -> -14 (minus converts, spaces dropped)
+                      2.9: "2" > "12" -> true (string vs string = dictionary order, "2" > "1");
+                      null === +"\n0\n" -> false (=== never converts; null vs number)
+                      NaN is a NUMBER (typeof NaN "number"), a failed math result, not "empty"
+                      undefined = declared, no value yet; never declared -> ReferenceError
+                      new quiz material from Hari 17 (javascript.info 2.7 to 2.9):
+                      "6" / "2" -> 3, "6" + "2" -> "62", "6" - "2" -> 4 (Python TypeError)
+                      Boolean("0") true, Boolean("") false, Boolean(" ") true; Python same
+                      Number("") 0, Number("123z") NaN, Number(null) 0, Number(undefined) NaN
+                      ternary roles: cond ? value-if-TRUE : value-if-FALSE
+                      (JuzFilteredSurahInput.tsx line 206: value === "all" ? "all" : Number(value))
+                      "30" === 30 false (dropdown and prompt always give strings)
+                      Number is a function (brackets), typeof is an operator
+                      precedence: 2 + 3 * 4 -> 14; unary + higher than binary +;
+                      +apples + +oranges -> 5 vs apples + oranges -> "23"
+                      % = remainder (5 % 2 -> 1), not percent; 16 ** 0.5 -> 4, 8 ** (1/3) -> 2
+                      assignment returns a value in JS; Python needs the walrus :=
+                      postfix counter++ gives OLD value, prefix ++counter gives NEW
+                      binary: 101 = 5, 011 = 3, 5 & 6 -> 4
+                      "a" > "A" true, "Bee" > "Be" true, "Bob" > "Alexander" true
+                      '01' == 1 true vs '01' === 1 false; 0 == "0" true but Boolean differs
+                      null == 0 false vs null >= 0 true; null == undefined true;
+                      undefined > 0 false (NaN)
+pemanasan next        Azka's request: today's wrong and forgotten points first
+                      true + false and "  -9  " + 5: what comes out and why (guess first,
+                      then node -e)
+                      "2" > "12" and null === +"\n0\n": why each is true/false
+                      NaN is a number: say it in my own words, with typeof
+                      undefined vs never declared (let x; vs y)
+                      new from Hari 17:
+                      when JS converts by itself, and why + is the exception
+                      the ternary in JuzFilteredSurahInput.tsx line 206, read it aloud
+                      in plain words (which part runs when)
+                      null == 0 false but null >= 0 true: why the two rules differ
+                      postfix vs prefix: which gives the old value
+                      habit: write the guess BEFORE running every experiment (good on 30 Dec)
 roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
                       javascript.info Part 1, rules in How I learn JavaScript.
-                      2.1 DONE 27 Dec. 2.2, 2.3, 2.4 DONE 28 Dec (2.4 task 2 with let and
-                      "use strict" fixed 29 Dec). 2.5, 2.6 DONE 29 Dec (all tasks, no help).
+                      2.1 DONE 27 Dec. 2.2 to 2.4 DONE 28 Dec. 2.5, 2.6 DONE 29 Dec.
+                      2.7, 2.8, 2.9 DONE 30 Dec (2.7 has no tasks; 2.8 all tasks, type
+                      conversions first try 12/14; 2.9 task first try 5/7, both fixed).
                       Parked: short side lesson on bits (why 53), after part 2
-continue from         javascript.info 2.7 Type Conversions with the tasks (then 2.8 Basic
-                      operators if time)
-murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen, passed (fase-2/murojaah.md).
-                      Next: #2, Sat 2 Jan 05.20
+continue from         javascript.info 2.10 Conditional branching: if, '?' with the tasks
+                      (it explains the ternary from today), then 2.11 Logical operators
+murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen (fase-2/murojaah.md).
+                      Next: #2, Sat 2 Jan 05.20. Azka asked 30 Dec for a murojaah system for
+                      the JavaScript material too: decide it at the next session (candidates
+                      in fase-2/murojaah.md "JavaScript material to murojaah")
 murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria (cs50p/murojaah.md).
                       Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
 ```

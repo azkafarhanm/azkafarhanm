@@ -1139,3 +1139,320 @@ quotes, $, flags until they stick        in every quiz and pemanasan
 MDN "How the web works"                  suggestion: after part 2, before part 4
 check Neon Compute numbers               once a month
 ```
+
+# Hari 17 - 30 December (Wednesday)
+
+About 6 hours of coding and 10 minutes of English. In the morning: quiz #49, the vocabulary quiz and pemanasan. Then three javascript.info chapters: 2.7 Type Conversions, 2.8 Basic operators, maths (with all tasks) and 2.9 Comparisons (with the task). I also found a type conversion in the TahfidzFlow code.
+
+Target met, and more: 3 sub-chapters.
+
+## Quiz #49
+
+16 questions: repeats (`tail -n 8` vs `tail -n +8`, quotes, `*` inside quotes, the last HEAD question), `mkdir -p`, Hari 16 material (2.5 and 2.6), CS50P Week 4 and Week 9. Result **14/16**. Wrong: **10** and **13**.
+
+**Number 10, `typeof 1 + 2`.** `typeof` is an operator and runs first, only on the value next to it. `typeof 1` is the string "number", then "number" + 2 joins them:
+
+```
+typeof 1 + 2        "number2"
+typeof (1 + 2)      "number"       the brackets make 1 + 2 = 3 first
+```
+
+**Number 13, `statistics.mean([100, 90, 80])`.** An old Week 4 mistake came back. Mean = add everything, then divide by how many: 270 / 3 = **90**. Quick check: the mean is never bigger than the biggest number and never smaller than the smallest.
+
+I wrote my guesses for both before running them, and both were right:
+
+```
+node -e 'console.log(typeof 1 + 2); console.log(typeof (1 + 2))'      number2
+                                                                       number
+python3 -c 'import statistics; print(statistics.mean([100, 90, 80]))'  90
+```
+
+Both come back in quiz #50 and #51 in a new form.
+
+Right this time: `tail -n 8` without + deletes 8 dumps (only the newest stays), single quotes to print `$(date +%Y)` as it is, `*` inside quotes is a plain letter, `mkdir -p` on a folder that exists (no message, exit 0), HEAD~2, `typeof NaN` is "number", `"abc" * 2` (JS NaN, Python abcabc), `1 / 0` and `NaN + 1` (Infinity NaN), `typeof null` is "object", an emptied prompt + OK gives `""`, `${ }` only works inside backticks, `__name__` of an imported file is its own name, `len({"Ali", "ali", "Ali"})` is 2, `type({})` is dict.
+
+## Vocabulary quiz
+
+10 words. Result **10/10**. off by one and workspace move to "7 hari" (next 6 Jan). The other 8 move to "3 hari" (next 2 Jan).
+
+## Pemanasan (Hari 16 material)
+
+```
+1. NaN vs None vs null vs undefined        half
+2. null vs undefined, ?? null, === null     half, fixed with an experiment
+3. prompt results, browser only, modal      RIGHT
+4. why the "use strict" error is good       RIGHT
+5. xargs without -r                         RIGHT (6th time, finally)
+```
+
+**Number 1.** None is closest to null: right. I forgot the main point: NaN is itself a **number** (`typeof NaN` is "number"). It is the result of failed math, not an "empty" mark.
+
+**Number 2.** I said undefined means "not declared yet". **Wrong.** undefined means declared, but no value assigned yet. A name that was never declared gives a ReferenceError. I guessed this experiment right:
+
+```
+node -e 'let x; console.log(x); console.log(y)'      undefined
+                                                     ReferenceError: y is not defined
+```
+
+Like a santri whose name is already on the attendance list but has no grade yet (undefined), and a name that is not on the list at all (ReferenceError).
+
+**Number 5.** All of it right this time: rm still runs with an empty list, "missing operand", xargs gives 123, `set -e` stops the script, the dump of that day is safe, only "selesai" is missing from the log. It comes once more in quiz #50 to make sure.
+
+## javascript.info 2.7 Type Conversions
+
+JavaScript changes types by itself much more than Python does.
+
+```
+                      JavaScript          Python
+"6" / "2"             3                   TypeError (str / str)
+"6" + "2"             "62"                "62"
+"6" - "2"             4                   TypeError
+```
+
+The exception is **+**: if one side is a string, + joins (concatenation). All other math operators (`- * /`) change strings into numbers first. I guessed `3 62 4` right before running.
+
+Three kinds of conversion:
+
+```
+to string     String(value)       true -> "true", null -> "null"
+to number     Number(value)       "  123  " -> 123, "123z" -> NaN, "" -> 0
+                                  true -> 1, false -> 0, null -> 0, undefined -> NaN
+to boolean    Boolean(value)      values that feel "empty" become false:
+                                  0, "", null, undefined, NaN
+                                  everything else is true, also "0" and " "
+```
+
+`Boolean("0")` is true in JavaScript and in Python. Only some other languages (PHP) treat "0" as false. In Python, `bool("")` and `bool(0)` are False too, same as JavaScript.
+
+`Number` is a **function** (called with brackets: `Number(value)`). `typeof` is an **operator** (works without brackets: `typeof 1`).
+
+Chapter 2.7 has no tasks of its own. Its practice is the type conversions task in 2.8.
+
+### TahfidzFlow step: web/src/components/JuzFilteredSurahInput.tsx line 206
+
+I searched `Number(value)` with Ctrl+Shift+F.
+
+```
+const nextJuz = value === "all" ? "all" : Number(value);
+```
+
+`value` is the choice from the juz dropdown. The options are "Semua Surah" (value "all", no juz filter) and juz 30 down to 1 (line 32). Like prompt, a dropdown in the browser always gives a **string**. So `Number(value)` changes "7" into 7. Without it, a later check like `juz === 30` would be false, because `"30" === 30` does not match (=== never changes types).
+
+At first I did not know this syntax (`?` and `:`). It is the ternary operator, a one-line if-else (chapter 2.10):
+
+```
+condition ? value if true : value if false
+```
+
+I first mixed up the roles. The part after `?` is used when the condition is TRUE (value really is "all", so keep "all"). The part after `:` is used when it is FALSE (convert with Number). Python has the same idea in another order: `x if condition else y`.
+
+## javascript.info 2.8 Basic operators, maths
+
+```
+operand          the thing an operator works on (5 * 2 has two operands)
+unary -          one operand, flips the sign: -x
+binary -         two operands, subtracts: y - x
+%                remainder, NOT percent: 5 % 2 = 1
+**               power: 2 ** 3 = 8
+                 power of a fraction = root: 16 ** 0.5 = 4 (square root),
+                 8 ** (1/3) = 2 (cubic root)
+```
+
+I first guessed `16 ** 0.5` as 8, then fixed it myself: half power is the square root, 4. `25 ** (1/2)` = 5 right.
+
+`-y` alone does not change y. `y = -y` does, because of the assignment.
+
+### Unary + converts
+
+Unary + does the same as `Number()`, shorter:
+
+```
+let apples = "2";
+let oranges = "3";
+apples + oranges          "23"      binary + joins strings
++apples + +oranges        5         unary + converts both first, then binary + sums
+```
+
+That is the "abundance of pluses" in the chapter: the unary pluses run first because they have higher precedence.
+
+### Precedence
+
+Precedence = which operator runs first. Bigger number in the table = runs first. Same number = left to right.
+
+```
+14   unary + -
+13   **
+12   * /
+11   binary + -
+ 2   =  (assignment runs almost last)
+```
+
+So `2 + 3 * 4` is 14, not 20.
+
+### Assignment returns a value, and the walrus
+
+In JavaScript, `=` gives back a value, so `c = 3 - (a = b + 1)` works. In Python this is a SyntaxError. Python's way is the walrus `:=`, which saves and uses a value in one step:
+
+```
+while (kata := input()) != "selesai":
+```
+
+I explained the walrus back correctly: it needs brackets, and it is mostly used inside if and while.
+
+### Bitwise, a little
+
+Bitwise operators work on the binary digits (bits). Place values from the right are 1, 2, 4:
+
+```
+5 = 101
+6 = 110
+5 & 6 = 100 = 4       & keeps only the places where BOTH have 1
+011 = 3               I worked this one out myself
+```
+
+Not needed for normal web code. It belongs to the side lesson on bits later.
+
+### Postfix and prefix
+
+At first I thought postfix means the plus is in front. **Wrong.**
+
+```
+prefix      ++counter      adds 1, gives the NEW value
+postfix     counter++      adds 1, gives the OLD value (the value prior to the increment)
+```
+
+If I want the new value directly, use prefix.
+
+### Tasks
+
+All done from memory, no peeking at the solution.
+
+```
+postfix and prefix       let a = 1, b = 1; let c = ++a; let d = b++;
+                         a 2, b 2, c 2, d 1                                    RIGHT
+assignment result        let a = 2; let x = 1 + (a *= 2);   a 4, x 5            RIGHT
+fix the addition         prompt gives strings, so "1" + "2" = "12".
+                         Fix: +a + +b                                          RIGHT
+type conversions         14 expressions, first try 12/14
+```
+
+The two I got wrong in type conversions (I asked that the first score counts):
+
+```
+true + false        I said "true or 1"       answer 1 (booleans become numbers: 1 + 0)
+"  -9  " + 5        I said -4                answer "  -9  5" (+ with a string JOINS,
+                                             and the spaces stay)
+```
+
+After the hints, number 3 was fixed. Number 10 I first fixed to "-95", but forgot that the spaces stay, because nothing is converted when joining. Both go to pemanasan and the next quiz.
+
+Also checked: `null + 1` is 1 (null becomes 0), `undefined + 1` is NaN, `"4px" - 2` is NaN, `"  -9  " - 5` is -14 (minus converts, the spaces are dropped).
+
+## javascript.info 2.9 Comparisons
+
+Comparisons give a boolean: true or false.
+
+### Strings are compared like a dictionary
+
+"Lexicographical" order = dictionary order, letter by letter. The first different letter decides:
+
+```
+"Z" > "A"              true
+"Glow" > "Glee"        true     (o > e at the 3rd letter)
+"Bee" > "Be"           true     (longer wins when the start is the same)
+"Bob" > "Alexander"    true     (B > A, the length does not matter)
+"a" > "A"              true     (Unicode: A is 65, a is 97)
+```
+
+### Different types: changed into numbers
+
+```
+'2' > 1         true       '2' becomes 2
+'01' == 1       true       '01' becomes 1
+true == 1       true
+'01' === 1      false      === never converts
+```
+
+In Python, `'2' > 1` is a TypeError and `'01' == 1` is just False. JavaScript quirks.
+
+Strange but true: two values can be equal with `==`, but one is true and one is false as a boolean:
+
+```
+0 == "0"           true
+Boolean(0)         false
+Boolean("0")       true
+```
+
+### null and undefined, the special rule
+
+```
+null == undefined      true      they are only equal to each other
+null === undefined     false     different types
+null == 0              false     == does NOT convert null
+null >= 0              true      > < >= <= DO convert null to 0
+undefined > 0          false     undefined becomes NaN, every comparison with NaN is false
+```
+
+Like a santri on leave (null) and a santri not registered yet (undefined): the office says "both are not here" (==), but they are not the same case (===).
+
+The chapter's advice: be careful with `null` and `undefined` in `> < >= <=`, and check for them separately.
+
+### Task: Comparisons
+
+7 expressions, first try **5/7**.
+
+```
+5 > 4                       true      RIGHT
+"apple" > "pineapple"       false     RIGHT (a < p)
+"2" > "12"                  true      WRONG, I said false
+undefined == null           true      RIGHT
+undefined === null          false     RIGHT
+null == "\n0\n"             false     RIGHT (the == special rule)
+null === +"\n0\n"           false     WRONG, I said true
+```
+
+- **"2" > "12"**: I thought they get converted into numbers. No: both are **strings**, so dictionary order: the first letters "2" > "1", so true.
+- **null === +"\n0\n"**: I thought null becomes 0. `===` never converts. null and the number 0 are different types, so false.
+
+After the hint questions, I fixed both with the right reasons.
+
+## Kosakata
+
+New words I asked about today, all in `kosakata.md`:
+
+```
+intuitively          secara naluri, langsung terasa        values that are intuitively "empty" (2.7)
+despite              meskipun, walaupun                    despite its appearance, % is not percent (2.8)
+square root          akar kuadrat                          ** 1/2 is the square root (2.8)
+cubic root           akar pangkat tiga                     ** 1/3 is the cubic root (2.8)
+standpoint           sudut pandang                         from a mathematical standpoint (2.8)
+abundance            jumlah yang berlimpah                 an abundance of pluses (2.8)
+bitwise              per bit, tingkat bit                  the very lowest (bitwise) level (2.8)
+postfix              ditulis di belakang (counter++)       the postfix form (2.8)
+prefix               ditulis di depan (++counter)          the prefix form (2.8)
+fiddle with          mengutak-atik                         fiddle with numbers (2.8)
+peculiarities        keanehan, hal yang khas               the peculiarities of comparisons (2.9)
+roughly              kurang lebih, kira-kira               roughly, strings are compared letter by letter (2.9)
+differentiate        membedakan                            === to differentiate 0 from false (2.9)
+analogous            serupa, mirip                         !== is analogous to != (2.9)
+incomparable         tidak bisa dibandingkan               the incomparable undefined (2.9)
+exclusion            pengecualian                          with the exclusion of === (2.9)
+```
+
+I also forgot **grasp** (already in the list, quiz on 1 Jan).
+
+## Yang mau dicoba (things to try)
+
+```
+javascript.info 2.10 Conditional branching    the next chapter, with all tasks (it also explains
+                                               the ternary ? : from today). Idea: 2.10 + 2.11
+murojaah for JavaScript                       decide the system (see murojaah.md): Saturday is the
+                                               fase 2 slot, Sunday stays CS50P
+side lesson: bits                             why 53 bits, short, after part 2 (0.1 + 0.2 is in 5.2)
+write the guess before running                every experiment (good today)
+D:\azkacoding                                 empty, delete it yourself in File Explorer
+Amanah Cash folder                            still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick             in every quiz and pemanasan
+MDN "How the web works"                       suggestion: after part 2, before part 4
+check Neon Compute numbers                    once a month
+```

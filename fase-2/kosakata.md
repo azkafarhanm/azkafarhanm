@@ -114,30 +114,38 @@ for the sake of completeness
 deal with (dealt)        menangani, mengurus                    until they have dealt with the window (2.6)
 denote                   menandakan                             the square brackets denote optional (2.6)
 rich (richer)            kaya, lebih lengkap                    richer interaction with the visitor (2.6)
+intuitively              secara naluri, langsung terasa         values that are intuitively "empty" (2.7)
+despite                  meskipun, walaupun                     despite its appearance, % is not percent (2.8)
+square root              akar kuadrat                           ** 1/2 is the square root (2.8)
+cubic root               akar pangkat tiga                      ** 1/3 is the cubic root (2.8)
+standpoint               sudut pandang                          from a mathematical standpoint (2.8)
+abundance                jumlah yang berlimpah                  an abundance of pluses (2.8)
+bitwise                  per bit, tingkat bit                   the very lowest (bitwise) level (2.8)
+postfix                  ditulis di belakang (counter++)        the postfix form (2.8)
+prefix                   ditulis di depan (++counter)           the prefix form (2.8)
+fiddle with              mengutak-atik                          fiddle with numbers (2.8)
+peculiarities            keanehan, hal yang khas                the peculiarities of comparisons (2.9)
+roughly                  kurang lebih, kira-kira                roughly, letter by letter (2.9)
+differentiate            membedakan                             === to differentiate 0 from false (2.9)
+analogous                serupa, mirip                          !== is analogous to != (2.9)
+incomparable             tidak bisa dibandingkan                the incomparable undefined (2.9)
+exclusion                pengecualian                           with the exclusion of === (2.9)
 ```
 
 New words from Hari 14 (27 Dec): attach, markup, obsolete, ancient, reside, cache, devoted to, convenient.
 
 New words from Hari 15 (28 Dec), 33 words from javascript.info 2.2 to 2.4: concrete to minifier.
 
-New words from Hari 16 (29 Dec), 11 words from javascript.info 2.5 and 2.6: at worst to rich (richer) (the last block above).
+New words from Hari 16 (29 Dec), 11 words from javascript.info 2.5 and 2.6: at worst to rich (richer).
+
+New words from Hari 17 (30 Dec), 16 words from javascript.info 2.7 to 2.9: intuitively to exclusion (the last block above).
 
 ## Jadwal
 
-Updated 29 Dec after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
+Updated 30 Dec after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. The 16 new words from Hari 17 start on 7 and 8 Jan, because 31 Dec to 6 Jan are already full (2 Jan has 18 words after the 30 Dec quiz). Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
 
 ```
 kata                     terakhir    berikutnya   langkah
-off by one               27 Des      30 Des       3 hari
-workspace                27 Des      30 Des       3 hari
-attach                   27 Des      30 Des       besok (new)
-markup                   27 Des      30 Des       besok (new)
-obsolete                 27 Des      30 Des       besok (new)
-ancient                  27 Des      30 Des       besok (new)
-reside                   27 Des      30 Des       besok (new)
-cache                    27 Des      30 Des       besok (new)
-devoted to               27 Des      30 Des       besok (new)
-convenient               27 Des      30 Des       besok (new)
 dump                     28 Des      31 Des       3 hari
 concrete                 28 Des      31 Des       besok (new)
 occupy                   28 Des      31 Des       besok (new)
@@ -158,6 +166,14 @@ goods                    28 Des      1 Jan        besok (new)
 concise                  28 Des      1 Jan        besok (new)
 grasp                    28 Des      1 Jan        besok (new)
 odd                      28 Des      1 Jan        besok (new)
+attach                   30 Des      2 Jan        3 hari
+markup                   30 Des      2 Jan        3 hari
+obsolete                 30 Des      2 Jan        3 hari
+ancient                  30 Des      2 Jan        3 hari
+reside                   30 Des      2 Jan        3 hari
+cache                    30 Des      2 Jan        3 hari
+devoted to               30 Des      2 Jan        3 hari
+convenient               30 Des      2 Jan        3 hari
 too restrictive          26 Des      2 Jan        7 hari
 append                   26 Des      2 Jan        7 hari
 verbose (-v)             26 Des      2 Jan        7 hari
@@ -204,6 +220,8 @@ obvious                  28 Des      5 Jan        besok (new)
 evil                     28 Des      5 Jan        besok (new)
 debugging                28 Des      5 Jan        besok (new)
 minifier                 28 Des      5 Jan        besok (new)
+off by one               30 Des      6 Jan        7 hari
+workspace                30 Des      6 Jan        7 hari
 at worst                 29 Des      6 Jan        besok (new)
 approximate              29 Des      6 Jan        besok (new)
 propagate                29 Des      6 Jan        besok (new)
@@ -215,7 +233,25 @@ for the sake of...       29 Des      6 Jan        besok (new)
 deal with (dealt)        29 Des      6 Jan        besok (new)
 denote                   29 Des      6 Jan        besok (new)
 rich (richer)            29 Des      7 Jan        besok (new)
+intuitively              30 Des      7 Jan        besok (new)
+despite                  30 Des      7 Jan        besok (new)
+square root              30 Des      7 Jan        besok (new)
+cubic root               30 Des      7 Jan        besok (new)
+standpoint               30 Des      7 Jan        besok (new)
+abundance                30 Des      7 Jan        besok (new)
+bitwise                  30 Des      7 Jan        besok (new)
+postfix                  30 Des      7 Jan        besok (new)
+prefix                   30 Des      7 Jan        besok (new)
+fiddle with              30 Des      8 Jan        besok (new)
+peculiarities            30 Des      8 Jan        besok (new)
+roughly                  30 Des      8 Jan        besok (new)
+differentiate            30 Des      8 Jan        besok (new)
+analogous                30 Des      8 Jan        besok (new)
+incomparable             30 Des      8 Jan        besok (new)
+exclusion                30 Des      8 Jan        besok (new)
 ```
+
+Vocabulary quiz 30 Dec: 10/10. off by one and workspace moved up to "7 hari" (next 6 Jan). The other 8 (attach, markup, obsolete, ancient, reside, cache, devoted to, convenient) moved up to "3 hari" (next 2 Jan). grasp was forgotten during the day (asked again on 30 Dec): it stays at "besok", and it is already due on 1 Jan.
 
 Vocabulary quiz 29 Dec: 10/10. All 10 (from the get-go, rule of thumb, abort, thematic, concentrate, environment-specific, stipulate, traceback, in spirit, eventually) moved up to "7 hari" (next 5 Jan).
 
