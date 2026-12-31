@@ -1456,3 +1456,213 @@ quotes, $, flags until they stick             in every quiz and pemanasan
 MDN "How the web works"                       suggestion: after part 2, before part 4
 check Neon Compute numbers                    once a month
 ```
+
+# Hari 18 - 31 December (Thursday)
+
+About 3 hours of coding and 10 minutes of English. In the morning: quiz #50, the vocabulary quiz and pemanasan, and I chose how to murojaah the JavaScript material. Then two javascript.info chapters with all their tasks: 2.10 Conditional branching and 2.11 Logical operators.
+
+Target met: 2 sub-chapters.
+
+## Quiz #50
+
+17 questions: the last repeats of `tail -n +8` and quotes with `$( )`, `ls "*.dump"`, `xargs` without `-r`, `set -u`, `exec >> "$LOG" 2>&1`, type conversions and comparisons from 2.7 to 2.9, the ternary, CS50P Week 0 and Week 5, and the Week 4 mean. Result **17/17**.
+
+```
+tail -n +8 and $( ) quotes     repeats DONE (that was the last time)
+xargs without -r               confirmed: missing operand, the pipeline still gives 123
+typeof "5" + 1, mean           right, they come once more in quiz #51 in a new form
+```
+
+## Vocabulary quiz
+
+10 words. Result **9/10**. Wrong: **occupy** (menempati, memakai tempat). From 2.2: "comments occupy the rest of the line", a `//` comment uses the line until its end. It goes back to "besok".
+
+dump moved up to "7 hari" (next 7 Jan). The other 8 (concrete, hesitate, footprint, evolve, existing, benefit, imperfect, by default) moved up to "3 hari" (next 3 Jan).
+
+## Pemanasan (Hari 17 material)
+
+```
+1. true + false, "  -9  " + 5           RIGHT (guess 1 and "  -9  5" first, node agreed)
+2. "2" > "12", null === +"\n0\n"        RIGHT (string vs string letter by letter;
+                                        === never converts)
+3. NaN is a number, undefined vs        half
+   never declared
+4. line 206 ternary, read aloud         RIGHT
+5. null == 0 vs null >= 0               RIGHT (== has a special null rule, >= turns null into 0)
+```
+
+**Number 3.** undefined vs ReferenceError was right. NaN was still vague. The point to say plainly: NaN itself has the type number (`typeof NaN` is "number"). It is the result of failed math, not an "empty" mark. It comes back in pemanasan.
+
+## Murojaah for JavaScript: decided
+
+I chose option 1. The Saturday 05.20 fase 2 slot now **alternates** JavaScript and bash:
+
+```
+#2  Sat 2 Jan    JavaScript    rewrite 2 passed tasks from a blank screen, plus a guess-first
+                               table of conversions and comparisons, checked with node
+#3  Sat 9 Jan    bash          one procedure, like #1
+#4  Sat 16 Jan   JavaScript    and so on
+```
+
+Details are in `murojaah.md`.
+
+## javascript.info 2.10 Conditional branching: if, '?'
+
+```
+if (condition) { ... }           the condition is converted to boolean (2.7 rules)
+else if / else                   the same as Python elif / else
+condition ? valueA : valueB      the ternary returns a value
+cond1 ? a : cond2 ? b : c        several ? in a row (chained ternary)
+```
+
+The ternary has **three operands** (condition, value if true, value if false). That is why it is called "ternary" (made of three). Compare with unary `-x` (one operand) and binary `a + b` (two) from 2.8.
+
+The ternary is for **choosing a value**. For running different actions (like `alert`), use `if`. The book says a ternary used only to run code is harder to read.
+
+```
+good        let result = (a + b < 4) ? 'Below' : 'Over';
+works, bad  (a + b < 4) ? result = 'Below' : result = 'Over';
+```
+
+`prompt` and `alert` exist only in the browser. In node they give a ReferenceError. So I did the prompt tasks in the Chrome console (F12, Console, type "allow pasting" the first time). Another way: replace prompt with a variable I set by hand and test each branch.
+
+### Tasks
+
+5 tasks, done in the Chrome console.
+
+```
+1. if ("0")                  RIGHT ("0" is a non-empty string, so truthy)
+2. the official name         SyntaxError first, then RIGHT
+3. show the sign             works, but I used a nested ternary. Redo with if / else if / else: RIGHT
+4. rewrite with ?            works, but I assigned inside the ternary and had no let
+5. rewrite if..else with ?   bug with ' ' (space), fixed to '': RIGHT
+```
+
+**Task 2, quotes inside quotes.** The same quotes miss as in bash, now in JavaScript:
+
+```
+prompt("What is the "official" name of JavaScript?")     SyntaxError: the second " ends the string
+prompt('What is the "official" name of JavaScript?')     right: outer single quotes
+```
+
+**Task 3.** My first try gave "SyntaxError: Unexpected end of input", because the ternary was missing its `:` part. The task asked for `if..else`, so I redid it with `if / else if / else`.
+
+**Task 4.** I wrote variables without `let`. In the console this works, but it makes an implicit global variable (a variable that belongs to the whole page). Always declare with `let` or `const`.
+
+**Task 5.** I compared with `' '` (a space) instead of `''` (empty). When I tested with `confirm`, it gave a wrong answer that looked right:
+
+```
+confirm(...)        returns true or false (not text)
+prompt(...)         returns text, '' if emptied + OK, null if ESC / Cancel
+false == ' '        true!  false -> 0, ' ' -> 0, so 0 == 0 (the 2.8 conversion rules)
+```
+
+## javascript.info 2.11 Logical operators
+
+```
+||    OR     left to right, returns the FIRST truthy value as it is (not converted)
+             if none is truthy, returns the LAST operand
+&&    AND    left to right, returns the FIRST falsy value as it is
+             if all are truthy, returns the LAST operand
+!     NOT    converts to boolean, then returns the inverse (kebalikan)
+!!           the first ! converts to boolean and flips, the second ! flips it back
+             = Boolean(x)
+```
+
+My guesses, checked with node:
+
+```
+node -e 'console.log("" || 0 || null, 0 || "0" || 5)'     null "0"     both RIGHT ("0" is truthy)
+```
+
+A classical (Python-like boolean-only) OR gives only true or false. JavaScript OR gives back the original value. That is why it is used for default values (`firstName || lastName || "Anonymous"`) and for short-circuit (stop early). Python `or` / `and` also return the original value, like JavaScript.
+
+At first I said that in `!!` the conversion to boolean happens at the end. Not quite: the **first** `!` already converts and flips. The second `!` only flips back.
+
+**Precedence.** `!` is higher than everything else here, `&&` is higher than `||`. In Python `not` is lower than comparisons, in JavaScript `!` is higher. So brackets are needed:
+
+```
+!age >= 14             wrong: !14 -> false, then false >= 14 -> 0 >= 14 -> false
+!(age >= 14)           right
+1 || 2 && 3            2 && 3 runs first
+```
+
+### Tasks
+
+9 tasks, in the file `2-11-logical-operators.js` and the console.
+
+```
+1. alert(null || 2 || undefined)              RIGHT (2)
+2. alert(alert(1) || 2 || alert(3))           answer right, reason wrong
+3. alert(1 && null && 2)                      RIGHT (null)
+4. alert(alert(1) && alert(2))                answer right, reason wrong
+5. null || 2 && 3 || 4                        RIGHT (3, && first)
+6. check the range between                    used || first, fixed to &&: RIGHT
+7. check the range outside                    both versions RIGHT after fixing the ! brackets
+8. a question about "if"                      RIGHT (first and third run)
+9. check the login                            needed 3 rounds, then RIGHT
+```
+
+**Tasks 2 and 4.** The point I missed: `alert(...)` and `console.log(...)` **return undefined**, which is falsy. Printing is a side effect (efek samping); the return value is a different thing.
+
+```
+alert(alert(1) || 2 || alert(3))      shows 1 (inner alert), it returns undefined (falsy),
+                                      OR goes on to 2 (truthy), stops. Shows 2. alert(3) never runs
+alert(alert(1) && alert(2))           shows 1, it returns undefined (falsy), && stops.
+                                      Shows undefined. alert(2) never runs
+```
+
+Like a santri who reads his setoran aloud (the side effect), but the teacher's grade book gets nothing written (undefined).
+
+**Task 6, between 14 and 90.** "Between" needs both conditions true, so `&&`. With `||` it is always true (every number is >= 14 or <= 90).
+
+**Task 7, outside 14 and 90.** Version 1 with `!`: `!(age >= 14 && age <= 90)`. Version 2 without `!`: I first wrote `&&`, then reasoned it out myself: a number can't be below 14 and above 90 at the same time, so it must be `age < 14 || age > 90`.
+
+**Task 9, login.** I first used a nested ternary with alerts (the task asked for nested `if`). Two bugs:
+
+```
+ESC                    gives null, not '', so I showed "I don't know you" instead of "Canceled"
+password check         was outside the Admin branch, so a non-Admin still got asked
+```
+
+Final version: the password check is nested inside the `if (userName === 'Admin')` branch, with `let password`. It matched the solution.
+
+## Help I used
+
+```
+2.10 task 3      review feedback: asked for if..else, redone the same day
+2.10 task 5      review feedback: ' ' vs '', fixed the same day
+2.11 task 2, 4   review feedback on the reason (alert returns undefined)
+2.11 task 6, 7   review feedback (|| vs &&, ! brackets), fixed the same day
+2.11 task 9      review feedback, 3 rounds, fixed the same day
+```
+
+All of them were fixed before I opened the solutions. They go into quiz #51 and pemanasan.
+
+## Kosakata
+
+New words I asked about today, all in `kosakata.md`:
+
+```
+appeal (appeals to)    menarik bagi, disukai              which appeals to some programmers (2.10)
+span                   membentang, mencakup; rentang      code blocks which span several lines (2.10)
+inverse                kebalikan                          returns the inverse value (2.11)
+```
+
+## Yang mau dicoba (things to try)
+
+```
+javascript.info 2.12 Nullish coalescing '??'  the next chapter, with all tasks (the ?? I asked about)
+                                              https://javascript.info/nullish-coalescing-operator
+                                              then 2.13 Loops: while and for
+                                              https://javascript.info/while-for
+murojaah fase 2 #2 (JavaScript)               Sat 2 Jan 05.20, only in ~/belajar-js
+side lesson: bits                             why 53 bits, short, after part 2 (0.1 + 0.2 is in 5.2)
+write the guess before running                every experiment
+always use let or const                       no variables without a declaration
+D:\azkacoding                                 empty, delete it yourself in File Explorer
+Amanah Cash folder                            still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick             in every quiz and pemanasan
+MDN "How the web works"                       suggestion: after part 2, before part 4
+check Neon Compute numbers                    once a month
+```

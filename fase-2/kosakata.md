@@ -130,6 +130,9 @@ differentiate            membedakan                             === to different
 analogous                serupa, mirip                          !== is analogous to != (2.9)
 incomparable             tidak bisa dibandingkan                the incomparable undefined (2.9)
 exclusion                pengecualian                           with the exclusion of === (2.9)
+appeal (appeals to)      menarik bagi, disukai                  which appeals to some programmers (2.10)
+span                     membentang, mencakup; rentang          code blocks which span several lines (2.10)
+inverse                  kebalikan                              returns the inverse value (2.11)
 ```
 
 New words from Hari 14 (27 Dec): attach, markup, obsolete, ancient, reside, cache, devoted to, convenient.
@@ -138,24 +141,17 @@ New words from Hari 15 (28 Dec), 33 words from javascript.info 2.2 to 2.4: concr
 
 New words from Hari 16 (29 Dec), 11 words from javascript.info 2.5 and 2.6: at worst to rich (richer).
 
-New words from Hari 17 (30 Dec), 16 words from javascript.info 2.7 to 2.9: intuitively to exclusion (the last block above).
+New words from Hari 17 (30 Dec), 16 words from javascript.info 2.7 to 2.9: intuitively to exclusion.
+
+New words from Hari 18 (31 Dec), 3 words from javascript.info 2.10 and 2.11: appeal, span, inverse (the last block above).
 
 ## Jadwal
 
-Updated 30 Dec after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. The 16 new words from Hari 17 start on 7 and 8 Jan, because 31 Dec to 6 Jan are already full (2 Jan has 18 words after the 30 Dec quiz). Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
+Updated 31 Dec after the vocabulary quiz (closed on 1 Jan). Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. The 16 new words from Hari 17 start on 7 and 8 Jan, because 31 Dec to 6 Jan are already full (2 Jan has 18 words after the 30 Dec quiz). The 3 new words from Hari 18 start on 8 Jan, because 1 to 7 Jan are already full. Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
 
 ```
 kata                     terakhir    berikutnya   langkah
-dump                     28 Des      31 Des       3 hari
-concrete                 28 Des      31 Des       besok (new)
-occupy                   28 Des      31 Des       besok (new)
-hesitate                 28 Des      31 Des       besok (new)
-footprint                28 Des      31 Des       besok (new)
-evolve                   28 Des      31 Des       besok (new)
-existing                 28 Des      31 Des       besok (new)
-benefit                  28 Des      31 Des       besok (new)
-imperfect                28 Des      31 Des       besok (new)
-by default               28 Des      31 Des       besok (new)
+occupy                   31 Des      1 Jan        besok
 modification             28 Des      1 Jan        besok (new)
 directive                28 Des      1 Jan        besok (new)
 quite                    28 Des      1 Jan        besok (new)
@@ -184,6 +180,14 @@ confer                   28 Des      2 Jan        besok (new)
 ahead                    28 Des      2 Jan        besok (new)
 mere                     28 Des      2 Jan        besok (new)
 widespread               28 Des      2 Jan        besok (new)
+concrete                 31 Des      3 Jan        3 hari
+hesitate                 31 Des      3 Jan        3 hari
+footprint                31 Des      3 Jan        3 hari
+evolve                   31 Des      3 Jan        3 hari
+existing                 31 Des      3 Jan        3 hari
+benefit                  31 Des      3 Jan        3 hari
+imperfect                31 Des      3 Jan        3 hari
+by default               31 Des      3 Jan        3 hari
 sensitive                27 Des      3 Jan        7 hari
 absolute path            27 Des      3 Jan        7 hari
 wildcard (*)             27 Des      3 Jan        7 hari
@@ -232,6 +236,7 @@ primitive                29 Des      6 Jan        besok (new)
 for the sake of...       29 Des      6 Jan        besok (new)
 deal with (dealt)        29 Des      6 Jan        besok (new)
 denote                   29 Des      6 Jan        besok (new)
+dump                     31 Des      7 Jan        7 hari
 rich (richer)            29 Des      7 Jan        besok (new)
 intuitively              30 Des      7 Jan        besok (new)
 despite                  30 Des      7 Jan        besok (new)
@@ -249,7 +254,12 @@ differentiate            30 Des      8 Jan        besok (new)
 analogous                30 Des      8 Jan        besok (new)
 incomparable             30 Des      8 Jan        besok (new)
 exclusion                30 Des      8 Jan        besok (new)
+appeal (appeals to)      31 Des      8 Jan        besok (new)
+span                     31 Des      8 Jan        besok (new)
+inverse                  31 Des      8 Jan        besok (new)
 ```
+
+Vocabulary quiz 31 Dec: 9/10. occupy wrong, back to "besok" (next 1 Jan). dump moved up to "7 hari" (next 7 Jan). The other 8 (concrete, hesitate, footprint, evolve, existing, benefit, imperfect, by default) moved up to "3 hari" (next 3 Jan).
 
 Vocabulary quiz 30 Dec: 10/10. off by one and workspace moved up to "7 hari" (next 6 Jan). The other 8 (attach, markup, obsolete, ancient, reside, cache, devoted to, convenient) moved up to "3 hari" (next 2 Jan). grasp was forgotten during the day (asked again on 30 Dec): it stays at "besok", and it is already due on 1 Jan.
 

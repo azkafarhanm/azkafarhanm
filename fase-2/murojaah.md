@@ -63,7 +63,18 @@ Satu yang tidak boleh dimurojaah sembarangan: restore **selalu** ke database per
 
 ## JavaScript material to murojaah
 
-Added 30 Dec 2026. Azka asked for a murojaah for the JavaScript material too, so it sticks. The system is not decided yet (next session). For now: Saturday 05.20 stays the fase 2 slot, Sunday 05.20 stays CS50P. Same rules: blank screen, no notes, no AI, Copilot off, docs allowed. Only small programs in `~/belajar-js`, nothing in TahfidzFlow.
+Added 30 Dec 2026. Azka asked for a murojaah for the JavaScript material too, so it sticks.
+
+**Decided 31 Dec 2026 (option 1):** the Saturday 05.20 fase 2 slot alternates JavaScript and bash. Sunday 05.20 stays CS50P.
+
+```
+#2  Sat 2 Jan     JavaScript    rewrite 2 passed tasks from a blank screen, plus a guess-first
+                                table of conversions and comparisons, then check with node
+#3  Sat 9 Jan     bash          one procedure from "Prosedur yang siap dimurojaah"
+#4  Sat 16 Jan    JavaScript    and so on, in turn
+```
+
+Same rules: blank screen, no notes, no AI, Copilot off, docs allowed. Only small programs in `~/belajar-js`, nothing in TahfidzFlow. Tasks that use prompt/alert run in the browser console, or in node with a hand-set variable instead of prompt.
 
 Material that already passed once (from a blank screen or with the guess first):
 
@@ -74,6 +85,8 @@ Material that already passed once (from a blank screen or with the guess first):
 2.6 A simple page                        prompt + alert in an HTML page, no help (29 Dec)
 2.8 postfix/prefix, assignment result    c 2, d 1 and a 4, x 5, from memory (30 Dec)
 2.8 fix the addition                     +a + +b on prompt strings (30 Dec)
+2.10 if ("0"), the official name         task 1 right; task 2 right after the quotes fix (31 Dec)
+2.11 OR / AND results                    tasks 1, 3, 5, 8 right first try (31 Dec)
 ```
 
 Weak points to put in (from 30 Dec):
@@ -85,6 +98,17 @@ Weak points to put in (from 30 Dec):
                          (=== never converts); first try 5/7
 2.5                      NaN is a number; undefined vs never declared (ReferenceError)
 2.7                      the ternary roles: cond ? if-true : if-false
+```
+
+Weak points to put in (from 31 Dec):
+
+```
+2.10 ternary vs if       the ternary chooses a value (let result = cond ? 'A' : 'B');
+                         use if..else for actions; task 3 redone with if/else if/else
+2.10 login == ''         ' ' (space) is not ''; false == ' ' -> true (0 == 0)
+2.11 return values       alert/console.log return undefined (falsy), tasks 2 and 4
+2.11 ranges              between = &&; outside = !( ... && ... ) or age < 14 || age > 90
+2.11 nested if           task 9: the password check inside the Admin branch, ESC -> null
 ```
 
 ## Daftar murojaah

@@ -48,7 +48,8 @@ The rules:
 9. **Which tasks:** all of them.
 10. **Recording help:** one line per task where I used a hint or the solution button, for example "2.3 no.2: hint level 2". That task is redone the next day and goes into the quiz.
 11. **New English words:** written in [`kosakata.md`](kosakata.md) with the meaning and an example sentence from where I found it, then reviewed through the vocabulary quiz with spaced repetition (rules below).
-12. **Where these rules live:** this section, read by buka-sesi every morning.
+12. **Links when I move on:** every time I move to the next chapter, material or task, Claude gives the direct link (for example the javascript.info chapter URL), so I can tap it straight away. Azka's request, 31 Dec 2026.
+13. **Where these rules live:** this section, read by buka-sesi every morning.
 
 ### Vocabulary quiz (spaced repetition)
 
@@ -71,7 +72,7 @@ The word list and its schedule are in [`kosakata.md`](kosakata.md), updated at t
 ```
 pengamanan-tahfidzflow.md    backup, restore, error log, rollback, sslmode
 javascript.md                step 1: JavaScript and how the web works (since Hari 12)
-murojaah.md                  murojaah fase 2, every Saturday 05.20
+murojaah.md                  murojaah fase 2, every Saturday 05.20 (JavaScript and bash in turn)
 kosakata.md                  new English words and their review schedule
 ```
 
@@ -80,7 +81,7 @@ One file per topic, split by Hari. New files come in roadmap order.
 ## Weekly murojaah
 
 ```
-Saturday 05.20   murojaah fase 2, one procedure from a blank screen   fase-2/murojaah.md
+Saturday 05.20   murojaah fase 2, JavaScript and bash in turn         fase-2/murojaah.md
 Sunday 05.20     murojaah CS50P, one old problem from a blank screen  cs50p/murojaah.md
 ```
 
@@ -112,87 +113,81 @@ A wrong question comes back in the next two quizzes in a different form.
 
 ## Posisi terakhir (last position)
 
-Updated at every tutup sesi. Last: 30 December 2026, after Hari 17.
+Updated at every tutup sesi. Last: 31 December 2026, after Hari 18 (closed on 1 Jan).
 
 ```
-last quiz             #49, 14/16, wrong: 10 and 13.
-                      10: typeof 1 + 2 -> "number2" (typeof runs first on 1, then
-                          "number" + 2 joins); typeof (1 + 2) -> "number"
-                      13: statistics.mean([100, 90, 80]) -> 90 (sum / count; never above the
-                          biggest, never below the smallest). Old Week 4 miss came back
-                      right: tail -n 8 (8 deleted), single quotes for literal $(date), * inside
-                      quotes, mkdir -p, HEAD~2 (HEAD repeats DONE), typeof NaN, "abc" * 2,
-                      1 / 0 and NaN + 1, typeof null, prompt emptied OK -> "", backticks
-                      for ${ }, __name__ when imported, set {"Ali","ali","Ali"} -> 2, {} = dict
-next quiz             #50, turn of Week 0 and Week 5
+last quiz             #50, 17/17, nothing wrong.
+                      tail -n +8 and $( ) quotes: repeats DONE (last time)
+                      xargs without -r: confirmed
+next quiz             #51, turn of Week 1 and Week 6
                       mix: ~10 phase 2 + ~4 CS50P, no vocabulary
-vocabulary quiz       Thu 31 Dec, after the main quiz: 10 words due (see kosakata.md Jadwal).
-                      Result 30 Dec: 10/10. Note: 2 Jan has 18 due (most overdue first)
-must repeat           in #50 and #51, a NEW form:
-                      typeof 1 + 2 vs typeof (1 + 2)
-                      mean = sum / count (statistics.mean, a list of 3 or 4 numbers)
-                      last time in #50:
-                      tail -n +8 (from line 8) vs tail -n 8 (last 8)
-                      quotes with $( ): "..." alive vs '...' frozen
-                      xargs without -r (finally right in pemanasan 30 Dec, confirm once)
+vocabulary quiz       Fri 1 Jan, after the main quiz: 11 words due (the 10 new ones from
+                      Hari 15 + occupy); the rule takes 10, the 11th moves to 2 Jan.
+                      Result 31 Dec: 9/10, wrong: occupy. 3 Jan now has 18 due
+must repeat           in #51, a NEW form (last time):
+                      typeof "5" + 1 -> "string1" vs typeof ("5" + 1)
+                      mean = sum / count (statistics.mean)
                       Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
                       double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen)
                       vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
                       flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
                       2>&1 not 2&>1 (exit 127)
-                      Azka's request 30 Dec: today's wrong and forgotten points go into the
-                      next quiz AND pemanasan so they stick:
-                      2.8 type conversions: true + false -> 1 (booleans become 1 and 0);
-                      "  -9  " + 5 -> "  -9  5" (+ with a string JOINS, spaces stay);
-                      "  -9  " - 5 -> -14 (minus converts, spaces dropped)
-                      2.9: "2" > "12" -> true (string vs string = dictionary order, "2" > "1");
-                      null === +"\n0\n" -> false (=== never converts; null vs number)
-                      NaN is a NUMBER (typeof NaN "number"), a failed math result, not "empty"
-                      undefined = declared, no value yet; never declared -> ReferenceError
-                      new quiz material from Hari 17 (javascript.info 2.7 to 2.9):
+                      Azka's request 31 Dec: ALL of Hari 18's misses go into quiz #51 AND
+                      pemanasan so they stick:
+                      1. quotes inside a JS string: "What is the "official" name" ->
+                         SyntaxError; outer single quotes fix it
+                      2. ternary is for choosing a VALUE: let result = cond ? 'A' : 'B';
+                         not for running alert (side effects); if..else when asked
+                      3. login == ' ' (space) vs ''; false == ' ' -> true (0 == 0)
+                      4. variables without let = implicit global; always let/const
+                      5. confirm -> true/false, prompt -> text, ESC -> null (not '')
+                      6. alert/console.log RETURN undefined (falsy):
+                         alert(alert(1) || 2 || alert(3)) -> shows 1 then 2
+                         alert(alert(1) && alert(2)) -> shows 1 then undefined
+                      7. between 14 and 90 needs && (|| is always true)
+                      8. ! precedence: !age >= 14 is wrong -> !(age >= 14 && age <= 90);
+                         Python not is LOWER than comparisons, JS ! is HIGHER
+                      9. outside without !: age < 14 || age > 90 (&& is never true)
+                      10. nested if: the password check goes INSIDE the Admin branch
+                      also: NaN is a NUMBER (typeof NaN "number"), still vague 31 Dec
+                      new quiz material from Hari 18 (2.10, 2.11):
+                      if ("0") runs ("0" truthy); ternary = 3 operands
+                      chained ternary cond1 ? a : cond2 ? b : c
+                      "" || 0 || null -> null (last operand); 0 || "0" || 5 -> "0"
+                      && returns the first falsy, || the first truthy, original value
+                      !! = Boolean(x); the first ! already converts
+                      && before ||: null || 2 && 3 || 4 -> 3
+                      prompt/alert don't exist in node (ReferenceError)
+                      still from Hari 17 (2.7 to 2.9), mix in when there is room:
                       "6" / "2" -> 3, "6" + "2" -> "62", "6" - "2" -> 4 (Python TypeError)
-                      Boolean("0") true, Boolean("") false, Boolean(" ") true; Python same
                       Number("") 0, Number("123z") NaN, Number(null) 0, Number(undefined) NaN
-                      ternary roles: cond ? value-if-TRUE : value-if-FALSE
-                      (JuzFilteredSurahInput.tsx line 206: value === "all" ? "all" : Number(value))
                       "30" === 30 false (dropdown and prompt always give strings)
-                      Number is a function (brackets), typeof is an operator
-                      precedence: 2 + 3 * 4 -> 14; unary + higher than binary +;
-                      +apples + +oranges -> 5 vs apples + oranges -> "23"
-                      % = remainder (5 % 2 -> 1), not percent; 16 ** 0.5 -> 4, 8 ** (1/3) -> 2
-                      assignment returns a value in JS; Python needs the walrus :=
-                      postfix counter++ gives OLD value, prefix ++counter gives NEW
-                      binary: 101 = 5, 011 = 3, 5 & 6 -> 4
-                      "a" > "A" true, "Bee" > "Be" true, "Bob" > "Alexander" true
-                      '01' == 1 true vs '01' === 1 false; 0 == "0" true but Boolean differs
-                      null == 0 false vs null >= 0 true; null == undefined true;
-                      undefined > 0 false (NaN)
-pemanasan next        Azka's request: today's wrong and forgotten points first
-                      true + false and "  -9  " + 5: what comes out and why (guess first,
-                      then node -e)
-                      "2" > "12" and null === +"\n0\n": why each is true/false
-                      NaN is a number: say it in my own words, with typeof
-                      undefined vs never declared (let x; vs y)
-                      new from Hari 17:
-                      when JS converts by itself, and why + is the exception
-                      the ternary in JuzFilteredSurahInput.tsx line 206, read it aloud
-                      in plain words (which part runs when)
-                      null == 0 false but null >= 0 true: why the two rules differ
-                      postfix vs prefix: which gives the old value
-                      habit: write the guess BEFORE running every experiment (good on 30 Dec)
+                      % = remainder, ** power; postfix counter++ old value, ++counter new
+                      '01' == 1 true vs '01' === 1 false; undefined > 0 false
+pemanasan next        Azka's request: Hari 18's misses first (pick 5 of the 10 above):
+                      fix the quotes in prompt("What is the "official" name...") and say why
+                      guess alert(alert(1) || 2 || alert(3)) and alert(alert(1) && alert(2)),
+                      then check with console.log in node
+                      write "outside 14..90" two ways (with ! and brackets, without !)
+                      prompt + ESC gives what? and false == ' ' gives what, why?
+                      rewrite (a + b < 4) ? result = 'Below' : result = 'Over' the right way
+                      plus NaN is a number: say it plainly with typeof
+                      habit: write the guess BEFORE running every experiment
 roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
                       javascript.info Part 1, rules in How I learn JavaScript.
                       2.1 DONE 27 Dec. 2.2 to 2.4 DONE 28 Dec. 2.5, 2.6 DONE 29 Dec.
-                      2.7, 2.8, 2.9 DONE 30 Dec (2.7 has no tasks; 2.8 all tasks, type
-                      conversions first try 12/14; 2.9 task first try 5/7, both fixed).
+                      2.7, 2.8, 2.9 DONE 30 Dec. 2.10, 2.11 DONE 31 Dec (all tasks,
+                      in the Chrome console; several fixed after review, see javascript.md).
                       Parked: short side lesson on bits (why 53), after part 2
-continue from         javascript.info 2.10 Conditional branching: if, '?' with the tasks
-                      (it explains the ternary from today), then 2.11 Logical operators
+continue from         javascript.info 2.12 Nullish coalescing operator '??' with the tasks
+                      https://javascript.info/nullish-coalescing-operator
+                      then 2.13 Loops: while and for https://javascript.info/while-for
 murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen (fase-2/murojaah.md).
-                      Next: #2, Sat 2 Jan 05.20. Azka asked 30 Dec for a murojaah system for
-                      the JavaScript material too: decide it at the next session (candidates
-                      in fase-2/murojaah.md "JavaScript material to murojaah")
+                      DECIDED 31 Dec: Saturday 05.20 alternates JavaScript and bash.
+                      Next: #2, Sat 2 Jan 05.20 = JavaScript (rewrite 2 passed tasks from a
+                      blank screen + guess-first conversion/comparison table, checked with
+                      node, only in ~/belajar-js). #3 Sat 9 Jan = bash
 murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria (cs50p/murojaah.md).
                       Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
 ```
