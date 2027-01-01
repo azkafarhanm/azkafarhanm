@@ -1666,3 +1666,342 @@ quotes, $, flags until they stick             in every quiz and pemanasan
 MDN "How the web works"                       suggestion: after part 2, before part 4
 check Neon Compute numbers                    once a month
 ```
+
+# Hari 19 - 1 January (Friday)
+
+About 3 hours of coding and 10 minutes of English. In the morning: quiz #51, the vocabulary quiz and pemanasan. Then two javascript.info chapters: 2.12 Nullish coalescing `??` (reading and a self-check, the chapter has no tasks) and 2.13 Loops with all 7 tasks. The primes task (task 7) was the big fight of the day.
+
+Target met: 2 sub-chapters.
+
+## Quiz #51
+
+19 questions (longer than usual, because I asked for **all 10** of Hari 18's misses in it), plus CS50P Week 1 and Week 6. Result **16/19**.
+
+```
+3   false == ' ', '' == ' ', 0 == ' '      wrong
+5   confirm Cancel, prompt ESC             wrong
+11  typeof NaN, NaN === NaN                wrong
+```
+
+The right answers:
+
+```
+false == ' '      true    false -> 0, ' ' -> 0 (only spaces become 0), so 0 == 0
+'' == ' '         false   string vs string: compared as text, no conversion. '' is not ' '
+0 == ' '          true    ' ' -> 0
+confirm Cancel    false   confirm gives true or false
+prompt ESC        null    prompt gives text, '' only for an emptied box + OK
+typeof NaN        "number"
+NaN === NaN       false   NaN is not equal to anything, not even itself
+```
+
+These three come back in quiz #52 and #53 in a new form. The other 8 of Hari 18's misses were right. `typeof (1 + "1")` and the mean were right for the last time: those repeats are DONE.
+
+**A question I asked after the quiz.** Does `==` turn values into numbers when one side is not a string? Yes. Two strings are compared as text. Other mixed types become numbers. The exception: `null` and `undefined` are only `==` to each other (and to nothing else). So I should use `===` by default.
+
+## Vocabulary quiz
+
+10 words. Result **10/10**. All 10 (occupy, modification, directive, quite, namely, reliable, ensure, goods, concise, grasp) moved up to "3 hari" (next 4 Jan). occupy was wrong yesterday and right today. odd was the 11th word and was not in the quiz: it moves to 2 Jan.
+
+## Pemanasan (Hari 18 material)
+
+```
+1. prompt ESC / prompt OK empty / confirm Cancel        RIGHT (null, '', false)
+2. false == ' ' and '' == ' ', with the rule            RIGHT
+3. typeof NaN, NaN === NaN, checked with node -e        RIGHT ("number", false)
+4. console.log(console.log(1) || 2 || console.log(3))   half
+   console.log(console.log(1) && console.log(2))        RIGHT (1 then undefined)
+5. "outside 14..90" two ways                            RIGHT
+```
+
+Result **4.5/5**.
+
+**Number 4, line 1.** I forgot that the inner `console.log(1)` prints `1` first, before `||` moves on. The right output is `1` then `2`. The print is a side effect that happens the moment the inner call runs, whatever the outer line does after it.
+
+**A small slip in number 2.** I called `' '` (one space) an "empty string". It is not empty: it has one character. `''` is the empty one.
+
+## javascript.info 2.12 Nullish coalescing operator '??'
+
+```
+a ?? b            gives a, unless a is null or undefined, then gives b
+nullish           null or undefined (-ish like "reddish": null-like)
+coalescing        merging many into one result: the first value that is not nullish
+a ?? b ?? c       the first non-nullish value; if it is b, c never runs (short-circuit)
+null ?? undefined undefined (when all are nullish, the LAST value)
+```
+
+`??` has **no else part**. At first I thought that when both sides are nullish it goes to some "else after the semicolon". No: `:` belongs to the ternary `? :`, and `;` only ends the statement. When everything is nullish, `??` just gives the last value.
+
+`??` vs `||`, the main point of the chapter:
+
+```
+0 ?? 5      0     0 is not null/undefined, so it stays
+0 || 5      5     || skips every falsy value (0, '', false, null, undefined, NaN)
+```
+
+`||` was there first (since the start of JavaScript). `??` came in 2020. So `height || 100` turns a real height of 0 into 100. `height ?? 100` keeps 0.
+
+**Precedence.** Mixing `??` with `||` or `&&` without brackets is a SyntaxError, so JavaScript forces brackets: `(a || b) ?? c`. The book says this limit is debatable (it can be argued about), but it was added to avoid mistakes.
+
+**Polyfill.** Code that patches old browsers so they support newer JavaScript features (like `??`, added in 2020). The name comes from Polyfilla, a filler for holes in walls. I don't need one in node v24.
+
+### Self-check
+
+In `~/belajar-js/2-12-nullish-coalescing.js`, with my guesses written as comments first:
+
+```
+console.log(0 ?? 5)                      0      RIGHT
+console.log(0 || 5)                      5      RIGHT
+console.log(null ?? undefined ?? "tamu") tamu   RIGHT
+```
+
+Two comment fixes for my English: "falsy is skip" -> "falsy values are skipped"; "cause not nullish" -> "because it is the first value that is not nullish".
+
+## javascript.info 2.13 Loops: while and for
+
+Two reasons for loops: go through each item of a list one after another, or run the same code for each number from 1 to 10. Like Python `for item in list` and `for i in range(1, 11)`.
+
+```
+while (condition) { ... }           check first, then run
+do { ... } while (condition);       run first, then check: the body runs AT LEAST ONCE
+for (begin; condition; step) { }    the usual counter loop
+break                               leave the loop, go to the first line after it
+continue                            skip the rest of this round, go to the next round
+label: for (...)                    a name for a loop, for break label / continue label
+```
+
+"at least once" (minimal sekali) is not "at once" (sekaligus, segera).
+
+### The order of a for loop
+
+The header is written `begin; condition; step`, but it **runs** in another order:
+
+```
+begin                          once
+condition -> body -> step      then this, again and again
+condition -> body -> step
+condition is false             stop
+```
+
+The same loop written with while makes it clear:
+
+```
+let i = 0;            // begin
+while (i < 3) {       // condition
+  console.log(i);     // body
+  i++;                // step
+}
+```
+
+Any part can be left out. `for (;;)` has no condition at all, so it loops forever, like Python `while True`, and only `break` stops it. JavaScript people usually write `while (true)` for that. In node, Ctrl+C stops a loop that never ends.
+
+### One variable or two?
+
+I thought `let i = 0; for (i = 0; i < 3; i++)` makes two variables with the same name. Wrong:
+
+```
+let i = 0;
+for (i = 0; i < 3; i++) { }      no let in the header: it REUSES the outer i
+console.log(i);                  3
+
+for (let j = 0; j < 3; j++) { }  let in the header: j lives only inside the loop
+console.log(j);                  ReferenceError: j is not defined
+```
+
+Python is the opposite of what I expected. It has no block scope, so the loop variable survives:
+
+```
+for i in range(3): pass
+print(i)                         2
+```
+
+The `i = 0` in the header with an outer `i` resets it (for example an outer 5 goes back to 0). The normal habit is a new `let` for each loop.
+
+### break with a condition
+
+```
+let value = +prompt("Enter a number", '');
+if (!value) break;
+```
+
+I first thought typing 5 makes it break. No: `!5` is `false`, so no break. It breaks only when `value` is falsy:
+
+```
+empty + OK     +'' -> 0        !0 true     break
+Cancel         +null -> 0      !0 true     break
+text "abc"     NaN             !NaN true   break
+0              0               !0 true     break (a side effect: typing 0 also stops)
+5              5               !5 false    goes on
+```
+
+`break` runs when the `if` condition is true. The `!` turns "empty" into true.
+
+### continue and the remainder
+
+```
+if (i % 2) alert(i);          relies on truthy/falsy: odd i -> remainder 1 (truthy) -> alert
+                              even i -> remainder 0 (falsy) -> no alert
+if (i % 2 == 0) continue;     the same result, written out
+if (i % 2 == 1) alert(i);     the explicit version
+```
+
+`break` and `continue` can't go inside a ternary `? :`. The ternary is an expression that gives a value, `break` and `continue` are statements. The same lesson as Hari 18 miss 2.
+
+### Labels
+
+`break` alone leaves only the nearest loop. To leave two nested loops at once, give the outer loop a label:
+
+```
+outer: for (let i = 0; i < 3; i++) {
+  for (let j = 0; j < 3; j++) {
+    let input = prompt(`Value at coords (${i},${j})`, '');
+    if (!input) break outer;      // Cancel -> null -> !null true -> stops BOTH loops
+  }
+}
+```
+
+Any text I type is truthy, so `!input` is false and the loops go on. Cancel gives `null`, so `break outer` stops both loops. `break` works in any loop, not only `while (true)`: these for loops have their own limits too.
+
+A label can't jump anywhere. `break label` must be inside the labeled block. A plain labeled block (`cek: { ... break cek; ... }`) works too, but it is rarely used; functions with `return` do that job.
+
+The `if` only decides **when**. `break` is what leaves the loop or the block.
+
+Python has no labels. `break` leaves only the nearest loop; for nested loops it uses a flag variable or `return` from a function.
+
+### Tasks
+
+7 tasks (https://javascript.info/while-for#tasks). "Run the demo" runs the solution code, so I only press it after my own answer.
+
+```
+1. last loop value                 done
+2. which values does while show?   guessed wrong for the postfix version, then understood
+3. which values does for show?     done
+4. output even numbers             done
+5. replace for with while          done
+6. repeat until the input is right SyntaxError first, then RIGHT
+7. output prime numbers            long struggle, done with a skeleton, then rewritten
+                                   from a blank file: RIGHT
+```
+
+**Task 2, postfix vs prefix in the condition.**
+
+```
+let i = 0; while (++i < 5) console.log(i);     1 2 3 4     ++i gives the NEW value to <
+let i = 0; while (i++ < 5) console.log(i);     1 2 3 4 5   i++ gives the OLD value to <
+```
+
+With `i++ < 5`, the comparison sees the old value (0 < 5, ... 4 < 5), but `console.log` runs after the step and sees the new value. So the last round compares 4 < 5 and prints 5.
+
+**Task 6.** "SyntaxError: Unexpected end of input" means a `}` is missing at the end. My `while {` had an `if {` inside, and I closed only the `if`. Count the `{` and the `}`.
+
+**Task 7, primes.** I didn't know what a prime number is. Like sharing candy evenly: 5 candies can only go to 1 child or to 5 children. 6 can also go to 2 or 3 children. A prime can be evenly divided only by 1 and itself, and the first one is 2.
+
+My tries and what was wrong:
+
+```
+try 1   only skipped even numbers           3 5 7 9: but 9 = 3 x 3 is not prime, and 2 is
+                                            prime but even. Odd is not the same as prime
+try 2   nested loop, log inside the inner   7 printed 5 times: the log ran once per divisor
+        loop, plain continue
+```
+
+There is no formula for primes. It is a checking recipe: for each number, try every divisor from 2 to number - 1. If any `%` gives 0, it is not prime, stop. If none does, it is prime.
+
+Then I traced the skeleton by hand, and corrected three more ideas:
+
+```
+inner condition        j < i, not j <= n. At i = 2: 2 < 2 is false, so the inner loop runs
+                       0 times and 2 is printed
+j does not carry over  let j = 2 runs again every time the inner loop starts (j resets)
+one failed if          does not jump to console.log. The inner loop keeps going (j++) until
+                       j < i is false; only then the log runs
+```
+
+Tracing 9 and 5:
+
+```
+i = 9    j = 2: 9 % 2 = 1 (go on)    j = 3: 9 % 3 = 0 -> continue cek (no log)
+i = 5    j = 2, 3, 4: no remainder 0, then 5 < 5 false -> log 5
+```
+
+One more slip: `7 % 4`. The calculator shows 1.75, but the remainder is `7 - 4 x 1 = 3`. The .75 is a decimal part, not the remainder.
+
+The final version, rewritten from a blank file with no skeleton at the end of the day:
+
+```
+let n = 10;
+cek: for (let i = 2; i <= n; i++) {
+  for (let j = 2; j < i; j++) {
+    if (i % j == 0) continue cek;
+  }
+  console.log(i);
+}
+```
+
+Output 2 3 5 7. The parts: the label `cek` on the outer loop, `i <= n`, `j < i`, `continue cek` (a plain `continue` only skips to the next j), and `console.log(i)` AFTER the inner loop.
+
+**An experiment in the console that never ended.**
+
+```
+let number = 0;
+while (number < 10) {
+  if (number % 2 == 0) continue;    // continue skips number++
+  number++;
+}
+```
+
+Infinite loop: at 0, `continue` jumps back to the condition and `number++` never runs. Ctrl+C stopped it in the terminal. In a while loop the step must come before `continue`. A for loop does the step by itself.
+
+Also: a comment line without `//` gives "SyntaxError: Unexpected identifier".
+
+### The plan to make today's hard parts stick
+
+Agreed at 20.16. Three things were hard today: the primes logic, postfix vs prefix in a condition, and `continue` skipping the step in a while loop.
+
+```
+tonight         rewrite primes from a blank file, no skeleton        DONE 20.23, RIGHT
+Sat 2 Jan       murojaah fase 2 #2: primes from a blank file + guess
+                while (i++ < 5) vs while (++i < 5), then check with node
+then            the 3 items in pemanasan and the quiz on spaced days
+                (1, 3, 7 days; wrong = back to 1), trace-style questions,
+                for example "at i = 9, which j stops it?", "does this loop stop?"
+```
+
+## Help I used
+
+```
+2.13 task 7      the skeleton (cek: label, nested loop) came from Claude after a long
+                 struggle; I filled j < i, i % j, continue cek, console.log(i).
+                 Redone from a blank file the same day: RIGHT
+2.13 task 2      review feedback on postfix in the condition
+```
+
+## Kosakata
+
+New words I asked about today, all in `kosakata.md`:
+
+```
+brevity              keringkasan, kesingkatan           for brevity (2.12)
+debatable            masih bisa diperdebatkan           the limitation is surely debatable (2.12)
+one after another    satu per satu, berurutan           outputting goods from a list one after another (2.13)
+evenly               secara merata, habis (dibagi)      can't be evenly divided (2.13 task 7)
+```
+
+## Yang mau dicoba (things to try)
+
+```
+murojaah fase 2 #2 (JavaScript)               Sat 2 Jan 05.20, only in ~/belajar-js:
+                                              primes from a blank file, the postfix/prefix
+                                              guess, plus the plan in murojaah.md
+javascript.info 2.14 The "switch" statement   the next chapter, with all tasks
+                                              https://javascript.info/switch
+primes, postfix, continue before the step     spaced days 1, 3, 7 until they stick
+side lesson: bits                             why 53 bits, short, after part 2 (0.1 + 0.2 is in 5.2)
+write the guess before running                every experiment
+always use let or const                       no variables without a declaration
+D:\azkacoding                                 empty, delete it yourself in File Explorer
+Amanah Cash folder                            still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick             in every quiz and pemanasan
+MDN "How the web works"                       suggestion: after part 2, before part 4
+check Neon Compute numbers                    once a month
+```

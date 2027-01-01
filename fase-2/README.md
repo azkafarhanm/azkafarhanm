@@ -113,81 +113,84 @@ A wrong question comes back in the next two quizzes in a different form.
 
 ## Posisi terakhir (last position)
 
-Updated at every tutup sesi. Last: 31 December 2026, after Hari 18 (closed on 1 Jan).
+Updated at every tutup sesi. Last: 1 January 2027, after Hari 19.
 
 ```
-last quiz             #50, 17/17, nothing wrong.
-                      tail -n +8 and $( ) quotes: repeats DONE (last time)
-                      xargs without -r: confirmed
-next quiz             #51, turn of Week 1 and Week 6
+last quiz             #51, 16/19. Wrong: 3 (false == ' ', '' == ' ', 0 == ' '),
+                      5 (confirm Cancel, prompt ESC), 11 (typeof NaN, NaN === NaN).
+                      typeof (1 + "1") and the mean: repeats DONE (last time).
+                      Hari 18 misses 1, 2, 4, 6 to 10: right
+next quiz             #52, turn of Week 2 and Week 7
                       mix: ~10 phase 2 + ~4 CS50P, no vocabulary
-vocabulary quiz       Fri 1 Jan, after the main quiz: 11 words due (the 10 new ones from
-                      Hari 15 + occupy); the rule takes 10, the 11th moves to 2 Jan.
-                      Result 31 Dec: 9/10, wrong: occupy. 3 Jan now has 18 due
-must repeat           in #51, a NEW form (last time):
-                      typeof "5" + 1 -> "string1" vs typeof ("5" + 1)
-                      mean = sum / count (statistics.mean)
+vocabulary quiz       Sat 2 Jan, after the main quiz: 19 words due (odd, 8 at "3 hari",
+                      6 at "7 hari", 4 at "besok"); the rule takes 10, the rest move on.
+                      Result 1 Jan: 10/10, all 10 moved up to "3 hari" (next 4 Jan)
+must repeat           in #52 AND #53, a NEW form each time:
+                      1. false == ' ' true, '' == ' ' false (string vs string, no
+                         conversion), 0 == ' ' true; ' ' is one space, NOT empty
+                      2. confirm Cancel -> false, prompt ESC -> null, prompt OK empty -> ''
+                      3. typeof NaN "number", NaN === NaN false
                       Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
                       double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen)
                       vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
                       flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
                       2>&1 not 2&>1 (exit 127)
-                      Azka's request 31 Dec: ALL of Hari 18's misses go into quiz #51 AND
-                      pemanasan so they stick:
-                      1. quotes inside a JS string: "What is the "official" name" ->
-                         SyntaxError; outer single quotes fix it
-                      2. ternary is for choosing a VALUE: let result = cond ? 'A' : 'B';
-                         not for running alert (side effects); if..else when asked
-                      3. login == ' ' (space) vs ''; false == ' ' -> true (0 == 0)
-                      4. variables without let = implicit global; always let/const
-                      5. confirm -> true/false, prompt -> text, ESC -> null (not '')
-                      6. alert/console.log RETURN undefined (falsy):
-                         alert(alert(1) || 2 || alert(3)) -> shows 1 then 2
-                         alert(alert(1) && alert(2)) -> shows 1 then undefined
-                      7. between 14 and 90 needs && (|| is always true)
-                      8. ! precedence: !age >= 14 is wrong -> !(age >= 14 && age <= 90);
-                         Python not is LOWER than comparisons, JS ! is HIGHER
-                      9. outside without !: age < 14 || age > 90 (&& is never true)
-                      10. nested if: the password check goes INSIDE the Admin branch
-                      also: NaN is a NUMBER (typeof NaN "number"), still vague 31 Dec
-                      new quiz material from Hari 18 (2.10, 2.11):
-                      if ("0") runs ("0" truthy); ternary = 3 operands
-                      chained ternary cond1 ? a : cond2 ? b : c
-                      "" || 0 || null -> null (last operand); 0 || "0" || 5 -> "0"
-                      && returns the first falsy, || the first truthy, original value
-                      !! = Boolean(x); the first ! already converts
-                      && before ||: null || 2 && 3 || 4 -> 3
-                      prompt/alert don't exist in node (ReferenceError)
-                      still from Hari 17 (2.7 to 2.9), mix in when there is room:
-                      "6" / "2" -> 3, "6" + "2" -> "62", "6" - "2" -> 4 (Python TypeError)
-                      Number("") 0, Number("123z") NaN, Number(null) 0, Number(undefined) NaN
-                      "30" === 30 false (dropdown and prompt always give strings)
-                      % = remainder, ** power; postfix counter++ old value, ++counter new
-                      '01' == 1 true vs '01' === 1 false; undefined > 0 false
-pemanasan next        Azka's request: Hari 18's misses first (pick 5 of the 10 above):
-                      fix the quotes in prompt("What is the "official" name...") and say why
-                      guess alert(alert(1) || 2 || alert(3)) and alert(alert(1) && alert(2)),
-                      then check with console.log in node
-                      write "outside 14..90" two ways (with ! and brackets, without !)
-                      prompt + ESC gives what? and false == ' ' gives what, why?
-                      rewrite (a + b < 4) ? result = 'Below' : result = 'Over' the right way
-                      plus NaN is a number: say it plainly with typeof
+spaced items          Azka's plan 1 Jan (the 3 hardest parts of 2.13), trace-style questions
+                      in pemanasan AND the quiz. Days: 2 Jan (with murojaah #2), 5 Jan,
+                      12 Jan; wrong = back to the next day:
+                      a. primes: nested loop, let j = 2 resets each time, j < i, a failed
+                         if does NOT log (the inner loop goes on), continue cek (label on
+                         the outer loop), console.log(i) AFTER the inner loop.
+                         "at i = 9, which j stops it?" (j = 3)
+                      b. while (i++ < 5) prints 1..5 (compare OLD value, log sees NEW)
+                         vs while (++i < 5) prints 1..4
+                      c. while: continue before number++ = infinite loop ("does this loop
+                         stop?"); put the step before continue (for does it by itself)
+new quiz material     from Hari 19 (2.12, 2.13):
+                      console.log(console.log(1) || 2) -> prints 1, then 2 (the inner print
+                      happens first; pemanasan miss)
+                      0 ?? 5 -> 0 vs 0 || 5 -> 5; null ?? undefined -> undefined (no else,
+                      the last value); a ?? b ?? c short-circuits
+                      ?? mixed with || or && without brackets -> SyntaxError
+                      for header order vs run order (begin once; condition, body, step)
+                      let i outside + for (i = 0; ...) = ONE variable, i is 3 after;
+                      for (let j ...) -> j not defined after (ReferenceError);
+                      Python loop var survives (range(3) -> 2)
+                      if (!value) break with value 5 -> no break; '', Cancel, NaN, 0 -> break
+                      if (i % 2) = truthy remainder (odd numbers)
+                      no break/continue inside ? : (expression vs statement)
+                      break outer stops BOTH loops; break label only inside its block
+                      odd is NOT prime (9 = 3 x 3, 2 is even and prime)
+                      7 % 4 = 3 (remainder, not the 1.75 decimal)
+                      do..while runs at least once; for(;;) = endless, stopped by break
+                      missing } -> SyntaxError: Unexpected end of input
+                      comment without // -> SyntaxError: Unexpected identifier
+                      still from Hari 18, mix in when there is room:
+                      quotes inside a JS string; ternary for a VALUE; variables without let;
+                      && returns the first falsy, || the first truthy; ! precedence
+                      (!age >= 14 wrong); between = &&, outside = || or !( && )
+pemanasan next        the 3 spaced items first (a, b, c above), as traces, then:
+                      console.log(console.log(1) || 2) output, said aloud step by step
+                      '' == ' ' and false == ' ', say why
+                      null ?? undefined ?? "tamu" and 0 ?? 5 vs 0 || 5, guess then node
                       habit: write the guess BEFORE running every experiment
 roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
                       javascript.info Part 1, rules in How I learn JavaScript.
                       2.1 DONE 27 Dec. 2.2 to 2.4 DONE 28 Dec. 2.5, 2.6 DONE 29 Dec.
-                      2.7, 2.8, 2.9 DONE 30 Dec. 2.10, 2.11 DONE 31 Dec (all tasks,
-                      in the Chrome console; several fixed after review, see javascript.md).
+                      2.7, 2.8, 2.9 DONE 30 Dec. 2.10, 2.11 DONE 31 Dec.
+                      2.12 DONE 1 Jan (no tasks, self-check in node). 2.13 DONE 1 Jan
+                      (all 7 tasks; task 7 with a skeleton, rewritten from a blank file
+                      the same day: RIGHT).
                       Parked: short side lesson on bits (why 53), after part 2
-continue from         javascript.info 2.12 Nullish coalescing operator '??' with the tasks
-                      https://javascript.info/nullish-coalescing-operator
-                      then 2.13 Loops: while and for https://javascript.info/while-for
+continue from         javascript.info 2.14 The "switch" statement with the tasks
+                      https://javascript.info/switch
 murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen (fase-2/murojaah.md).
-                      DECIDED 31 Dec: Saturday 05.20 alternates JavaScript and bash.
-                      Next: #2, Sat 2 Jan 05.20 = JavaScript (rewrite 2 passed tasks from a
-                      blank screen + guess-first conversion/comparison table, checked with
-                      node, only in ~/belajar-js). #3 Sat 9 Jan = bash
+                      Saturday 05.20 alternates JavaScript and bash.
+                      Next: #2, Sat 2 Jan 05.20 = JavaScript, only in ~/belajar-js:
+                      primes from a blank file (n = 10 and n = 20), guess while (i++ < 5)
+                      vs while (++i < 5) then node, rewrite 2 passed tasks, guess-first
+                      conversion/comparison table checked with node. #3 Sat 9 Jan = bash
 murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria (cs50p/murojaah.md).
                       Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
 ```

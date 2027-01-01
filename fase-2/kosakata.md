@@ -133,6 +133,10 @@ exclusion                pengecualian                           with the exclusi
 appeal (appeals to)      menarik bagi, disukai                  which appeals to some programmers (2.10)
 span                     membentang, mencakup; rentang          code blocks which span several lines (2.10)
 inverse                  kebalikan                              returns the inverse value (2.11)
+brevity                  keringkasan, kesingkatan               for brevity (2.12)
+debatable                masih bisa diperdebatkan               the limitation is surely debatable (2.12)
+one after another        satu per satu, berurutan               outputting goods from a list one after another (2.13)
+evenly                   secara merata, habis (dibagi)          can't be evenly divided (2.13 task 7)
 ```
 
 New words from Hari 14 (27 Dec): attach, markup, obsolete, ancient, reside, cache, devoted to, convenient.
@@ -143,25 +147,17 @@ New words from Hari 16 (29 Dec), 11 words from javascript.info 2.5 and 2.6: at w
 
 New words from Hari 17 (30 Dec), 16 words from javascript.info 2.7 to 2.9: intuitively to exclusion.
 
-New words from Hari 18 (31 Dec), 3 words from javascript.info 2.10 and 2.11: appeal, span, inverse (the last block above).
+New words from Hari 18 (31 Dec), 3 words from javascript.info 2.10 and 2.11: appeal, span, inverse.
+
+New words from Hari 19 (1 Jan), 4 words from javascript.info 2.12 and 2.13: brevity, debatable, one after another, evenly (the last block above).
 
 ## Jadwal
 
-Updated 31 Dec after the vocabulary quiz (closed on 1 Jan). Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. The 16 new words from Hari 17 start on 7 and 8 Jan, because 31 Dec to 6 Jan are already full (2 Jan has 18 words after the 30 Dec quiz). The 3 new words from Hari 18 start on 8 Jan, because 1 to 7 Jan are already full. Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
+Updated 1 Jan after the vocabulary quiz. Sorted by the next date. The 33 new words from Hari 15 are spread out so no day has more than 10 at the start (31 Dec to 5 Jan). The 11 new words from Hari 16 start on 6 and 7 Jan, because 5 Jan is already full. The 16 new words from Hari 17 start on 7 and 8 Jan, because 31 Dec to 6 Jan are already full (2 Jan has 18 words after the 30 Dec quiz). The 3 new words from Hari 18 start on 8 Jan, because 1 to 7 Jan are already full. The 4 new words from Hari 19 start on 9 Jan, because 2 to 8 Jan are already full. Later days can still go over 10 when words move up; then the quiz rule applies (the most overdue first, the rest move to tomorrow).
 
 ```
 kata                     terakhir    berikutnya   langkah
-occupy                   31 Des      1 Jan        besok
-modification             28 Des      1 Jan        besok (new)
-directive                28 Des      1 Jan        besok (new)
-quite                    28 Des      1 Jan        besok (new)
-namely                   28 Des      1 Jan        besok (new)
-reliable                 28 Des      1 Jan        besok (new)
-ensure                   28 Des      1 Jan        besok (new)
-goods                    28 Des      1 Jan        besok (new)
-concise                  28 Des      1 Jan        besok (new)
-grasp                    28 Des      1 Jan        besok (new)
-odd                      28 Des      1 Jan        besok (new)
+odd                      28 Des      2 Jan        besok (new)
 attach                   30 Des      2 Jan        3 hari
 markup                   30 Des      2 Jan        3 hari
 obsolete                 30 Des      2 Jan        3 hari
@@ -198,6 +194,16 @@ raise                    27 Des      3 Jan        7 hari
 mistype                  28 Des      3 Jan        besok (new)
 from scratch             28 Des      3 Jan        besok (new)
 rather than              28 Des      3 Jan        besok (new)
+occupy                   1 Jan       4 Jan        3 hari
+modification             1 Jan       4 Jan        3 hari
+directive                1 Jan       4 Jan        3 hari
+quite                    1 Jan       4 Jan        3 hari
+namely                   1 Jan       4 Jan        3 hari
+reliable                 1 Jan       4 Jan        3 hari
+ensure                   1 Jan       4 Jan        3 hari
+goods                    1 Jan       4 Jan        3 hari
+concise                  1 Jan       4 Jan        3 hari
+grasp                    1 Jan       4 Jan        3 hari
 immutable                28 Des      4 Jan        7 hari
 regression               28 Des      4 Jan        7 hari
 working directory        28 Des      4 Jan        7 hari
@@ -257,7 +263,13 @@ exclusion                30 Des      8 Jan        besok (new)
 appeal (appeals to)      31 Des      8 Jan        besok (new)
 span                     31 Des      8 Jan        besok (new)
 inverse                  31 Des      8 Jan        besok (new)
+brevity                  1 Jan       9 Jan        besok (new)
+debatable                1 Jan       9 Jan        besok (new)
+one after another        1 Jan       9 Jan        besok (new)
+evenly                   1 Jan       9 Jan        besok (new)
 ```
+
+Vocabulary quiz 1 Jan: 10/10. All 10 (occupy, modification, directive, quite, namely, reliable, ensure, goods, concise, grasp) moved up to "3 hari" (next 4 Jan). odd was the 11th due word and was not quizzed: it moves to 2 Jan, still "besok".
 
 Vocabulary quiz 31 Dec: 9/10. occupy wrong, back to "besok" (next 1 Jan). dump moved up to "7 hari" (next 7 Jan). The other 8 (concrete, hesitate, footprint, evolve, existing, benefit, imperfect, by default) moved up to "3 hari" (next 3 Jan).
 

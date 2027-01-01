@@ -69,7 +69,9 @@ Added 30 Dec 2026. Azka asked for a murojaah for the JavaScript material too, so
 
 ```
 #2  Sat 2 Jan     JavaScript    rewrite 2 passed tasks from a blank screen, plus a guess-first
-                                table of conversions and comparisons, then check with node
+                                table of conversions and comparisons, then check with node.
+                                Added 1 Jan (Azka's plan): primes (2.13 task 7) from a blank
+                                file, and guess while (i++ < 5) vs while (++i < 5), then node
 #3  Sat 9 Jan     bash          one procedure from "Prosedur yang siap dimurojaah"
 #4  Sat 16 Jan    JavaScript    and so on, in turn
 ```
@@ -87,6 +89,8 @@ Material that already passed once (from a blank screen or with the guess first):
 2.8 fix the addition                     +a + +b on prompt strings (30 Dec)
 2.10 if ("0"), the official name         task 1 right; task 2 right after the quotes fix (31 Dec)
 2.11 OR / AND results                    tasks 1, 3, 5, 8 right first try (31 Dec)
+2.12 ?? self-check                       0, 5, tamu, guesses first, all right (1 Jan)
+2.13 loops                               tasks 1, 3, 4, 5 done; task 6 after one } fix (1 Jan)
 ```
 
 Weak points to put in (from 30 Dec):
@@ -109,6 +113,16 @@ Weak points to put in (from 31 Dec):
 2.11 return values       alert/console.log return undefined (falsy), tasks 2 and 4
 2.11 ranges              between = &&; outside = !( ... && ... ) or age < 14 || age > 90
 2.11 nested if           task 9: the password check inside the Admin branch, ESC -> null
+```
+
+Weak points to put in (from 1 Jan):
+
+```
+2.13 primes              nested loop, continue with a label on the outer loop,
+                         console.log after the inner loop; rewritten from blank 1 Jan
+2.13 postfix condition   while (i++ < 5) -> 1..5, while (++i < 5) -> 1..4
+2.13 continue in while   continue before the step = infinite loop
+2.12 ?? vs ||            0 ?? 5 -> 0, 0 || 5 -> 5; null ?? undefined -> undefined
 ```
 
 ## Daftar murojaah
