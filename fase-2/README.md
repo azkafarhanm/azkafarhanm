@@ -113,84 +113,83 @@ A wrong question comes back in the next two quizzes in a different form.
 
 ## Posisi terakhir (last position)
 
-Updated at every tutup sesi. Last: 1 January 2027, after Hari 19.
+Updated at every tutup sesi. Last: 2 January 2027, after Hari 20.
 
 ```
-last quiz             #51, 16/19. Wrong: 3 (false == ' ', '' == ' ', 0 == ' '),
-                      5 (confirm Cancel, prompt ESC), 11 (typeof NaN, NaN === NaN).
-                      typeof (1 + "1") and the mean: repeats DONE (last time).
-                      Hari 18 misses 1, 2, 4, 6 to 10: right
-next quiz             #52, turn of Week 2 and Week 7
+last quiz             #52, 13/18. Wrong: 1 (' ' == 0 true, ' ' == '' false, ' '.length 1),
+                      7 (console.log(console.log('a') ?? 'b') -> a then b),
+                      9 (let i = 5; for (i = 0; i < 3; i++) -> i is 3, ONE variable),
+                      10 (+prompt + if (!value) break: 7 goes on; 0, empty OK, Cancel break),
+                      11 (if (k % 2) -> 1 3 5, truthy remainder).
+                      Right: prompt/confirm and NaN repeats (1st of 2), spaced items a, b, c
+next quiz             #53, turn of Week 3 and Week 8
                       mix: ~10 phase 2 + ~4 CS50P, no vocabulary
-vocabulary quiz       Sat 2 Jan, after the main quiz: 19 words due (odd, 8 at "3 hari",
-                      6 at "7 hari", 4 at "besok"); the rule takes 10, the rest move on.
-                      Result 1 Jan: 10/10, all 10 moved up to "3 hari" (next 4 Jan)
-must repeat           in #52 AND #53, a NEW form each time:
-                      1. false == ' ' true, '' == ' ' false (string vs string, no
-                         conversion), 0 == ' ' true; ' ' is one space, NOT empty
-                      2. confirm Cancel -> false, prompt ESC -> null, prompt OK empty -> ''
-                      3. typeof NaN "number", NaN === NaN false
+vocabulary quiz       Sun 3 Jan, after the main quiz: 27 words due; the rule takes 10 (the
+                      most overdue first: widespread and the 8 at "3 hari" that moved from
+                      2 Jan, then the 28 Dec/31 Dec ones), the rest move on.
+                      Result 2 Jan: 10/10 (see kosakata.md)
+must repeat           in #53 AND #54, a NEW form each time:
+                      1. ' ' (one space) vs '': ' ' == 0 true, ' ' == '' false, length 1
+                         (wrong twice now: #51 and #52)
+                      2. console.log(...) inside ?? or ||: the inner print happens first,
+                         it gives undefined
+                      3. for (i = 0; ...) without let reuses the outer i (ends at 3);
+                         for (let j ...) -> j not defined after the loop
+                      4. if (!value) break with +prompt: which inputs stop it
+                      5. if (k % 2): truthy remainder, odd numbers pass
+                      6. murojaah table misses: true + false -> 1; undefined == 0 -> false
+                         (undefined only == null); false == " " -> true
+                      in #53 only (last time): prompt ESC null / OK empty '' / confirm
+                      Cancel false; typeof NaN "number", NaN === NaN false
                       Azka's request, in EVERY quiz/pemanasan/practice until it sticks:
                       double quotes (alive: $VAR, $(cmd)) vs single quotes (frozen)
                       vs no quotes (patterns *-pooler*, tahfidzflow-*.dump)
                       flag meanings: set -e -u, pg_dump -Fc -d -f, ls -lh, ls -1r, tail -n +8,
                       xargs -r, rm -v, rm -f, --, mkdir -p
-                      2>&1 not 2&>1 (exit 127)
-spaced items          Azka's plan 1 Jan (the 3 hardest parts of 2.13), trace-style questions
-                      in pemanasan AND the quiz. Days: 2 Jan (with murojaah #2), 5 Jan,
-                      12 Jan; wrong = back to the next day:
+                      2>&1 not 2&>1
+spaced items          2 Jan ALL RIGHT (murojaah #2 + quiz #52 no. 4, 5, 6).
+                      Next days: Mon 5 Jan, then 12 Jan; wrong = back to the next day:
                       a. primes: nested loop, let j = 2 resets each time, j < i, a failed
-                         if does NOT log (the inner loop goes on), continue cek (label on
-                         the outer loop), console.log(i) AFTER the inner loop.
-                         "at i = 9, which j stops it?" (j = 3)
-                      b. while (i++ < 5) prints 1..5 (compare OLD value, log sees NEW)
-                         vs while (++i < 5) prints 1..4
-                      c. while: continue before number++ = infinite loop ("does this loop
-                         stop?"); put the step before continue (for does it by itself)
-new quiz material     from Hari 19 (2.12, 2.13):
-                      console.log(console.log(1) || 2) -> prints 1, then 2 (the inner print
-                      happens first; pemanasan miss)
-                      0 ?? 5 -> 0 vs 0 || 5 -> 5; null ?? undefined -> undefined (no else,
-                      the last value); a ?? b ?? c short-circuits
-                      ?? mixed with || or && without brackets -> SyntaxError
-                      for header order vs run order (begin once; condition, body, step)
-                      let i outside + for (i = 0; ...) = ONE variable, i is 3 after;
-                      for (let j ...) -> j not defined after (ReferenceError);
-                      Python loop var survives (range(3) -> 2)
-                      if (!value) break with value 5 -> no break; '', Cancel, NaN, 0 -> break
-                      if (i % 2) = truthy remainder (odd numbers)
-                      no break/continue inside ? : (expression vs statement)
-                      break outer stops BOTH loops; break label only inside its block
-                      odd is NOT prime (9 = 3 x 3, 2 is even and prime)
-                      7 % 4 = 3 (remainder, not the 1.75 decimal)
-                      do..while runs at least once; for(;;) = endless, stopped by break
-                      missing } -> SyntaxError: Unexpected end of input
-                      comment without // -> SyntaxError: Unexpected identifier
-                      still from Hari 18, mix in when there is room:
-                      quotes inside a JS string; ternary for a VALUE; variables without let;
-                      && returns the first falsy, || the first truthy; ! precedence
-                      (!age >= 14 wrong); between = &&, outside = || or !( && )
-pemanasan next        the 3 spaced items first (a, b, c above), as traces, then:
-                      console.log(console.log(1) || 2) output, said aloud step by step
-                      '' == ' ' and false == ' ', say why
-                      null ?? undefined ?? "tamu" and 0 ?? 5 vs 0 || 5, guess then node
+                         if does NOT log, continue cek, console.log(i) AFTER the inner loop
+                      b. while (i++ < 5) prints 1..5 vs while (++i < 5) prints 1..4
+                      c. while: continue before number++ = infinite loop
+new quiz material     from Hari 20 (2.14, 2.15 first half):
+                      switch uses === ("3" does not match case 3); without break it falls
+                      through into the next cases; grouped cases (case 2: case 3:)
+                      test every branch: 2.14 task 2 had console.log(b) in case 1, hidden
+                      because only a = 0 and a = 2 were run
+                      outer variables: JS function reads AND changes an outer variable with
+                      no keyword; let inside = new local variable (shadowing); Python needs
+                      global to change one; a label is NOT that (label = loop name)
+                      parameter (name in the declaration) vs argument (value in the call)
+                      default values: missing or undefined -> default; null -> no default;
+                      the default expression runs only when the value is missing
+                      return gives a value back and stops the function (print != return)
+                      left from Hari 19: ?? mixed with || or && without brackets ->
+                      SyntaxError; 7 % 4 = 3; do..while runs at least once; break outer
+pemanasan next        (skipped on 2 Jan, covered by murojaah #2)
+                      1. trace: a switch without break, which lines run for a = 2?
+                      2. " " == 0, " " == "", undefined == 0, null == undefined, say why
+                      3. function with a default: showMessage("Ann", null) vs
+                         showMessage("Ann") vs showMessage("Ann", undefined)
+                      4. let inside a function vs changing the outer variable: what is the
+                         outer value after the call?
                       habit: write the guess BEFORE running every experiment
 roadmap position      step 1 JavaScript and how the web works IN PROGRESS (since 25 Dec):
                       javascript.info Part 1, rules in How I learn JavaScript.
-                      2.1 DONE 27 Dec. 2.2 to 2.4 DONE 28 Dec. 2.5, 2.6 DONE 29 Dec.
-                      2.7, 2.8, 2.9 DONE 30 Dec. 2.10, 2.11 DONE 31 Dec.
-                      2.12 DONE 1 Jan (no tasks, self-check in node). 2.13 DONE 1 Jan
-                      (all 7 tasks; task 7 with a skeleton, rewritten from a blank file
-                      the same day: RIGHT).
+                      2.1 to 2.13 DONE (27 Dec to 1 Jan).
+                      2.14 DONE 2 Jan (task 1 right; task 2: fix console.log(b) in case 1
+                      to console.log(a), then test a = 1 and a = 5).
+                      2.15 Functions: read up to and including "Returning a value" on 2 Jan.
+                      After 2.15, look at one function in TahfidzFlow (read only).
                       Parked: short side lesson on bits (why 53), after part 2
-continue from         javascript.info 2.14 The "switch" statement with the tasks
-                      https://javascript.info/switch
-murojaah fase 2       #1 DONE 27 Dec: backup.sh from a blank screen (fase-2/murojaah.md).
+continue from         javascript.info 2.15 Functions, from "Naming a function", then the 4 tasks
+                      https://javascript.info/function-basics#function-naming
+murojaah fase 2       #2 DONE 2 Jan (JavaScript): parts 1-4 right (primes from blank, postfix
+                      guess, official name, evens), guess table 9/12 (fase-2/murojaah.md).
                       Saturday 05.20 alternates JavaScript and bash.
-                      Next: #2, Sat 2 Jan 05.20 = JavaScript, only in ~/belajar-js:
-                      primes from a blank file (n = 10 and n = 20), guess while (i++ < 5)
-                      vs while (++i < 5) then node, rewrite 2 passed tasks, guess-first
-                      conversion/comparison table checked with node. #3 Sat 9 Jan = bash
+                      Next: #3, Sat 9 Jan 05.20 = bash, one procedure from "Prosedur yang
+                      siap dimurojaah"
 murojaah CS50P        #15 DONE 27 Dec: Felipe's Taqueria (cs50p/murojaah.md).
                       Next: #16, Sun 3 Jan 05.20, suggested camelCase (Pset 2)
 ```

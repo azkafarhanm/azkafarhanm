@@ -2005,3 +2005,173 @@ quotes, $, flags until they stick             in every quiz and pemanasan
 MDN "How the web works"                       suggestion: after part 2, before part 4
 check Neon Compute numbers                    once a month
 ```
+
+# Hari 20 - 2 January (Saturday)
+
+About 3 hours of coding and 10 minutes of English. In the morning: murojaah fase 2 #2 (JavaScript, from a blank screen), then quiz #52 and the vocabulary quiz. No pemanasan today: the murojaah already covered it. Then javascript.info 2.14 `switch` with both tasks, and 2.15 Functions up to "Returning a value".
+
+Target: 2.14 done, 2.15 half done (I stopped right before "Naming a function").
+
+## Murojaah fase 2 #2
+
+Blank screen, no notes, no AI, in `~/belajar-js/murojaah-2.js`. Full result is in `murojaah.md`. Short version:
+
+```
+1. primes from a blank file        RIGHT   n = 10 -> 2 3 5 7, n = 20 -> up to 19
+2. while (i++ < 5) vs (++k < 5)    RIGHT   guessed 1..5 and 1..4, with the right reasons
+3. 2.10 the official name          RIGHT   tested "ECMAScript" and a wrong answer
+4. 2.13 even numbers 2..10         RIGHT   for + continue on odd numbers
+5. guess table, 12 lines           9/12
+```
+
+The three I guessed wrong in the table:
+
+```
+true + false      I said true    it is 1: both become numbers, 1 + 0
+undefined == 0    I said true    it is false: undefined is only == to null
+false == " "      I said false   it is true: false -> 0, " " -> "" -> 0, so 0 == 0
+```
+
+And one reason to fix: `null === +"\n0\n"` is false because `===` never converts (the types are different, done). I found the three misses myself after running node.
+
+## Quiz #52
+
+18 questions, CS50P Week 2 and Week 7. Result **13/18**.
+
+```
+1   ' ' == 0, ' ' == '', ' '.length         wrong
+7   console.log(console.log('a') ?? 'b')    wrong
+9   let i = 5; for (i = 0; i < 3; i++)      wrong
+10  +prompt + if (!value) break             wrong
+11  if (k % 2) console.log(k)               wrong
+```
+
+The traces, line by line:
+
+```
+1   ' ' == 0     types differ -> ' ' becomes a number -> spaces removed -> '' -> 0
+                 0 == 0 -> true
+    ' ' == ''    both strings -> nothing converted -> one space vs empty -> false
+    ' '.length   1 (a space is one character)
+
+7   step 1   the inner console.log('a') runs first -> prints a, gives undefined
+    step 2   undefined ?? 'b' -> undefined is nullish -> 'b'
+    step 3   the outer console.log('b') -> prints b
+
+9   line 1   let i = 5            i = 5
+    line 2   i = 0 (no let)       the SAME i is reset, i = 0
+             0 < 3 true -> 1, 1 < 3 true -> 2, 2 < 3 true -> 3, 3 < 3 false -> stop
+    line 3   console.log(i) -> 3
+
+10  type 7      +"7" = 7    -> !7 = false -> no break, the loop goes on
+    type 0      +"0" = 0    -> !0 = true  -> break
+    empty OK    +"" = 0     -> break
+    Cancel      +null = 0   -> break
+
+11  k = 1  1 % 2 = 1 truthy -> print    k = 2  0 falsy -> skip
+    k = 3  print                         k = 4  skip
+    k = 5  print                         k = 6  skip      -> 1 3 5
+```
+
+The three spaced items were all right: primes at i = 9 (j = 3 stops it), `while (c++ < 3)` prints 1 2 3, and `continue` before `m++` never stops. So were the prompt/confirm and NaN repeats.
+
+After the quiz I guessed this before running it, and got it right with the right reasons:
+
+```
+node -e "console.log(Number(' '), ' ' == '', false == ' ')"
+0 false true
+```
+
+## Vocabulary quiz
+
+10 words. Result **10/10**. odd, confer, ahead and mere moved up to "3 hari" (next 5 Jan). too restrictive, append, verbose, snapshot, rollback and promote moved up to "14 hari" (next 16 Jan). The other 9 due words (widespread and the 8 at "3 hari") were not in the quiz and move to 3 Jan.
+
+## javascript.info 2.14 The "switch" statement
+
+A `switch` compares one value with several `case` values, one by one, and runs the code from the first match. It stops at `break`. Without `break` it falls through (jatuh terus) into the next cases too. Cases with no code between them are grouped, like `case 2: case 3:`.
+
+Important: `switch` uses strict equality (`===`). So `case 3` does not match the string `"3"` from `prompt`.
+
+### Tasks
+
+```
+task 1   switch -> if         RIGHT   else if with || for Chrome, Firefox, Safari, Opera;
+                                      tested with "Edge"
+task 2   if -> switch         structure right (case 2 and case 3 grouped, break after each),
+                              BUT case 1 had console.log(b), a variable that does not exist
+```
+
+I only ran `a = 0` and `a = 2`, so the `case 1` bug never showed. With `a = 1` it gives `ReferenceError: b is not defined`. Fix: `console.log(a)`, then test `a = 1` and a value with no match, like `a = 5`.
+
+Lesson: **test every branch.** A bug can hide in the branch I never ran, like testing a santri only on the surahs that are already strong.
+
+## javascript.info 2.15 Functions (first half)
+
+I read Function Declaration, Local variables, Outer variables, Parameters, Default values and Returning a value.
+
+### Outer variables
+
+I thought I needed a "label" to use an outer variable inside a function, like in Python. The word I was looking for is `global`, and a label is something else (a name for a loop, for `break`/`continue`).
+
+```
+Python       a function can READ an outer variable freely;
+             to CHANGE it, it needs global
+JavaScript   no keyword: a function can read AND change an outer variable directly;
+             let inside the function makes a NEW local variable with the same name
+             (it hides the outer one, called shadowing)
+```
+
+### Parameter vs argument
+
+```
+parameter   the name in the function declaration     function showMessage(from, text)
+argument    the value given when calling it           showMessage('Ann', 'Hello')
+```
+
+Each argument goes to its respective (masing-masing pasangannya) parameter, in order.
+
+### Default values
+
+```
+function showMessage(from, text = "no text given")
+
+showMessage("Ann")              text is missing -> undefined -> the default is used
+showMessage("Ann", undefined)   the default is used too
+showMessage("Ann", null)        null is a value -> NO default, text is null
+```
+
+The default expression only runs when the value is missing. If I pass a value, it is never calculated.
+
+### Returning a value
+
+`return` gives a value back to the place that called the function, and stops the function there. This is the same lesson as CS50P: printing is not returning.
+
+## Kosakata
+
+New words I asked about today, all in `kosakata.md`:
+
+```
+put (something) straight   meluruskan, merapikan supaya jelas   to put these terms straight (2.15)
+aforementioned             yang disebutkan sebelumnya           found in 2.15 Functions
+```
+
+## Yang mau dicoba (things to try)
+
+```
+javascript.info 2.15 Functions, second half   from "Naming a function", then the 4 tasks
+                                              https://javascript.info/function-basics#function-naming
+2.14 task 2                                   check the fix: console.log(a) in case 1,
+                                              then run a = 1 and a = 5
+find functions in TahfidzFlow                 after 2.15: read only, look at one function,
+                                              its parameters and what it returns
+primes, postfix, continue before the step     next spaced day Mon 5 Jan, then 12 Jan
+write the guess before running                every experiment
+test every branch                             every case, every if, and the "no match" case
+murojaah CS50P #16                            Sun 3 Jan 05.20, camelCase suggested
+side lesson: bits                             why 53 bits, short, after part 2 (0.1 + 0.2 is in 5.2)
+D:\azkacoding                                 empty, delete it yourself in File Explorer
+Amanah Cash folder                            still at D:\amanah-cash, no workspace yet
+quotes, $, flags until they stick             in every quiz and pemanasan
+MDN "How the web works"                       suggestion: after part 2, before part 4
+check Neon Compute numbers                    once a month
+```

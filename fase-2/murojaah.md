@@ -68,7 +68,7 @@ Added 30 Dec 2026. Azka asked for a murojaah for the JavaScript material too, so
 **Decided 31 Dec 2026 (option 1):** the Saturday 05.20 fase 2 slot alternates JavaScript and bash. Sunday 05.20 stays CS50P.
 
 ```
-#2  Sat 2 Jan     JavaScript    rewrite 2 passed tasks from a blank screen, plus a guess-first
+#2  Sat 2 Jan     JavaScript    DONE (parts 1-4 right, table 9/12). rewrite 2 passed tasks from a blank screen, plus a guess-first
                                 table of conversions and comparisons, then check with node.
                                 Added 1 Jan (Azka's plan): primes (2.13 task 7) from a blank
                                 file, and guess while (i++ < 5) vs while (++i < 5), then node
@@ -91,6 +91,9 @@ Material that already passed once (from a blank screen or with the guess first):
 2.11 OR / AND results                    tasks 1, 3, 5, 8 right first try (31 Dec)
 2.12 ?? self-check                       0, 5, tamu, guesses first, all right (1 Jan)
 2.13 loops                               tasks 1, 3, 4, 5 done; task 6 after one } fix (1 Jan)
+2.13 primes, postfix, evens              from a blank screen in murojaah #2, all right (2 Jan)
+2.10 the official name                   from a blank screen in murojaah #2, right (2 Jan)
+2.14 switch                              task 1 right; task 2 needs the case 1 fix (2 Jan)
 ```
 
 Weak points to put in (from 30 Dec):
@@ -123,6 +126,14 @@ Weak points to put in (from 1 Jan):
 2.13 postfix condition   while (i++ < 5) -> 1..5, while (++i < 5) -> 1..4
 2.13 continue in while   continue before the step = infinite loop
 2.12 ?? vs ||            0 ?? 5 -> 0, 0 || 5 -> 5; null ?? undefined -> undefined
+```
+
+Weak points to put in (from 2 Jan):
+
+```
+2.8 / 2.9 table          true + false -> 1; undefined == 0 -> false; false == " " -> true
+2.14 switch              test every case, and a value with no match; switch uses ===
+2.15 default values      undefined -> default; null -> no default
 ```
 
 ## Daftar murojaah
@@ -178,4 +189,37 @@ diff -B -w      ignore blank lines and spaces, so only real differences show
 
 Weak points go into the next pemanasan: the .tmp sweep pattern, pipeline exit, and the shebang.
 
-Next murojaah fase 2: Saturday 2 January 05.20.
+
+### Murojaah 2 - JavaScript from a blank screen, 2 January
+
+First JavaScript murojaah. File: `~/belajar-js/murojaah-2.js`. Blank screen, no notes, no AI, Copilot off.
+
+```
+time        started about 05.20 WIB, result sent 06.33 WIB
+help        0
+result      PASSED: parts 1 to 4 right, guess table 9/12
+```
+
+```
+1. primes (2.13 task 7)          RIGHT, from a blank file, no skeleton:
+                                 n = 10 -> 2 3 5 7, n = 20 -> 2 3 5 7 11 13 17 19
+2. while (i++ < 5) vs (++k < 5)  RIGHT, guesses written first: 1..5 and 1..4,
+                                 reasons right (postfix compares the OLD value)
+3. 2.10 the official name        RIGHT, tested "ECMAScript" and a wrong answer
+4. 2.13 even numbers 2..10       RIGHT, for + if (index % 2 == 1) continue
+5. guess table (12 lines)        9/12
+```
+
+The three misses in the table:
+
+```
+true + false      guessed true     is 1 (both become numbers: 1 + 0)
+undefined == 0    guessed true     is false (undefined is only == to null)
+false == " "      guessed false    is true (" " -> "" -> 0, false -> 0)
+```
+
+Reason fix: `null === +"\n0\n"` is false because `===` never converts. I spotted the three misses myself after running node.
+
+Weak points go into the next quiz and pemanasan: the three table misses.
+
+Next murojaah fase 2: #3 Saturday 9 January 05.20 = bash.
